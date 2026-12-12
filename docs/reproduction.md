@@ -14,9 +14,9 @@ Only the second command generates new decisions. The first two use the PRINCIPIA
 
 ## Installation
 
-Use a native Apple Silicon terminal for replay or live runs. You need `uv`, `curl`, `shasum`, `tar` and `zstd`. The refit skips Lean and Gemma, but uses the same Python dependency lock. We tested all three paths on macOS, not Linux or Windows.
+All three setup modes require a native arm64 terminal on an Apple Silicon Mac. You need `uv`, `curl`, `shasum`, `tar` and `zstd`. The refit skips Lean and Gemma, but uses the same Python dependency lock. We tested all three paths on macOS, not Linux or Windows.
 
-`setup.sh` uses `uv` to create a local Python 3.12 environment and sync [pinned packages](../requirements.lock). It fetches [selected files](../reference.sha256) from two pinned releases and the v4 paper into `reference/`. Replay adds Lean 4.36.0 under `.local/lean/` and builds the PRINCIPIA kernel. Live setup also fetches the [model files](../gemma.sha256) into `.local/gemma/`. The scripts use the workspace Lean binaries even if you have another version installed globally.
+`setup.sh` uses `uv` to create a local Python 3.12 environment and sync [pinned packages](../requirements.lock). It fetches [selected files](../reference.sha256) from two pinned releases into `reference/`. The paper is linked below and is not needed for setup. Replay adds Lean 4.36.0 under `.local/lean/` and builds the PRINCIPIA kernel. Live setup also fetches the [model files](../gemma.sha256) into `.local/gemma/`. The scripts use the workspace Lean binaries even if you have another version installed globally.
 
 Rerun setup to resume partial downloads if the server supports it. A partial file that fails its SHA-256 check is discarded; rerun setup to start it over. If an existing file fails verification, inspect it and move it aside before trying again. The refit checks four input digests before loading NumPy objects or evaluating saved Python laws. Do not substitute untrusted code or data.
 

@@ -23,7 +23,7 @@ That was the closest prediction in our eight-agent run. In just over six minutes
 
 ## Try it locally
 
-You’ll need `git`, `uv`, `curl`, `shasum`, `tar` and `zstd` for the full setup. We tested on an M3 Max with 64 GiB of unified memory. After setup, experiments run locally without an API key or inference server.
+All three setup modes require an Apple Silicon Mac. You’ll need `git`, `uv`, `curl`, `shasum`, `tar` and `zstd` for the full setup. We tested on an M3 Max with 64 GiB of unified memory. After setup, experiments run locally without an API key or inference server.
 
 ```bash
 git clone https://github.com/dymayday/lumina-noctis.git
@@ -52,7 +52,7 @@ To run the configuration from Lyra’s story:
 
 Each run writes a new directory under `results/`. Start with `decisions.jsonl` to follow the agents, then look at `final_*.json` to see what the group kept. The same seed doesn’t guarantee identical generations.
 
-**CPU only?** A separate experiment refits alloy models from two published runs using cached simulations. It needs neither Gemma nor Lean. It does not launch agents.
+**CPU-only refit on Apple Silicon.** A separate experiment refits alloy models from two published runs using cached simulations. It runs without Gemma, Lean or live agents.
 
 ```bash
 ./setup.sh refit

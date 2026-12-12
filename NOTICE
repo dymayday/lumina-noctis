@@ -17,5 +17,5 @@ reference capture and experiment settings, restricts proof inputs, records
 decisions, and adapts the PRINCIPIA test_04 actions as a positive control.
 Its separate refit launcher uses the By Their Own Making evaluator.
 
-The upstream distributions, research paper, data, model weights and Lean
-toolchain are fetched separately by setup.sh under their respective terms.
+The upstream code, data, model weights and Lean toolchain are fetched
+separately by setup.sh under their respective terms.

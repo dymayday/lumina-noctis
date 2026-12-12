@@ -7,8 +7,8 @@ if [[ $# -gt 1 || ! $mode =~ ^(live|replay|refit)$ ]]; then
     echo 'Usage: ./setup.sh [live|replay|refit]' >&2
     exit 2
 fi
-if [[ $mode != refit && $(uname -sm) != 'Darwin arm64' ]]; then
-    echo 'Live runs and replay require Apple Silicon.' >&2
+if [[ $(uname -sm) != 'Darwin arm64' ]]; then
+    echo 'Setup requires an Apple Silicon Mac running a native arm64 shell.' >&2
     exit 1
 fi
 
@@ -37,7 +37,6 @@ while read -r hash path; do
     case "$path" in
         reference/Principia/*) url="https://raw.githubusercontent.com/lamm-mit/Principia/ab1cecc16d91a40d0a2abc9fcae251f1ae9e65db/${path#reference/Principia/}";;
         reference/ByTheirOwnMaking/*) url="https://raw.githubusercontent.com/lamm-mit/ByTheirOwnMaking/3e4a019605c20de6060e20513fbe2cbe9c099dc0/${path#reference/ByTheirOwnMaking/}";;
-        reference/paper-v4.pdf) url='https://pdfs.assets.alphaxiv.org/2611.shared-representations-scientific-discoveryv4.pdf';;
         *) echo "Unknown manifest path: $path" >&2; exit 1;;
     esac
     fetch "$hash" "$path" "$url"
