@@ -1,6 +1,9 @@
-# Lumina Noctis
+<h1 align="center">
+  <img src="docs/images/lumina-noctis.png" width="80" height="80" alt=""><br>
+  Lumina Noctis
+</h1>
 
-*Many minds. A constellation of discoveries.*
+<p align="center"><em>Many minds. A constellation of discoveries.</em></p>
 
 ![Eight stars form a constellation above a valley lit by eight small fires and a hillside observatory.](docs/images/night-valley.png)
 
