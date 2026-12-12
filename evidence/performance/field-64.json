@@ -1,0 +1,41 @@
+{
+  "first_different_reply": 17,
+  "runs": [
+    {
+      "run": "historical",
+      "model": "Qwen3.5-4B-MLX-4bit",
+      "agents": 64,
+      "batch": 8,
+      "wave": 8,
+      "rounds": 2,
+      "seed": 101,
+      "seconds": 580.35,
+      "peak_bytes": 21576110112,
+      "time_output": [
+        "      580.35 real        55.16 user        65.99 sys",
+        "         21576110112  peak memory footprint"
+      ],
+      "old_scores": null,
+      "decisions_sha256": "4e6635b78fa06d12485ba054ce40781b80de082b430aba81f211913af67d645d",
+      "simulations": 10
+    },
+    {
+      "run": "optimized",
+      "model": "Qwen3.5-4B-MLX-4bit",
+      "agents": 64,
+      "batch": 8,
+      "wave": 8,
+      "rounds": 2,
+      "seed": 101,
+      "seconds": 250.19,
+      "peak_bytes": 6933827232,
+      "time_output": [
+        "      250.19 real        29.19 user        22.02 sys",
+        "          6933827232  peak memory footprint"
+      ],
+      "old_scores": 6,
+      "decisions_sha256": "edf51553ef82fc79d5084c44ab28a755022ccd9a18af6ee89641e14ef9a92279",
+      "simulations": 9
+    }
+  ]
+}

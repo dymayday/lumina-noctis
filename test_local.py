@@ -20,8 +20,12 @@ def test_local_proof_limits():
         assert not swarm.approved({'action': 'repair_lean_proof', **extra})
 
 
-@pytest.mark.parametrize('model', swarm.MODELS)
-def test_scripted_trunk_update(tmp_path, monkeypatch, model):
+@pytest.mark.parametrize(('model', 'mode'), [
+    *((model, 'principia') for model in swarm.MODELS),
+    ('qwen3.5-4b', 'archipelago'),
+    ('gemma', 'archipelago'),
+])
+def test_scripted_trunk_update(tmp_path, monkeypatch, model, mode):
     flag = 'RUN_GEMMA_FIXTURE' if model == 'gemma' else 'RUN_QWEN_FIXTURES'
     if os.getenv(flag) != '1':
         pytest.skip(f'Set {flag}=1 to load {model}')
@@ -29,9 +33,10 @@ def test_scripted_trunk_update(tmp_path, monkeypatch, model):
     monkeypatch.setattr(swarm.engine, 'PrincipiaWorld', swarm.LocalWorld)
     torch.set_num_threads(4)
     config = swarm.LocalConfig if model == 'gemma' else swarm.QwenConfig
+    groups = 2 if mode == 'archipelago' else 1
     cfg = config(
-        n_players=4, players_per_wave=1, day_ticks=4, convocation_ticks=4, total_ticks=4,
-        work_dir=str(tmp_path), hf_model_id=str(swarm.MODELS[model]),
+        n_players=4 * groups, players_per_wave=groups, day_ticks=4, convocation_ticks=4, total_ticks=4,
+        mode=mode, communities=groups, exchange_every=1, work_dir=str(tmp_path), hf_model_id=str(swarm.MODELS[model]),
     )
     runner = swarm.LocalRun(cfg) if model == 'gemma' else swarm.QwenRun(cfg)
     actions = iter([
@@ -47,8 +52,10 @@ def test_scripted_trunk_update(tmp_path, monkeypatch, model):
     ])
 
     def scripted(input_ids, **kwargs):
-        text = json.dumps(next(actions))
-        ids = runner.tok(text, add_special_tokens=False, return_tensors='pt').input_ids
+        texts = [json.dumps(next(actions))]
+        if groups == 2:
+            texts.append('{"action":"repair_lean_proof"}')
+        ids = runner.tok(texts, padding=True, add_special_tokens=False, return_tensors='pt').input_ids
         return torch.cat([input_ids, ids.to(input_ids.device)], dim=1)
 
     monkeypatch.setattr(runner.model, 'generate', scripted)
@@ -65,6 +72,13 @@ def test_scripted_trunk_update(tmp_path, monkeypatch, model):
                for m in runner.lora_modules for pid, moment in m._adam_m1.items())
     if model != 'gemma':
         assert 0 < result['old_policy_scores'] < cfg.n_players
+    if groups == 2:
+        assert len(runner.canon_text_pairs) == runner._last_distilled_canon_len == 1
+        assert summary['communities'][1]['novel_u_perp_discoveries'] == 0
+        assert 'rift' in summary['communities'][1]['unlocked_zones']
+        assert len(result['exchanges'][0]['imported'][1]) == 3
+        assert set(result['timeline'][0]['personal_updates']) == {runner.world.players[6].player_id}
+        assert update['apprentices_crossed'] == 1
 
 
 def test_selected_score_preserves_text_and_uses_pre_update_weights():

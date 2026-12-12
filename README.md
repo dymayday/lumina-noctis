@@ -80,6 +80,23 @@ This is a new experiment in the PRINCIPIA world. It changes the model and trains
 
 Eight agents see the same world at a time. Direct MLX can generate their answers together or in smaller batches. Use `--batch 2` to reduce peak generation memory while keeping the same schedule. [Choosing a profile and batch size](docs/reproduction.md#sizing-a-swarm).
 
+**Change what the scientists can see.** Keep the same 32 agents, model and decision budget while changing how knowledge travels.
+
+| Mode | What an agent sees | How it specializes |
+| --- | --- | --- |
+| `principia` | One shared world and registry | Through experience |
+| `archipelago` | A local registry with periodic exchanges | Through experience inside its community |
+| `guilds` | The same local registries and exchanges | A research strategy guides each group |
+
+```bash
+.venv/bin/python swarm.py --config profiles/benchmark.toml --mode archipelago --communities 8
+.venv/bin/python benchmark.py --seeds 101 202 --quiet-start
+```
+
+The first command runs one campaign. The second runs all three modes for two seeds. Both community modes are experimental extensions of the paper. [How communities learn and exchange results](docs/reproduction.md#scientific-communities).
+
+In [six runs on the M3 Max](docs/reproduction.md#six-runs-on-one-mac), Principia finished fastest. It updated six agents per run, while the community modes updated 21–26 under the same decision budget. Across two seeds, Guilds produced six distinct physical outcomes, Archipelago two and Principia one. **None of the 576 decisions led to an accepted discovery.** [Browse the recorded decisions](evidence/communities/).
+
 **Run the original Gemma baseline.** Allow at least 25 GiB of free disk, plus room for swap. The default setup reuses existing downloads and adds [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) (about 16 GB).
 
 ```bash

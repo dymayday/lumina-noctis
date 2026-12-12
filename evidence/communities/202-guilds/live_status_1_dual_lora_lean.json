@@ -1,0 +1,1016 @@
+{
+  "arm": "1_dual_lora_lean",
+  "n_players": 32,
+  "total_ticks": 12,
+  "mode": "guilds",
+  "status": "completed",
+  "model": ".local/mlx/Qwen3.5-4B-MLX-4bit",
+  "tick": 12,
+  "latest": {
+    "total_lean_checks": 77,
+    "total_lean_passes": 28,
+    "total_ood_explosions": 4,
+    "tick": 12,
+    "registry_size": 4,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp_discoveries": 0,
+    "communities": [
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [
+          "calorimeter"
+        ],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.1375,
+        "total_lean_checks": 9,
+        "total_lean_passes": 3,
+        "total_ood_explosions": 0,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Frontier Delver": 1,
+          "Crossover Alchemist": 3
+        },
+        "avalanche_sizes": [
+          3
+        ],
+        "eureka_events": [
+          {
+            "tick": 9,
+            "type": "instrument",
+            "name": "calorimeter",
+            "author": "Lyra-001"
+          }
+        ]
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [
+          "calorimeter"
+        ],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.1375,
+        "total_lean_checks": 7,
+        "total_lean_passes": 3,
+        "total_ood_explosions": 0,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Frontier Delver": 3,
+          "Crossover Alchemist": 1
+        },
+        "avalanche_sizes": [
+          3
+        ],
+        "eureka_events": [
+          {
+            "tick": 11,
+            "type": "instrument",
+            "name": "calorimeter",
+            "author": "Kael-018"
+          }
+        ]
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.0,
+        "total_lean_checks": 11,
+        "total_lean_passes": 5,
+        "total_ood_explosions": 2,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Crossover Alchemist": 3,
+          "Frontier Delver": 1
+        },
+        "avalanche_sizes": [],
+        "eureka_events": []
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [
+          "calorimeter"
+        ],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.1375,
+        "total_lean_checks": 11,
+        "total_lean_passes": 3,
+        "total_ood_explosions": 0,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Crossover Alchemist": 4
+        },
+        "avalanche_sizes": [
+          3
+        ],
+        "eureka_events": [
+          {
+            "tick": 3,
+            "type": "instrument",
+            "name": "calorimeter",
+            "author": "Faraday-020"
+          }
+        ]
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.0,
+        "total_lean_checks": 12,
+        "total_lean_passes": 3,
+        "total_ood_explosions": 0,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Frontier Delver": 1,
+          "Crossover Alchemist": 3
+        },
+        "avalanche_sizes": [],
+        "eureka_events": []
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.0,
+        "total_lean_checks": 11,
+        "total_lean_passes": 4,
+        "total_ood_explosions": 2,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Crossover Alchemist": 3,
+          "Frontier Delver": 1
+        },
+        "avalanche_sizes": [],
+        "eureka_events": []
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.0,
+        "total_lean_checks": 7,
+        "total_lean_passes": 3,
+        "total_ood_explosions": 0,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Lean Philosopher": 1,
+          "Frontier Delver": 1,
+          "Crossover Alchemist": 2
+        },
+        "avalanche_sizes": [],
+        "eureka_events": []
+      },
+      {
+        "tick": 12,
+        "era": 1,
+        "horizon_collider_ignited": false,
+        "unlocked_zones": [
+          "valley"
+        ],
+        "global_instruments": [
+          "calorimeter",
+          "spectrometer"
+        ],
+        "registry_size": 4,
+        "novel_u_perp_discoveries": 0,
+        "discovery_reproduction_Rd": 0.275,
+        "total_lean_checks": 9,
+        "total_lean_passes": 4,
+        "total_ood_explosions": 0,
+        "canon_buffer_size": 0,
+        "archetype_distribution": {
+          "Frontier Delver": 3,
+          "Crossover Alchemist": 1
+        },
+        "avalanche_sizes": [
+          3,
+          3
+        ],
+        "eureka_events": [
+          {
+            "tick": 6,
+            "type": "instrument",
+            "name": "spectrometer",
+            "author": "Galileo-016"
+          },
+          {
+            "tick": 7,
+            "type": "instrument",
+            "name": "calorimeter",
+            "author": "Sora-024"
+          }
+        ]
+      }
+    ],
+    "grpo_loss": -0.96519,
+    "personal_updates": [
+      "Lyra-001",
+      "Kael-018",
+      "Ada-019",
+      "Faraday-020",
+      "Orion-023",
+      "Hooke-031"
+    ],
+    "json_parse_rate": 1.0,
+    "total_tokens_generated": 9840,
+    "elapsed_sec": 279.4,
+    "old_policy_scores": 32,
+    "lora_phylogeny": {
+      "n_players": 32,
+      "n_eff_weights": 26.413,
+      "mean_player_frob": 0.1781,
+      "trunk_frob": 0.0,
+      "mean_pairwise_cos": 0.01745,
+      "phi2_index": 0.0
+    }
+  },
+  "timeline": [
+    {
+      "total_lean_checks": 28,
+      "total_lean_passes": 23,
+      "total_ood_explosions": 4,
+      "tick": 4,
+      "registry_size": 3,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "novel_u_perp_discoveries": 0,
+      "communities": [
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 3,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 3,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 3,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 3,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 2,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 4,
+          "total_lean_passes": 4,
+          "total_ood_explosions": 2,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter"
+          ],
+          "registry_size": 2,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.275,
+          "total_lean_checks": 3,
+          "total_lean_passes": 2,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 3,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Faraday-020"
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 2,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 4,
+          "total_lean_passes": 2,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 2,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 4,
+          "total_lean_passes": 4,
+          "total_ood_explosions": 2,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 2,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 3,
+          "total_lean_passes": 2,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Generalist Initiate": 1,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 4,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 3,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 4,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        }
+      ],
+      "grpo_loss": -0.76795,
+      "personal_updates": [
+        "Lyra-001",
+        "Kael-002",
+        "Ada-003",
+        "Faraday-004",
+        "Noether-005",
+        "Kepler-006",
+        "Orion-007",
+        "Sora-008",
+        "Turing-009",
+        "Nova-010",
+        "Maxwell-011",
+        "Curie-012",
+        "Euler-013",
+        "Hypatia-014",
+        "Hooke-015",
+        "Galileo-016",
+        "Lyra-017",
+        "Kael-018",
+        "Faraday-020",
+        "Sora-024"
+      ],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 2192,
+      "elapsed_sec": 88.8,
+      "old_policy_scores": 20,
+      "lora_phylogeny": {
+        "n_players": 32,
+        "n_eff_weights": 18.313,
+        "mean_player_frob": 0.097,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00696,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "total_lean_checks": 52,
+      "total_lean_passes": 27,
+      "total_ood_explosions": 4,
+      "tick": 8,
+      "registry_size": 4,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "novel_u_perp_discoveries": 0,
+      "communities": [
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 6,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 5,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 8,
+          "total_lean_passes": 5,
+          "total_ood_explosions": 2,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter"
+          ],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.1375,
+          "total_lean_checks": 7,
+          "total_lean_passes": 2,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Continuum Artificer": 1,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 3,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Faraday-020"
+            }
+          ]
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 8,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 7,
+          "total_lean_passes": 4,
+          "total_ood_explosions": 2,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 6,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 2,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 8,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter",
+            "spectrometer"
+          ],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.275,
+          "total_lean_checks": 5,
+          "total_lean_passes": 4,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 4
+          },
+          "avalanche_sizes": [
+            3,
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 6,
+              "type": "instrument",
+              "name": "spectrometer",
+              "author": "Galileo-016"
+            },
+            {
+              "tick": 7,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Sora-024"
+            }
+          ]
+        }
+      ],
+      "convocation": {
+        "apprentices_crossed": 14,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      },
+      "grpo_loss": -0.95946,
+      "personal_updates": [
+        "Kael-002",
+        "Noether-005",
+        "Maxwell-011",
+        "Hooke-015",
+        "Galileo-016",
+        "Sora-024"
+      ],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 6232,
+      "elapsed_sec": 176.3,
+      "old_policy_scores": 26,
+      "lora_phylogeny": {
+        "n_players": 32,
+        "n_eff_weights": 26.323,
+        "mean_player_frob": 0.17285,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.01858,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "total_lean_checks": 77,
+      "total_lean_passes": 28,
+      "total_ood_explosions": 4,
+      "tick": 12,
+      "registry_size": 4,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "novel_u_perp_discoveries": 0,
+      "communities": [
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter"
+          ],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.1375,
+          "total_lean_checks": 9,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 1,
+            "Crossover Alchemist": 3
+          },
+          "avalanche_sizes": [
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 9,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Lyra-001"
+            }
+          ]
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter"
+          ],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.1375,
+          "total_lean_checks": 7,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 11,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Kael-018"
+            }
+          ]
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 11,
+          "total_lean_passes": 5,
+          "total_ood_explosions": 2,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Crossover Alchemist": 3,
+            "Frontier Delver": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter"
+          ],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.1375,
+          "total_lean_checks": 11,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Crossover Alchemist": 4
+          },
+          "avalanche_sizes": [
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 3,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Faraday-020"
+            }
+          ]
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 12,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 1,
+            "Crossover Alchemist": 3
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 11,
+          "total_lean_passes": 4,
+          "total_ood_explosions": 2,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Crossover Alchemist": 3,
+            "Frontier Delver": 1
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.0,
+          "total_lean_checks": 7,
+          "total_lean_passes": 3,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Lean Philosopher": 1,
+            "Frontier Delver": 1,
+            "Crossover Alchemist": 2
+          },
+          "avalanche_sizes": [],
+          "eureka_events": []
+        },
+        {
+          "tick": 12,
+          "era": 1,
+          "horizon_collider_ignited": false,
+          "unlocked_zones": [
+            "valley"
+          ],
+          "global_instruments": [
+            "calorimeter",
+            "spectrometer"
+          ],
+          "registry_size": 4,
+          "novel_u_perp_discoveries": 0,
+          "discovery_reproduction_Rd": 0.275,
+          "total_lean_checks": 9,
+          "total_lean_passes": 4,
+          "total_ood_explosions": 0,
+          "canon_buffer_size": 0,
+          "archetype_distribution": {
+            "Frontier Delver": 3,
+            "Crossover Alchemist": 1
+          },
+          "avalanche_sizes": [
+            3,
+            3
+          ],
+          "eureka_events": [
+            {
+              "tick": 6,
+              "type": "instrument",
+              "name": "spectrometer",
+              "author": "Galileo-016"
+            },
+            {
+              "tick": 7,
+              "type": "instrument",
+              "name": "calorimeter",
+              "author": "Sora-024"
+            }
+          ]
+        }
+      ],
+      "grpo_loss": -0.96519,
+      "personal_updates": [
+        "Lyra-001",
+        "Kael-018",
+        "Ada-019",
+        "Faraday-020",
+        "Orion-023",
+        "Hooke-031"
+      ],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 9840,
+      "elapsed_sec": 279.4,
+      "old_policy_scores": 32,
+      "lora_phylogeny": {
+        "n_players": 32,
+        "n_eff_weights": 26.413,
+        "mean_player_frob": 0.1781,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.01745,
+        "phi2_index": 0.0
+      }
+    }
+  ]
+}

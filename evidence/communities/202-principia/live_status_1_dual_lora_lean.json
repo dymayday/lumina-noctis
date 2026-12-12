@@ -1,0 +1,244 @@
+{
+  "arm": "1_dual_lora_lean",
+  "n_players": 32,
+  "total_ticks": 12,
+  "mode": "principia",
+  "status": "completed",
+  "model": ".local/mlx/Qwen3.5-4B-MLX-4bit",
+  "tick": 12,
+  "latest": {
+    "tick": 12,
+    "era": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "spectrometer"
+    ],
+    "registry_size": 4,
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "total_lean_checks": 91,
+    "total_lean_passes": 10,
+    "total_ood_explosions": 1,
+    "canon_buffer_size": 0,
+    "archetype_distribution": {
+      "Crossover Alchemist": 31,
+      "Lean Philosopher": 1
+    },
+    "avalanche_sizes": [
+      3,
+      3
+    ],
+    "eureka_events": [
+      {
+        "tick": 2,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Turing-009"
+      },
+      {
+        "tick": 2,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Maxwell-011"
+      }
+    ],
+    "grpo_loss": 0.0,
+    "personal_updates": [],
+    "json_parse_rate": 1.0,
+    "total_tokens_generated": 10352,
+    "elapsed_sec": 178.5,
+    "old_policy_scores": 6,
+    "lora_phylogeny": {
+      "n_players": 32,
+      "n_eff_weights": 7.637,
+      "mean_player_frob": 0.03773,
+      "trunk_frob": 0.0,
+      "mean_pairwise_cos": 0.02204,
+      "phi2_index": 0.0
+    }
+  },
+  "timeline": [
+    {
+      "tick": 4,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 28,
+      "total_lean_passes": 9,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 12,
+        "Crossover Alchemist": 20
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -1.81991,
+      "personal_updates": [
+        "Lyra-001",
+        "Kael-002",
+        "Ada-003",
+        "Turing-009",
+        "Maxwell-011",
+        "Galileo-016"
+      ],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 3016,
+      "elapsed_sec": 56.6,
+      "old_policy_scores": 6,
+      "lora_phylogeny": {
+        "n_players": 32,
+        "n_eff_weights": 5.929,
+        "mean_player_frob": 0.02838,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00836,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 8,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 59,
+      "total_lean_passes": 9,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 9,
+        "Continuum Artificer": 3,
+        "Crossover Alchemist": 20
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Maxwell-011"
+        }
+      ],
+      "convocation": {
+        "apprentices_crossed": 2,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      },
+      "grpo_loss": 0.0,
+      "personal_updates": [],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 6776,
+      "elapsed_sec": 117.4,
+      "old_policy_scores": 6,
+      "lora_phylogeny": {
+        "n_players": 32,
+        "n_eff_weights": 7.637,
+        "mean_player_frob": 0.03773,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.02204,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 12,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 91,
+      "total_lean_passes": 10,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Crossover Alchemist": 31,
+        "Lean Philosopher": 1
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": 0.0,
+      "personal_updates": [],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 10352,
+      "elapsed_sec": 178.5,
+      "old_policy_scores": 6,
+      "lora_phylogeny": {
+        "n_players": 32,
+        "n_eff_weights": 7.637,
+        "mean_player_frob": 0.03773,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.02204,
+        "phi2_index": 0.0
+      }
+    }
+  ]
+}

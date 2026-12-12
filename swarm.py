@@ -27,6 +27,7 @@ from principia.evolution import real_gemma4_runner as engine
 from principia.formal import lean_verifier
 from principia.world.continuum_pde import CHALLENGE_SOLVERS
 from transformers import AutoTokenizer, Gemma4ForConditionalGeneration
+from communities import DEFAULT_GUILDS, ROLES
 
 ARMS = {'dual': '1_dual_lora_lean', 'personal': '5_personal_loras_only', 'frozen': '3_frozen_rag'}
 MODELS = {
@@ -51,6 +52,11 @@ class LocalConfig(engine.RealGemmaRunConfig):
     temperature: float = 0.75
     lr_personal: float = 3e-4
     lr_trunk: float = 4e-4
+    scoring: str = 'eager'
+    mode: str = 'principia'
+    communities: int = 1
+    exchange_every: int = 2
+    guilds: tuple[str, ...] = ()
 
 
 @dataclass
@@ -129,6 +135,15 @@ class LocalWorld(engine.PrincipiaWorld):
 
 
 class LocalRun(engine.RealGemma4PrincipiaRunner):
+    def run(self):
+        if self.cfg.mode == 'principia':
+            return super().run()
+        from campaign import run_campaign
+
+        result = run_campaign(self)
+        engine._atomic_write_json(self.work_dir / f'final_{self.cfg.arm}.json', result)
+        return result
+
     def _capture_ref_subspace(self):
         if len(self.lora_modules) != 258:
             raise RuntimeError(f'Expected 258 wrapped projections, got {len(self.lora_modules)}')
@@ -158,8 +173,16 @@ class LocalRun(engine.RealGemma4PrincipiaRunner):
                     'player': player.player_id, 'completion': r['completion'], 'reward': r['step_reward'],
                     'status': outcome['status'], 'pde': outcome.get('pde'),
                 }
+                if self.cfg.mode != 'principia':
+                    record.update(community=r['community'], guild=r['guild'])
                 print(json.dumps(record, allow_nan=False), file=f)
-        loss = super().step_real_token_grpo_(rollouts)
+        groups = [[] for _ in range(self.cfg.communities)]
+        for row in rollouts:
+            groups[row['player'].player_idx % self.cfg.communities].append(row)
+        losses = []
+        for group in groups:
+            losses.append(super().step_real_token_grpo_(group))
+        loss = sum(losses) / len(groups)
         if not math.isfinite(loss):
             raise FloatingPointError('Nonfinite GRPO loss')
         torch.mps.empty_cache()
@@ -226,6 +249,10 @@ def parse_run(argv):
     parser.add_argument('--backend', choices=('auto', 'mlx', 'omlx'), default='auto')
     parser.add_argument('--omlx-port', type=int, default=8000)
     parser.add_argument('--arm', choices=ARMS, default='dual')
+    parser.add_argument('--mode', choices=('principia', 'archipelago', 'guilds'), default='principia')
+    parser.add_argument('--communities', type=int, help='Equal groups of at least two agents')
+    parser.add_argument('--exchange-every', type=int, help='Rounds between meetings in community modes')
+    parser.add_argument('--guilds', help='One strategy per group, comma-separated: ' + ', '.join(ROLES))
     parser.add_argument('--agents', type=int, default=4)
     parser.add_argument('--wave', type=int, default=2)
     parser.add_argument('--batch', default='1', help='Direct MLX agents per GPU batch, 1–16 or auto')
@@ -248,6 +275,8 @@ def parse_run(argv):
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
         for key, value in settings.items():
+            if key == 'guilds' and isinstance(value, list) and all(isinstance(v, str) for v in value):
+                value = ','.join(value)
             if key in ('config', 'help', 'out', 'dry_run') or not key.isidentifier() or type(value) not in (int, float, str):
                 parser.error(f'Invalid run setting: {key}')
             defaults.append(f"--{key.replace('_', '-')}={value}")
@@ -258,6 +287,30 @@ def parse_run(argv):
         parser.error(f'Use 4–{max_agents} agents, with wave size 1–{max_wave} dividing the population.')
     if args.rounds < 1 or not 64 <= args.tokens <= 512:
         parser.error('Use at least one round and a token limit of 64–512.')
+    if args.mode == 'principia':
+        if args.communities not in (None, 1) or args.exchange_every is not None:
+            parser.error('Principia uses one world with the original two-round meeting schedule.')
+        args.communities = 1
+    else:
+        if args.communities is None:
+            choices = [n for n in range(2, min(8, args.agents // 2) + 1) if args.agents % n == 0]
+            args.communities = max(choices, default=0)
+        if not 2 <= args.communities <= args.agents // 2 or args.agents % args.communities:
+            parser.error('Use at least two equal communities of at least two agents each.')
+    if args.exchange_every is not None and args.exchange_every < 1:
+        parser.error('Exchange interval must be positive.')
+    guilds = ()
+    if args.mode == 'guilds':
+        if args.guilds is not None:
+            guilds = tuple(v.strip() for v in args.guilds.split(','))
+        elif args.communities >= 8:
+            guilds = tuple(DEFAULT_GUILDS[i % 8] for i in range(args.communities))
+        else:
+            guilds = tuple(list(ROLES)[i % len(ROLES)] for i in range(args.communities))
+        if len(guilds) != args.communities or any(v not in ROLES for v in guilds):
+            parser.error('Provide exactly one valid strategy per guild.')
+    elif args.guilds is not None:
+        parser.error('Only guilds mode accepts a strategy list.')
     if not 0 <= args.seed < 2**32 or not 1 <= args.threads <= 128:
         parser.error('Use a 32-bit unsigned seed and 1–128 threads.')
     if not (0 < args.temperature <= 2 and 0 <= args.kl_beta <= 1
@@ -283,13 +336,17 @@ def parse_run(argv):
     if not 1 <= args.omlx_port <= 65535:
         parser.error('Invalid oMLX port.')
     ticks = args.agents // args.wave
+    interval = args.exchange_every or 2
     suffix = f'{args.model}-{args.arm}' if qwen else args.arm
+    if args.mode != 'principia':
+        suffix += f'-{args.mode}'
     out = args.out or ROOT / 'results' / time.strftime(f'%Y%m%d-%H%M%S-{suffix}')
     config = QwenConfig if qwen else LocalConfig
     cfg = config(
         arm=ARMS[args.arm], work_dir=str(out), hf_model_id=str(MODELS[args.model]),
         n_players=args.agents, players_per_wave=args.wave, total_ticks=args.rounds * ticks,
-        day_ticks=ticks, convocation_ticks=2 * ticks, max_new_tokens=args.tokens, seed=args.seed,
+        day_ticks=ticks, convocation_ticks=interval * ticks, max_new_tokens=args.tokens, seed=args.seed,
+        mode=args.mode, communities=args.communities, exchange_every=interval, guilds=guilds,
         temperature=args.temperature, kl_beta=args.kl_beta, lr_personal=args.lr_personal, lr_trunk=args.lr_trunk,
         threads=args.threads,
     )

@@ -53,7 +53,7 @@ Use Ctrl-C to stop the server. The launcher checks the model ID. It cannot check
 
 For comparisons, force `--backend mlx` or `--backend omlx` to prevent mixing. Use the isolated oMLX server above and disable **Force Sampling** both globally and for the model so it honors the requested temperature, top-p and top-k. In the final report `backend` is `mlx`, `omlx` or `mixed`. The field `omlx_decisions` counts decisions served before any fallback. Token counts include padding and oMLX output is re-tokenized locally, which limits their usefulness for timing comparisons.
 
-These runs change the backbone, precision and adapter coverage relative to §2.7. They are not a live port of the Qwen3 alloy experiments. Gemma remains the default for the recorded experiment. After installing both Qwen sizes, run `RUN_QWEN_FIXTURES=1 .venv/bin/python -m pytest -q -s test_local.py` for the two scripted controls. These substitute known actions for generation and check personal updates and a verified shared update.
+These runs change the backbone, precision and adapter coverage relative to §2.7. They are not a live port of the Qwen3 alloy experiments. Gemma remains the default for the recorded experiment. After installing both Qwen sizes, run `RUN_QWEN_FIXTURES=1 .venv/bin/python -m pytest -q -s test_local.py` for the scripted controls. They substitute known actions for generation and check personal updates and a verified shared update. The two-community controls for 4B and Gemma also check that a second lab can use a verified result without receiving discovery credit.
 
 ## Sizing a swarm
 
@@ -61,9 +61,18 @@ Direct MLX uses `mlx_cache_mib = 512` for its process-wide cache of free GPU buf
 
 Qwen defaults to `scoring = "selected"`. The original GRPO trainer ranks decisions after royalties settle. Only when it reads an eligible decision’s old-policy score does the runner evaluate that response under the unchanged personal weights, before the optimizer step. It retains a separate forward pass with the original prompt and completion text. To compare against scoring every response at generation time, use `--scoring eager`. The cumulative count is `old_policy_scores` in the timeline and final report. Frozen runs need no old-policy scores.
 
+We compared both changes together in [two matched pairs](../evidence/performance/matched-16.json) on the 64 GiB M3 Max. Each trial ran Qwen3.5-4B with 16 agents, one round, seed 101, waves and batches of eight, and a 256-token limit. The original runner went first in pair one and second in pair two.
+
+| Runner | Old scores | Wall time (pair 1, pair 2) | Peak process GB (pair 1, pair 2) |
+| --- | ---: | ---: | ---: |
+| Original with the default MLX cache | 16 | 44.15 s, 32.81 s | 13.91, 13.91 |
+| Selected scoring with a 512 MiB cache | 4 | 34.48 s, 26.83 s | 6.60, 6.61 |
+
+Mean peak footprint fell 52.5% and mean elapsed time fell 20.3%. All four runs had identical [decision logs](../evidence/performance/decisions-16.jsonl), selected scores, loss, gradient hashes and final personal B weight hashes. In the records, `selected` holds zero-based player indices, `old` holds the scores by player and `gradients`, `B` and `decisions` hold SHA-256 digests. These results cover one short workload. They do not isolate the effect of either change or guarantee a speedup on longer runs.
+
 Start from [laptop.toml](../profiles/laptop.toml) for 32 agents or [large.toml](../profiles/large.toml) for an experimental 128-agent run. Both use the same 4B checkpoint. The larger profile schedules 512 decisions. Preview the resolved settings with `--dry-run` before committing to a long run.
 
-We tested the laptop profile on an M3 Max with 64 GiB. The 64-agent command below peaked at 21.58 GB of process memory over two rounds. This measurement depends on the workload. Automatic sizing adjusts generation width only, so it cannot guarantee a fit on a smaller Mac.
+We tested the laptop profile on an M3 Max with 64 GiB. The [64-agent run](../evidence/performance/field-64.json) below peaked at 6.93 GB of process memory over two rounds and computed six old scores for 128 decisions. A historical run peaked at 21.58 GB. The replies differed starting at decision 17, so these runs cannot establish a speedup. Automatic sizing adjusts generation width only, so it cannot guarantee a fit on a smaller Mac.
 
 ```bash
 .venv/bin/python swarm.py --config profiles/laptop.toml --dry-run
@@ -71,18 +80,79 @@ We tested the laptop profile on an M3 Max with 64 GiB. The 64-agent command belo
 .venv/bin/python swarm.py --config profiles/large.toml --model qwen3.5-9b --batch 4 --dry-run
 ```
 
-Use a flat TOML file. Command-line overrides take priority. Set `model`, `arm`, `agents`, `wave`, `rounds`, `tokens`, `seed`, `temperature`, `kl_beta`, `lr_personal` and `lr_trunk` to define the experiment. Use `batch`, `backend`, `omlx_port` and `threads` for the local runtime. The thread count applies to PyTorch CPU work. Pass `--out` on the command line. The output directory records the resolved settings in `config.json`.
+Use a flat TOML file. Command-line overrides take priority. Set `model`, `arm`, `agents`, `wave`, `rounds`, `tokens`, `seed`, `temperature`, `kl_beta`, `lr_personal` and `lr_trunk` to define the experiment. Use `batch`, `backend`, `omlx_port`, `scoring`, `mlx_cache_mib` and `threads` for the local runtime. The thread count applies to PyTorch CPU work. Pass `--out` on the command line. The output directory records the resolved settings in `config.json`.
 
 - **Population** counts distinct agents. Every agent acts once per round. Qwen allows 4–256 agents with waves of 1–16. Gemma retains its 4–32 agents and waves of 1–4. A wave must divide the population evenly. The upper bounds are configuration limits. Larger runs can take hours.
 - **Wave size** controls when agents see each other’s results. All prompts in a wave use one snapshot. The world applies the responses in player order after generation finishes. A wider wave gives agents fewer opportunities to react.
 - **Batch size** controls direct MLX generation inside a wave. Each row uses its own personal adapter in trainable arms. For example, `wave = 8` and `batch = 3` run batches of 3, 3 and 2. If memory is tight, lower the batch first. Different batch sizes change sampling and floating-point behavior even with the same seed. oMLX receives individual requests and manages its own batching. Gemma uses its original wave batching.
-- **Learning** still follows the released runner. At most 12 qualifying decisions receive a personal gradient update per round, even with 256 agents. This is separate from mentorship. The shared update requires an accepted proposal.
+- **Learning** uses the released trainer. At most 12 qualifying decisions receive a personal gradient update per round in Principia. Each independent community applies that cap locally. The shared update requires an accepted proposal.
 
 With `batch = "auto"`, the launcher reads Metal’s recommended working set once. For 4B it starts at 1 and selects 4, 8 or 16 at 22, 40 or 72 GiB respectively, capped at the wave size. For 9B it uses 60% of the same budget to leave more headroom. This heuristic cannot see what other apps will allocate. It never changes the model, population, wave, token limit or rounds. Run one campaign at a time. Use a fixed numeric batch for timing comparisons.
 
+## Scientific communities
+
+`mode` determines who shares scientific results. The separate `arm` setting controls whether agents learn from them. With the default `principia` mode all players use the same registry, instruments, observations, reward comparison group and mentor pool. This is the original organizational baseline. A Qwen run still differs from the paper's Gemma experiment.
+
+Use the same [benchmark profile](../profiles/benchmark.toml) to change one setting at a time.
+
+```bash
+.venv/bin/python swarm.py --config profiles/benchmark.toml --mode principia
+.venv/bin/python swarm.py --config profiles/benchmark.toml --mode archipelago --communities 8
+.venv/bin/python swarm.py --config profiles/benchmark.toml --mode guilds --communities 8
+```
+
+In `archipelago`, all agents begin as generalists. In `guilds`, each community also gets a strategy in its prompt. This is guidance. All agents can choose any valid action. Both use the same Lean and simulator checks. The following settings can be added to a copy of the benchmark profile. Omit `guilds` when using another mode.
+
+```toml
+mode = "guilds"
+communities = 8
+exchange_every = 2
+guilds = ["conservative", "conservative", "parameters", "parameters", "equations", "equations", "repair", "free"]
+```
+
+The list above is the eight-group default. The strategies favor small changes, unexplored physical parameters, alternative equations and proof repair. The `free` group gets the original prompt. To override the list from the command line, pass `--guilds` followed by the names separated by commas. Choose equal groups of at least two agents. Without an explicit count the launcher picks the largest valid divisor up to eight. Use at least four agents per group for disjoint mentor and apprentice pools. With two agents the released pairing rule compares each agent with itself, so no mentorship occurs.
+
+Agents join groups in round-robin order. With eight groups, players 1, 9, 17 and 25 share a laboratory. Each group has a local registry, frontier, instruments, public board, proof queue, royalties and simulator history. Notebooks and personal weights belong to individual agents. The groups share one resident model, so generation can batch across groups. Personal training compares rewards within each group. Per-group selection can change the total number of gradient updates at a fixed decision budget.
+
+At the end of every `exchange_every` rounds, each group imports missing Lean-verified seeds and accepted compositions with passing physics results. Imports unlock the corresponding frontier. They carry no new reward, discovery count or training example. If groups independently found the same composition, each keeps its own record. Exchange skips matches by PRINCIPIA signature even when IDs differ. Imported records start with zero local citations and child counts. Failed experiments, instruments and notebooks stay local. Mentorship runs within each group at the meeting. In `dual`, the original shared adapter is updated once from eligible examples across the population. Schedule at least one further round after a meeting to see its effects. No extra meeting is inserted at shutdown.
+
+Run `.venv/bin/python benchmark.py --seeds 101 202 --quiet-start` for six separate processes with reversed mode order on the second seed. `--quiet-start` waits for four consecutive five-second readings with at least 55% CPU idle and one-minute load below the logical core count before each trial. It stops after ten minutes without a quiet window. Waiting time is excluded. The default profile fixes Qwen3.5-4B, 32 agents, eight per wave and batch, three rounds, 256 completion tokens and the dual arm. Choose a different common TOML file with `--config`. Leave mode-specific fields and the seeds to the benchmark CLI.
+
+The benchmark checks all three configurations before running the first model. Its output folder contains `summary.json`, one log per process and one complete run directory per seed and mode.
+
+- **Cost.** Time includes process startup, model loading, generation, verification, training and shutdown. Peak process footprint comes from macOS `/usr/bin/time -l` in decimal GB. It excludes any separate oMLX server.
+- **Learning.** `agents_updated` counts distinct agents who received an optimizer step. `crossovers` counts mentorship events. The original Gemma runner omits some counters, shown as `null` in the summary.
+- **Exploration.** `distinct_replies` counts distinct saved completion strings. `simulations` counts all attempts that reached physics. `distinct_physics_outcomes` groups them by challenge, simulated metric and field diagnostics at the simulator’s recorded precision. Different predictions can refer to the same physical outcome.
+- **Verification.** `accepted` counts successful registrations in their original labs. `novel` counts distinct accepted compositions meeting the simulator’s novelty criterion, using PRINCIPIA’s composition signature. This criterion applies within the benchmark.
+- **Sharing.** The `exchanges` field in each final report records the IDs imported per group. The final report includes one record per verified signature across the labs, even when the last round falls between meetings. The first group in schedule order with that signature supplies the record.
+
+Replay one or more runs by passing their directories to `.venv/bin/python evidence/check_evidence.py`. Replay verifies recorded actions, rewards, group assignments, simulator outputs and exchanges. It does not regenerate text or recompute training.
+
+### Six runs on one Mac
+
+We ran the [benchmark profile](../profiles/benchmark.toml) on the 64 GiB M3 Max with direct MLX and Qwen3.5-4B. Each run gave 32 agents three turns each. The community modes used eight groups of four, with one exchange after round two. Seed 101 ran in table order and seed 202 in reverse. Each process started after a quiet window. Other work on the Mac could still affect timings.
+
+| Mode | Seconds per run (101, 202) | Highest peak GB | Agents updated (101, 202) | Old scores / 192 | Simulations | Distinct physics outcomes | Accepted |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Principia | 169.41, 184.51 | 6.897 | 6, 6 | 12 | 1 | 1 | 0 |
+| Archipelago | 278.13, 237.07 | 6.935 | 26, 25 | 71 | 5 | 2 | 0 |
+| Guilds | 281.75, 285.44 | 6.890 | 21, 23 | 64 | 10 | 6 | 0 |
+
+Counts in the last four columns pool both seeds. We deduplicated physical outcomes across the two runs of each mode. All 576 replies parsed. The shared adapter stayed at zero in every run.
+
+Principia finished fastest on both seeds. More agents received personal updates in Archipelago and Guilds because each group selected its own learners. Across the six runs, only 147 of 576 decisions needed old-policy scores. Equal decision budgets still produced different amounts of training, generation and verification work.
+
+Guilds reached the simulator most often. Its stiffest beam reached [2,165 kN·m²](../evidence/communities/101-guilds/decisions.jsonl#L55), below the 2,400 target. Another agent [predicted its beam within 5.2%](../evidence/communities/202-guilds/decisions.jsonl#L84), but that beam reached just 1,391 kN·m². These short trials show differences in exploration. Two seeds and zero accepted proposals leave the effect on discovery rates open.
+
+The [per-run summary](../evidence/communities/summary.json) links each measurement to its seed and mode. Each [run directory](../evidence/communities/) includes the recorded decisions, reports and a `measurements.txt` excerpt with the pre-run CPU samples, elapsed seconds and peak bytes. After `./setup.sh replay`, check all six runs without downloading the weights.
+
+```bash
+.venv/bin/python evidence/check_evidence.py evidence/communities/*-*/
+```
+
 ## Reading a live run
 
-A **round** gives each agent one decision. A **wave** is the group acting on one snapshot of the world. With eight agents in waves of two, one round takes four ticks. The agents update personal adapters after each round in the trainable modes. Every two rounds, the runner can pair mentors with apprentices and, in `dual`, consolidate eligible solutions into the shared adapter, called the **trunk**.
+A **round** gives each agent one decision. A **wave** is the group acting on one snapshot of their respective worlds. With eight agents in waves of two, one round takes four ticks. The agents update personal adapters after each round in the trainable modes. At meetings, every two rounds by default, the runner can pair mentors with apprentices and, in `dual`, consolidate eligible solutions into the shared adapter, called the **trunk**.
 
 | `--arm` | Personal learning | Shared trunk learning |
 | --- | --- | --- |
@@ -122,21 +192,21 @@ The three earlier pilots used the release’s KL coefficient of 0.03, its [hard-
 
 ### What the checks establish
 
-**Replay.** The [archive](../evidence/) preserves the original decision lines and copies of the config, final report and last live status with the absolute model path replaced by `.local/gemma`. [The checker](../evidence/check_evidence.py) applies the actions in order and compares status, reward, simulator output and key final counts. It does not rerun generation, training or timing. Four `PASS` lines cover 96 actions, not 96 discoveries.
+**Replay.** The [archive](../evidence/) preserves the original decision lines and copies of the config, final report and last live status with machine-specific model paths converted to relative paths. [The checker](../evidence/check_evidence.py) applies the actions in order and compares status, reward, simulator output and key final counts. It does not rerun generation, training or timing. By default, four `PASS` lines cover the 96 actions in the Gemma pilots.
 
 **Tests.** After `./setup.sh replay`, run the local checks and pinned upstream suite together:
 
 ```bash
-.venv/bin/python -m pytest -q test_local.py reference/Principia/tests/test_principia_suite.py
+.venv/bin/python -m pytest -q test_local.py test_modes.py reference/Principia/tests/test_principia_suite.py
 ```
 
-After full setup, include the optional model-backed positive control:
+After full setup, include the Gemma controls for Principia and Archipelago.
 
 ```bash
-RUN_GEMMA_FIXTURE=1 .venv/bin/python -m pytest -q -s test_local.py reference/Principia/tests/test_principia_suite.py
+RUN_GEMMA_FIXTURE=1 .venv/bin/python -m pytest -q -s test_local.py test_modes.py reference/Principia/tests/test_principia_suite.py
 ```
 
-The [control](../test_local.py) substitutes four known actions from the upstream `test_04` scenario for generation. Gemma still computes token probabilities and gradients. Lean and the simulator accept the known Zone II solution and the shared trunk reached rank 4 in testing. This checks that shared learning can occur. It is **not an autonomous discovery**. The pinned Transformers version can warn about the runner’s deprecated gradient checkpointing API.
+The [controls](../test_local.py) substitute four known actions from the upstream `test_04` scenario for generation. In Archipelago, the second lab attempts proof repairs while the first lab runs those actions. Gemma still computes token probabilities and gradients. Lean and the simulator accept the known Zone II solution and the shared trunk reached rank 4 in testing. This checks that shared learning can occur. It is **not an autonomous discovery**. The pinned Transformers version can warn about the runner’s deprecated gradient checkpointing API.
 
 **Cached alloy refit.** The [refit launcher](../refit.py) runs the official evaluator on 208 cached training cells and 280 held-out defect and strain cells. It writes `results/refit.json` and exits nonzero if either comparison fails. [All saved metrics](../evidence/refit.json) matched the release at its reported precision. The refit for Table S8’s 128-agent/48-round run retained three law terms and gave R² 0.7513 and stress MAE 1.8227 GPa. The 256-agent/32-round refit retained four terms and gave 0.7419 and 1.5371 GPa. These are not fresh atomistic simulations, live Qwen3 swarms or the 0.98 GPa result selected by cross-validation during live training.
 

@@ -1,0 +1,10 @@
+model = "qwen3.5-4b"
+arm = "dual"
+backend = "mlx"
+agents = 32
+wave = 8
+batch = 8
+rounds = 3
+tokens = 256
+scoring = "selected"
+mlx_cache_mib = 512

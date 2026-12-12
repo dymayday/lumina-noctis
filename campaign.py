@@ -8,6 +8,7 @@ import time
 import torch
 
 from principia.evolution import real_gemma4_runner as engine
+from communities import Communities
 
 
 class Rollout(dict):
@@ -42,6 +43,7 @@ def generate_wave(runner, players, prompts):
             module.active_player_ids = None
     tokens = output[:, enc.input_ids.shape[1]:]
     runner.total_tokens_generated += int(tokens.numel())
+    runner.unpadded_tokens += int((tokens != runner.tok.pad_token_id).sum().item())
     texts = runner.tok.batch_decode(tokens, skip_special_tokens=True)
     rows = [Rollout(runner, *row) for row in zip(players, prompts, texts, strict=True)]
     if cfg.scoring == 'eager' and cfg.arm != '3_frozen_rag':
@@ -53,11 +55,12 @@ def generate_wave(runner, players, prompts):
     return rows
 
 
-def apply_wave(runner, rows):
+def apply_wave(runner, network, rows):
     path = runner.work_dir / f'llm_generations_{runner.cfg.arm}.jsonl'
     with path.open('a') as log:
         for index, row in enumerate(rows):
             player = row['player']
+            row.update(community=network.index(player) + 1, guild=network.role(player))
             text = row.raw_text.strip()
             parsed = engine.extract_first_json_object(text)
             row['valid_json'] = parsed is not None
@@ -69,7 +72,7 @@ def apply_wave(runner, rows):
                 outcome = {'status': 'invalid_json'}
             else:
                 runner.valid_json_count += 1
-                outcome = runner.world.execute_player_decision(player, parsed)
+                outcome = network.site(player).execute_player_decision(player, parsed)
             row['step_reward'] = player.direct_reward_day - before
             status = outcome['status']
             if status == 'breakthrough_accepted':
@@ -82,31 +85,39 @@ def apply_wave(runner, rows):
 def run_campaign(runner):
     cfg = runner.cfg
     world = runner.world
+    network = Communities(world, cfg)
+    runner.unpadded_tokens = 0
     start = time.perf_counter()
     scored = 0
-    common = dict(arm=cfg.arm, n_players=cfg.n_players, total_ticks=cfg.total_ticks)
+    common = dict(arm=cfg.arm, n_players=cfg.n_players, total_ticks=cfg.total_ticks, mode=cfg.mode)
     for first in range(0, cfg.total_ticks, cfg.day_ticks):
         rows = []
         for offset in range(cfg.day_ticks):
             world.tick = first + offset + 1
-            if world.tick == cfg.burn_library_at_tick:
-                world.burn_academy_library_()
+            network.start_tick(world.tick)
             idx = offset * cfg.players_per_wave
             players = world.players[idx:idx + cfg.players_per_wave]
-            prompts = [runner._format_chat_prompt(engine.build_scientific_player_prompt(world, p)) for p in players]
+            prompts = [runner._format_chat_prompt(network.prompt(p)) for p in players]
             wave = generate_wave(runner, players, prompts)
-            apply_wave(runner, wave)
+            apply_wave(runner, network, wave)
             rows.extend(wave)
+        steps = runner.lora_modules[0]._adam_step if runner.lora_modules else {}
+        before = steps.copy()
         loss = runner.step_real_token_grpo_(rows)
+        updated = [p.player_id for p in world.players if steps.get(p.player_idx, 0) > before.get(p.player_idx, 0)]
         scored += sum('old_lp' in row for row in rows)
         for player in world.players:
             player.reset_day_returns()
-        snapshot = world.snapshot_summary()
+        meeting = None
         if world.tick % cfg.convocation_ticks == 0:
-            snapshot['convocation'] = runner.step_real_convocation_()
+            meeting = network.meet(runner)
             runner.save_checkpoint(world.tick)
+        snapshot = network.summary()
+        if meeting:
+            snapshot['convocation'] = meeting
         phylo = engine.compute_lora_phylogeny_metrics(runner.lora_modules)
-        snapshot.update(grpo_loss=round(loss, 5), json_parse_rate=round(runner.valid_json_count / runner.total_decisions, 4),
+        snapshot.update(grpo_loss=round(loss, 5), personal_updates=updated,
+                        json_parse_rate=round(runner.valid_json_count / runner.total_decisions, 4),
                         total_tokens_generated=runner.total_tokens_generated, elapsed_sec=round(time.perf_counter() - start, 1),
                         old_policy_scores=scored, lora_phylogeny={k: v for k, v in phylo.items()
                                                                 if k not in ('cos_matrix_sample', 'player_norms')})
@@ -118,8 +129,9 @@ def run_campaign(runner):
     return dict(common, status='completed', hf_model_id=cfg.hf_model_id, device=cfg.device,
                 total_tokens_generated=runner.total_tokens_generated, old_policy_scores=scored,
                 json_parse_rate=snapshot['json_parse_rate'], elapsed_sec=round(time.perf_counter() - start, 2),
-                final_summary=world.snapshot_summary(), final_lora_phylogeny=phylo, timeline=runner.timeline,
-                accepted_registry={k: v.to_dict() for k, v in world.registry.items()},
+                final_summary=network.summary(), final_lora_phylogeny=phylo, timeline=runner.timeline,
+                exchanges=network.exchanges, unpadded_tokens=runner.unpadded_tokens,
+                accepted_registry={r.comp.comp_id: r.to_dict() for r in network.verified_by_signature().values()},
                 player_phenotypes=[dict(player_id=p.player_id, archetype=p.dominant_archetype,
                                         action_counts=[round(float(x), 3) for x in p.action_counts],
                                         discoveries_made=int(p.discoveries_made),
