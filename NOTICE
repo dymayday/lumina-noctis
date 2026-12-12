@@ -19,6 +19,8 @@ Its separate refit launcher uses the By Their Own Making evaluator.
 The experimental Qwen3.5 backend uses MLX and the mlx-community 4-bit
 conversions of Qwen/Qwen3.5-4B and Qwen/Qwen3.5-9B (Apache 2.0).
 It adapts the final decoder block and reuses PRINCIPIA's adapter updates.
+campaign.py adapts the release's campaign loop, including the timing of
+old-policy scoring and the recording of performance metrics.
 
 The upstream code, data, model weights and Lean toolchain are fetched
 separately by setup.sh under their respective terms.

@@ -63,6 +63,24 @@ def test_scripted_trunk_update(tmp_path, monkeypatch, model):
     assert result['final_lora_phylogeny']['trunk_frob'] > 0
     assert any(torch.count_nonzero(moment) and torch.count_nonzero(m.B_pers[pid])
                for m in runner.lora_modules for pid, moment in m._adam_m1.items())
+    if model != 'gemma':
+        assert 0 < result['old_policy_scores'] < cfg.n_players
+
+
+def test_selected_score_preserves_text_and_uses_pre_update_weights():
+    from campaign import Rollout
+    calls = []
+
+    def score(prompt, text, player, row):
+        assert not torch.is_grad_enabled()
+        calls.append((prompt, text, player))
+        return torch.tensor(-1.25)
+
+    runner = SimpleNamespace(cfg=swarm.QwenConfig(), model=SimpleNamespace(logprob=score))
+    first, second = [Rollout(runner, SimpleNamespace(player_idx=i), 'a prompt', '  {}\n') for i in (4, 7)]
+    assert first['old_lp'] == first['old_lp'] == -1.25
+    assert calls == [('a prompt', '  {}\n', 4)]
+    assert 'old_lp' not in second
 
 
 def test_mlx_personal_gradient_matches_projection():

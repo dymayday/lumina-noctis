@@ -57,6 +57,10 @@ These runs change the backbone, precision and adapter coverage relative to §2.7
 
 ## Sizing a swarm
 
+Direct MLX uses `mlx_cache_mib = 512` for its process-wide cache of free GPU buffers. This leaves the model, active tensors and live attention state intact. The limit does not cap total memory. Use `--mlx-cache-mib -1` in a fresh process to leave MLX at its library default, or 0 to disable this cache. The setting does not control a separate oMLX server.
+
+Qwen defaults to `scoring = "selected"`. The original GRPO trainer ranks decisions after royalties settle. Only when it reads an eligible decision’s old-policy score does the runner evaluate that response under the unchanged personal weights, before the optimizer step. It retains a separate forward pass with the original prompt and completion text. To compare against scoring every response at generation time, use `--scoring eager`. The cumulative count is `old_policy_scores` in the timeline and final report. Frozen runs need no old-policy scores.
+
 Start from [laptop.toml](../profiles/laptop.toml) for 32 agents or [large.toml](../profiles/large.toml) for an experimental 128-agent run. Both use the same 4B checkpoint. The larger profile schedules 512 decisions. Preview the resolved settings with `--dry-run` before committing to a long run.
 
 We tested the laptop profile on an M3 Max with 64 GiB. The 64-agent command below peaked at 21.58 GB of process memory over two rounds. This measurement depends on the workload. Automatic sizing adjusts generation width only, so it cannot guarantee a fit on a smaller Mac.

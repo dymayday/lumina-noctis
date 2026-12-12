@@ -60,6 +60,8 @@ class QwenConfig(LocalConfig):
     backend: str = 'auto'
     omlx_port: int = 8000
     batch_size: int = 1
+    scoring: str = 'selected'
+    mlx_cache_mib: int = 512
 
 
 class HostLookup(torch.nn.Module):
@@ -196,7 +198,9 @@ class QwenRun(LocalRun):
         ])
 
     def run(self):
-        result = super().run()
+        from campaign import run_campaign
+
+        result = run_campaign(self)
         backend = 'mixed' if 0 < self.model.served < self.total_decisions else self.model.backend
         result.update(backend=backend, omlx_decisions=self.model.served,
                       adapter_projections=len(self.lora_modules))
@@ -225,6 +229,8 @@ def parse_run(argv):
     parser.add_argument('--agents', type=int, default=4)
     parser.add_argument('--wave', type=int, default=2)
     parser.add_argument('--batch', default='1', help='Direct MLX agents per GPU batch, 1–16 or auto')
+    parser.add_argument('--scoring', choices=('selected', 'eager'), help='Qwen old-policy scoring schedule')
+    parser.add_argument('--mlx-cache-mib', type=int, help='MLX free buffer target in MiB, -1 for library default')
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--tokens', type=int, default=256)
     parser.add_argument('--seed', type=int, default=101)
@@ -266,6 +272,10 @@ def parse_run(argv):
         parser.error('Use a batch size from 1 to the wave size, or auto for Qwen.')
     if not qwen and args.batch != 1:
         parser.error('Independent batch sizing is only supported for Qwen on MLX.')
+    if not qwen and (args.scoring is not None or args.mlx_cache_mib is not None):
+        parser.error('Scoring and MLX cache settings require Qwen.')
+    if args.mlx_cache_mib is not None and not -1 <= args.mlx_cache_mib < 2**43:
+        parser.error('Use a nonnegative MLX cache size in MiB or -1.')
     if not qwen and args.backend != 'auto':
         parser.error('Gemma uses PyTorch MPS. Select a Qwen model for MLX or oMLX.')
     if args.backend == 'omlx' and args.arm != 'frozen':
@@ -285,6 +295,10 @@ def parse_run(argv):
     )
     if qwen:
         cfg.backend, cfg.omlx_port, cfg.batch_size = args.backend, args.omlx_port, args.batch
+        if args.scoring is not None:
+            cfg.scoring = args.scoring
+        if args.mlx_cache_mib is not None:
+            cfg.mlx_cache_mib = args.mlx_cache_mib
     return args, cfg
 
 

@@ -136,6 +136,8 @@ class QwenPolicy(torch.nn.Module):
         self.backend = 'mlx'
 
     def load_direct(self):
+        if self.cfg.mlx_cache_mib >= 0:
+            mx.set_cache_limit(self.cfg.mlx_cache_mib * 1024**2)
         self.net, _ = load_model(self.path)
         mx.random.seed(self.cfg.seed)
         if not self.frozen:
