@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import time
+import tomllib
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -20,6 +21,7 @@ os.environ['HF_HUB_OFFLINE'] = '1'
 os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '1'
 os.environ['TOKENIZERS_PARALLELISM'] = 'false'
 
+import numpy as np
 import torch
 from principia.evolution import real_gemma4_runner as engine
 from principia.formal import lean_verifier
@@ -27,6 +29,11 @@ from principia.world.continuum_pde import CHALLENGE_SOLVERS
 from transformers import AutoTokenizer, Gemma4ForConditionalGeneration
 
 ARMS = {'dual': '1_dual_lora_lean', 'personal': '5_personal_loras_only', 'frozen': '3_frozen_rag'}
+MODELS = {
+    'gemma': LOCAL / 'gemma',
+    'qwen3.5-4b': LOCAL / 'mlx/Qwen3.5-4B-MLX-4bit',
+    'qwen3.5-9b': LOCAL / 'mlx/Qwen3.5-9B-MLX-4bit',
+}
 
 
 LEAN = LOCAL / 'lean/bin/lean'
@@ -38,11 +45,21 @@ lean_verifier.find_lean_binaries = lambda: (str(LEAN), str(LAKE))
 class LocalConfig(engine.RealGemmaRunConfig):
     device: str = 'mps'
     hf_model_id: str = str(LOCAL / 'gemma')
+    threads: int = 4
     k_ref: int = 16
     kl_beta: float = 0.02
     temperature: float = 0.75
     lr_personal: float = 3e-4
     lr_trunk: float = 4e-4
+
+
+@dataclass
+class QwenConfig(LocalConfig):
+    hf_model_id: str = str(MODELS['qwen3.5-4b'])
+    device: str = 'cpu'
+    backend: str = 'auto'
+    omlx_port: int = 8000
+    batch_size: int = 1
 
 
 class HostLookup(torch.nn.Module):
@@ -147,40 +164,153 @@ class LocalRun(engine.RealGemma4PrincipiaRunner):
         return loss
 
 
-def main():
-    parser = argparse.ArgumentParser(description='Small live PRINCIPIA campaign on Apple Silicon')
+class QwenRun(LocalRun):
+    def __init__(self, cfg):
+        from qwen_mlx import QwenPolicy
+
+        self.cfg = cfg
+        torch.manual_seed(cfg.seed)
+        np.random.seed(cfg.seed)
+        self.dev = torch.device(cfg.device)
+        self.work_dir = Path(cfg.work_dir)
+        self.world = LocalWorld(n_players=cfg.n_players, seed=cfg.seed,
+                                require_lean_verification=True, strict_llm_authoring=True)
+        self.model = QwenPolicy(cfg)
+        self.tok = self.model.tok
+        self.lora_modules = self.model.adapters
+        self._configure_arm_flags()
+        self.model.capture([self.model.format_prompt(engine.build_scientific_player_prompt(self.world, p))
+                            for p in self.world.players[:4]])
+        self.canon_text_pairs = []
+        self._last_distilled_canon_len = 0
+        self.timeline = []
+        self.total_tokens_generated = self.valid_json_count = self.total_decisions = 0
+
+    def _format_chat_prompt(self, raw_prompt):
+        return self.model.format_prompt(raw_prompt)
+
+    def _compute_completion_logprobs(self, prompt_texts, completion_texts, player_ids_t):
+        return torch.stack([
+            self.model.logprob(prompt, text, None if player_ids_t is None else player_ids_t[i].item(), i)
+            for i, (prompt, text) in enumerate(zip(prompt_texts, completion_texts, strict=True))
+        ])
+
+    def run(self):
+        result = super().run()
+        backend = 'mixed' if 0 < self.model.served < self.total_decisions else self.model.backend
+        result.update(backend=backend, omlx_decisions=self.model.served,
+                      adapter_projections=len(self.lora_modules))
+        engine._atomic_write_json(self.work_dir / f'final_{self.cfg.arm}.json', result)
+        return result
+
+
+def batch_limit(model, wave, working_set):
+    gib = working_set / (1024 ** 3)
+    if model == 'qwen3.5-9b':
+        gib *= 0.6
+    width = 16 if gib >= 72 else 8 if gib >= 40 else 4 if gib >= 22 else 1
+    return min(width, wave)
+
+
+def parse_run(argv):
+    source = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    source.add_argument('--config', type=Path, help='TOML run settings. CLI values override the file.')
+    initial, _ = source.parse_known_args(argv)
+    parser = argparse.ArgumentParser(description='Live PRINCIPIA campaign on Apple Silicon',
+                                     parents=[source], allow_abbrev=False)
+    parser.add_argument('--model', choices=MODELS, default='gemma')
+    parser.add_argument('--backend', choices=('auto', 'mlx', 'omlx'), default='auto')
+    parser.add_argument('--omlx-port', type=int, default=8000)
     parser.add_argument('--arm', choices=ARMS, default='dual')
     parser.add_argument('--agents', type=int, default=4)
     parser.add_argument('--wave', type=int, default=2)
+    parser.add_argument('--batch', default='1', help='Direct MLX agents per GPU batch, 1–16 or auto')
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--tokens', type=int, default=256)
     parser.add_argument('--seed', type=int, default=101)
+    parser.add_argument('--temperature', type=float, default=0.75)
+    parser.add_argument('--kl-beta', type=float, default=0.02)
+    parser.add_argument('--lr-personal', type=float, default=3e-4)
+    parser.add_argument('--lr-trunk', type=float, default=4e-4)
+    parser.add_argument('--threads', type=int, default=4, help='PyTorch CPU threads')
+    parser.add_argument('--dry-run', action='store_true', help='Print resolved settings without loading models')
     parser.add_argument('--out', type=Path)
-    args = parser.parse_args()
-    if not (4 <= args.agents <= 32 and 1 <= args.wave <= 4 and args.agents % args.wave == 0):
-        parser.error('Use 4–32 agents, with wave size 1–4 dividing the population.')
+    defaults = []
+    if initial.config:
+        try:
+            settings = tomllib.loads(initial.config.read_text())
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        for key, value in settings.items():
+            if key in ('config', 'help', 'out', 'dry_run') or not key.isidentifier() or type(value) not in (int, float, str):
+                parser.error(f'Invalid run setting: {key}')
+            defaults.append(f"--{key.replace('_', '-')}={value}")
+    args = parser.parse_args(defaults + argv)
+    qwen = args.model != 'gemma'
+    max_agents, max_wave = (256, 16) if qwen else (32, 4)
+    if not (4 <= args.agents <= max_agents and 1 <= args.wave <= max_wave and args.agents % args.wave == 0):
+        parser.error(f'Use 4–{max_agents} agents, with wave size 1–{max_wave} dividing the population.')
     if args.rounds < 1 or not 64 <= args.tokens <= 512:
         parser.error('Use at least one round and a token limit of 64–512.')
-    if not LEAN.is_file() or not LAKE.is_file() or not (LOCAL / 'gemma/model.safetensors').is_file():
-        raise SystemExit('Missing Lean or Gemma. Run ./setup.sh first.')
+    if not 0 <= args.seed < 2**32 or not 1 <= args.threads <= 128:
+        parser.error('Use a 32-bit unsigned seed and 1–128 threads.')
+    if not (0 < args.temperature <= 2 and 0 <= args.kl_beta <= 1
+            and 0 < args.lr_personal <= 1 and 0 < args.lr_trunk <= 1):
+        parser.error('Use temperature in (0, 2], KL beta in [0, 1] and learning rates in (0, 1].')
+    if args.batch == 'auto' and qwen:
+        import mlx.core as mx
+        args.batch = batch_limit(args.model, args.wave, mx.device_info()['max_recommended_working_set_size'])
+    elif args.batch in map(str, range(1, args.wave + 1)):
+        args.batch = int(args.batch)
+    else:
+        parser.error('Use a batch size from 1 to the wave size, or auto for Qwen.')
+    if not qwen and args.batch != 1:
+        parser.error('Independent batch sizing is only supported for Qwen on MLX.')
+    if not qwen and args.backend != 'auto':
+        parser.error('Gemma uses PyTorch MPS. Select a Qwen model for MLX or oMLX.')
+    if args.backend == 'omlx' and args.arm != 'frozen':
+        parser.error('oMLX serves frozen models. Use --backend mlx for online learning.')
+    if not 1 <= args.omlx_port <= 65535:
+        parser.error('Invalid oMLX port.')
+    ticks = args.agents // args.wave
+    suffix = f'{args.model}-{args.arm}' if qwen else args.arm
+    out = args.out or ROOT / 'results' / time.strftime(f'%Y%m%d-%H%M%S-{suffix}')
+    config = QwenConfig if qwen else LocalConfig
+    cfg = config(
+        arm=ARMS[args.arm], work_dir=str(out), hf_model_id=str(MODELS[args.model]),
+        n_players=args.agents, players_per_wave=args.wave, total_ticks=args.rounds * ticks,
+        day_ticks=ticks, convocation_ticks=2 * ticks, max_new_tokens=args.tokens, seed=args.seed,
+        temperature=args.temperature, kl_beta=args.kl_beta, lr_personal=args.lr_personal, lr_trunk=args.lr_trunk,
+        threads=args.threads,
+    )
+    if qwen:
+        cfg.backend, cfg.omlx_port, cfg.batch_size = args.backend, args.omlx_port, args.batch
+    return args, cfg
+
+
+def main():
+    args, cfg = parse_run(sys.argv[1:])
+    settings = json.dumps(asdict(cfg), indent=2)
+    if args.dry_run:
+        print(settings)
+        return
+    manifest = (ROOT / f'{args.model}.sha256').read_text().splitlines()
+    if not all((ROOT / line.split()[1]).is_file() for line in manifest) or not LEAN.is_file() or not LAKE.is_file():
+        raise SystemExit(f'Missing Lean or model files. Run ./setup.sh {args.model} first.')
     version = subprocess.check_output([LEAN, '--version'], text=True).strip()
     if 'version 4.36.0,' not in version or not lean_verifier.ensure_lean_kernel_built():
         raise SystemExit('Run the workspace setup to build Lean 4.36.0.')
-    ticks = args.agents // args.wave
-    out = args.out or ROOT / 'results' / time.strftime(f'%Y%m%d-%H%M%S-{args.arm}')
-    cfg = LocalConfig(
-        arm=ARMS[args.arm], work_dir=str(out),
-        n_players=args.agents, players_per_wave=args.wave, total_ticks=args.rounds * ticks,
-        day_ticks=ticks, convocation_ticks=2 * ticks, max_new_tokens=args.tokens, seed=args.seed,
-    )
+    out = Path(cfg.work_dir)
+    qwen = args.model != 'gemma'
     out.mkdir(parents=True, exist_ok=False)
     print(f'{out}: {args.agents * args.rounds} decisions, {cfg.arm}, {version}', flush=True)
-    torch.set_num_threads(4)
+    torch.set_num_threads(cfg.threads)
     start = time.monotonic()
-    engine.load_gemma4_text_model = load_model
-    engine.PrincipiaWorld = LocalWorld
-    (out / 'config.json').write_text(json.dumps(asdict(cfg), indent=2))
-    runner = LocalRun(cfg)
+    if not qwen:
+        engine.load_gemma4_text_model = load_model
+        engine.PrincipiaWorld = LocalWorld
+    (out / 'config.json').write_text(settings)
+    runner = QwenRun(cfg) if qwen else LocalRun(cfg)
     print(f'Initialized in {time.monotonic() - start:.1f}s', flush=True)
     result = runner.run()
     status_file = out / f'live_status_{cfg.arm}.json'

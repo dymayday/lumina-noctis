@@ -16,6 +16,9 @@ Lumina Noctis adapts the PRINCIPIA runner for Apple Silicon, changes
 reference capture and experiment settings, restricts proof inputs, records
 decisions, and adapts the PRINCIPIA test_04 actions as a positive control.
 Its separate refit launcher uses the By Their Own Making evaluator.
+The experimental Qwen3.5 backend uses MLX and the mlx-community 4-bit
+conversions of Qwen/Qwen3.5-4B and Qwen/Qwen3.5-9B (Apache 2.0).
+It adapts the final decoder block and reuses PRINCIPIA's adapter updates.
 
 The upstream code, data, model weights and Lean toolchain are fetched
 separately by setup.sh under their respective terms.

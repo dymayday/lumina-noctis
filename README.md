@@ -23,7 +23,7 @@ The original experiment ran 256 agents on an NVIDIA GB10. We wanted to know whet
 
 ![One full PRINCIPIA run per experimental arm: 256 agents × 32 rounds = 8,192 decisions. Our Mac pilot: 8 agents × 4 rounds = 32 decisions.](docs/images/swarm-scale.png)
 
-The Mac loads **one frozen copy of Gemma**. Each agent has its own small set of trainable weights. The agents act two at a time in our pilot and can read one another’s results. Before a new formula can update the group’s shared weights, it must pass two tests: Lean checks the formal rules, and a physics simulator checks both the design and the agent’s prediction.
+Our pilot loads **one frozen copy of Gemma**. Each agent has its own small set of trainable weights. The agents act two at a time in our pilot and can read one another’s results. Before a new formula can update the group’s shared weights, it must pass two tests: Lean checks the formal rules, and a physics simulator checks both the design and the agent’s prediction.
 
 Our pilot used **1/256 of the paper’s per-arm decision budget**. That’s enough to follow a single idea all the way to rejection. It’s too little to establish the paper’s reported benefit from shared learning.
 
@@ -43,7 +43,7 @@ That was the closest prediction in our eight-agent run. In just over six minutes
 
 ## Try it locally
 
-All three setup modes require an Apple Silicon Mac. You’ll need `git`, `uv`, `curl`, `shasum`, `tar` and `zstd` for the full setup. We tested on an M3 Max with 64 GiB of unified memory. After setup, experiments run locally without an API key or inference server.
+Setup requires an Apple Silicon Mac. You’ll need `git`, `uv`, `curl`, `shasum`, `tar` and `zstd` for the full setup. We tested on an M3 Max with 64 GiB of unified memory. No API key or inference server is required.
 
 ```bash
 git clone https://github.com/dymayday/lumina-noctis.git
@@ -57,7 +57,27 @@ cd lumina-noctis
 .venv/bin/python evidence/check_evidence.py
 ```
 
-**Run your own agents.** Allow at least 25 GiB of free disk, plus room for swap. The full setup reuses existing downloads and adds [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) (about 16 GB). Start with four agents, two at a time:
+**Try Qwen3.5 on MLX.** Start with four agents for two rounds. Pick one of the pinned 4-bit conversions from [mlx-community](https://huggingface.co/mlx-community): [4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (about 3 GB) or [9B](https://huggingface.co/mlx-community/Qwen3.5-9B-MLX-4bit) (about 6 GB). Neither requires Gemma.
+
+```bash
+./setup.sh qwen3.5-4b
+.venv/bin/python swarm.py --model qwen3.5-4b
+```
+
+Replace `qwen3.5-4b` with `qwen3.5-9b` in both commands for the larger model. Trainable agents use direct MLX. For an inference-only comparison, add `--arm frozen`: the launcher tries a local oMLX server first and falls back to MLX. [Backend setup and limitations](docs/reproduction.md#qwen35-on-apple-silicon).
+
+This is a new experiment in the PRINCIPIA world. It changes the model and trains adapters only in the final decoder block. It does not reproduce the paper’s Qwen3 alloy swarm.
+
+**Give more agents a turn.** The [laptop profile](profiles/laptop.toml) runs 32 agents for two rounds on Qwen3.5-4B. The first command shows what your Mac would run. The second doubles the population to 64.
+
+```bash
+.venv/bin/python swarm.py --config profiles/laptop.toml --dry-run
+.venv/bin/python swarm.py --config profiles/laptop.toml --agents 64
+```
+
+Eight agents see the same world at a time. Direct MLX can generate their answers together or in smaller batches. Use `--batch 2` to reduce peak generation memory while keeping the same schedule. [Choosing a profile and batch size](docs/reproduction.md#sizing-a-swarm).
+
+**Run the original Gemma baseline.** Allow at least 25 GiB of free disk, plus room for swap. The default setup reuses existing downloads and adds [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) (about 16 GB).
 
 ```bash
 ./setup.sh
@@ -72,7 +92,7 @@ To run the configuration from Lyra’s story:
 
 Each run writes a new directory under `results/`. Start with `decisions.jsonl` to follow the agents, then look at `final_*.json` to see what the group kept. The same seed doesn’t guarantee identical generations.
 
-**CPU-only refit on Apple Silicon.** A separate experiment refits alloy models from two published runs using cached simulations. It runs without Gemma, Lean or live agents.
+**CPU-only refit on Apple Silicon.** A separate experiment refits alloy models from two published runs using cached simulations. It runs without language model weights, Lean or live agents.
 
 ```bash
 ./setup.sh refit

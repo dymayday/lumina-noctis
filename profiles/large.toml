@@ -1,0 +1,8 @@
+model = "qwen3.5-4b"
+arm = "dual"
+agents = 128
+wave = 16
+rounds = 4
+batch = "auto"
+tokens = 256
+seed = 101

@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-mode=${1-live}
-if [[ $# -gt 1 || ! $mode =~ ^(live|replay|refit)$ ]]; then
-    echo 'Usage: ./setup.sh [live|replay|refit]' >&2
+mode=${1-gemma}
+if [[ $# -gt 1 || ! $mode =~ ^(live|gemma|qwen3\.5-4b|qwen3\.5-9b|replay|refit)$ ]]; then
+    echo 'Usage: ./setup.sh [gemma|qwen3.5-4b|qwen3.5-9b|replay|refit]' >&2
     exit 2
 fi
 if [[ $(uname -sm) != 'Darwin arm64' ]]; then
@@ -51,6 +51,11 @@ fi
 export PATH="$PWD/.local/lean/bin:$PATH"
 (cd reference/Principia/lean && lake build)
 if [[ $mode == replay ]]; then exit 0; fi
+case "$mode" in
+    live|gemma) mode=gemma; repo=google/gemma-4-E4B-it; revision=4ecc2ba63bcac23ba4a767fc87025b1450f84c9c;;
+    qwen3.5-4b) repo=mlx-community/Qwen3.5-4B-MLX-4bit; revision=32f3e8ecf65426fc3306969496342d504bfa13f3;;
+    qwen3.5-9b) repo=mlx-community/Qwen3.5-9B-MLX-4bit; revision=938d8919941c6e7efd3c7150eff7fe9d12afa631;;
+esac
 while read -r hash path; do
-    fetch "$hash" "$path" "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/${path##*/}?download=true"
-done < gemma.sha256
+    fetch "$hash" "$path" "https://huggingface.co/$repo/resolve/$revision/${path##*/}?download=true"
+done < "$mode.sha256"

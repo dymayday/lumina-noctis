@@ -14,11 +14,67 @@ Only the second command generates new decisions. The first two use the PRINCIPIA
 
 ## Installation
 
-All three setup modes require a native arm64 terminal on an Apple Silicon Mac. You need `uv`, `curl`, `shasum`, `tar` and `zstd`. The refit skips Lean and Gemma, but uses the same Python dependency lock. We tested all three paths on macOS, not Linux or Windows.
+All setup modes require a native arm64 terminal on an Apple Silicon Mac. You need `uv`, `curl`, `shasum`, `tar` and `zstd`. The refit skips Lean and model weights, but uses the same Python dependency lock. We tested on macOS, not Linux or Windows.
 
-`setup.sh` uses `uv` to create a local Python 3.12 environment and sync [pinned packages](../requirements.lock). It fetches [selected files](../reference.sha256) from two pinned releases into `reference/`. The paper is linked below and is not needed for setup. Replay adds Lean 4.36.0 under `.local/lean/` and builds the PRINCIPIA kernel. Live setup also fetches the [model files](../gemma.sha256) into `.local/gemma/`. The scripts use the workspace Lean binaries even if you have another version installed globally.
+`setup.sh` uses `uv` to create a local Python 3.12 environment and sync [pinned packages](../requirements.lock). It fetches [selected files](../reference.sha256) from two pinned releases into `reference/`. The paper is linked below and is not needed for setup. Replay adds Lean 4.36.0 under `.local/lean/` and builds the PRINCIPIA kernel. The default live setup also fetches the [Gemma files](../gemma.sha256) into `.local/gemma/`. The scripts use the workspace Lean binaries even if you have another version installed globally.
 
 Rerun setup to resume partial downloads if the server supports it. A partial file that fails its SHA-256 check is discarded; rerun setup to start it over. If an existing file fails verification, inspect it and move it aside before trying again. The refit checks four input digests before loading NumPy objects or evaluating saved Python laws. Do not substitute untrusted code or data.
+
+## Qwen3.5 on Apple Silicon
+
+Choose one of the **mlx-community** 4-bit conversions. These are community conversions of the post-trained Qwen models, not original Alibaba weight files. Each setup checks every file against the matching SHA-256 manifest and skips Gemma. Run one experiment at a time.
+
+```bash
+./setup.sh qwen3.5-4b
+.venv/bin/python swarm.py --model qwen3.5-4b --agents 4 --rounds 2
+
+./setup.sh qwen3.5-9b
+.venv/bin/python swarm.py --model qwen3.5-9b --agents 4 --rounds 2
+```
+
+- [4B conversion, 32f3e8e](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/32f3e8ecf65426fc3306969496342d504bfa13f3) · [4B checksums](../qwen3.5-4b.sha256)
+- [9B conversion, 938d891](https://huggingface.co/mlx-community/Qwen3.5-9B-MLX-4bit/tree/938d8919941c6e7efd3c7150eff7fe9d12afa631) · [9B checksums](../qwen3.5-9b.sha256)
+
+**Online learning (`dual`, `personal`).** Direct MLX runs the quantized language model on the GPU. The oMLX completion API does not return gradients or update per-agent weights. The launcher therefore uses MLX directly for these arms and rejects an explicit `--backend omlx` rather than turning learning off.
+
+The [Qwen adapter](../qwen_mlx.py) trains seven projections in the final full-attention decoder block (Q, K, V, output and three MLP projections). The earlier 31 blocks stay frozen, so gradients need not cross Qwen’s recurrent layers. MLX computes completion log probabilities and their gradients. The pinned PRINCIPIA code handles GRPO, AdamW, mentorship and shared SVD updates using CPU tensors. This is why the PyTorch `device` field reads `cpu`. The model still runs on Metal. The runner disables thinking in Qwen’s chat template.
+
+**Inference only (`frozen`).** By default the launcher checks an already running oMLX server on `127.0.0.1:8000` for the selected model. To use the pinned files with an isolated [oMLX](https://github.com/jundot/omlx) server (tested with 0.8.6rc1), run this in a separate terminal from the repository root:
+
+```bash
+omlx serve --headless --host 127.0.0.1 --port 18172 --base-path "$PWD/.local/omlx" --model-dir "$PWD/.local/mlx" --no-cache --no-hf-cache
+```
+
+```bash
+.venv/bin/python swarm.py --model qwen3.5-4b --arm frozen --omlx-port 18172
+```
+
+Use Ctrl-C to stop the server. The launcher checks the model ID. It cannot check the server’s file hashes. In `auto` mode, an unavailable server, missing model or failed request switches the current decision and the rest of the run to direct MLX. The client is loopback-only and does not send credentials.
+
+For comparisons, force `--backend mlx` or `--backend omlx` to prevent mixing. Use the isolated oMLX server above and disable **Force Sampling** both globally and for the model so it honors the requested temperature, top-p and top-k. In the final report `backend` is `mlx`, `omlx` or `mixed`. The field `omlx_decisions` counts decisions served before any fallback. Token counts include padding and oMLX output is re-tokenized locally, which limits their usefulness for timing comparisons.
+
+These runs change the backbone, precision and adapter coverage relative to §2.7. They are not a live port of the Qwen3 alloy experiments. Gemma remains the default for the recorded experiment. After installing both Qwen sizes, run `RUN_QWEN_FIXTURES=1 .venv/bin/python -m pytest -q -s test_local.py` for the two scripted controls. These substitute known actions for generation and check personal updates and a verified shared update.
+
+## Sizing a swarm
+
+Start from [laptop.toml](../profiles/laptop.toml) for 32 agents or [large.toml](../profiles/large.toml) for an experimental 128-agent run. Both use the same 4B checkpoint. The larger profile schedules 512 decisions. Preview the resolved settings with `--dry-run` before committing to a long run.
+
+We tested the laptop profile on an M3 Max with 64 GiB. The 64-agent command below peaked at 21.58 GB of process memory over two rounds. This measurement depends on the workload. Automatic sizing adjusts generation width only, so it cannot guarantee a fit on a smaller Mac.
+
+```bash
+.venv/bin/python swarm.py --config profiles/laptop.toml --dry-run
+.venv/bin/python swarm.py --config profiles/laptop.toml --agents 64
+.venv/bin/python swarm.py --config profiles/large.toml --model qwen3.5-9b --batch 4 --dry-run
+```
+
+Use a flat TOML file. Command-line overrides take priority. Set `model`, `arm`, `agents`, `wave`, `rounds`, `tokens`, `seed`, `temperature`, `kl_beta`, `lr_personal` and `lr_trunk` to define the experiment. Use `batch`, `backend`, `omlx_port` and `threads` for the local runtime. The thread count applies to PyTorch CPU work. Pass `--out` on the command line. The output directory records the resolved settings in `config.json`.
+
+- **Population** counts distinct agents. Every agent acts once per round. Qwen allows 4–256 agents with waves of 1–16. Gemma retains its 4–32 agents and waves of 1–4. A wave must divide the population evenly. The upper bounds are configuration limits. Larger runs can take hours.
+- **Wave size** controls when agents see each other’s results. All prompts in a wave use one snapshot. The world applies the responses in player order after generation finishes. A wider wave gives agents fewer opportunities to react.
+- **Batch size** controls direct MLX generation inside a wave. Each row uses its own personal adapter in trainable arms. For example, `wave = 8` and `batch = 3` run batches of 3, 3 and 2. If memory is tight, lower the batch first. Different batch sizes change sampling and floating-point behavior even with the same seed. oMLX receives individual requests and manages its own batching. Gemma uses its original wave batching.
+- **Learning** still follows the released runner. At most 12 qualifying decisions receive a personal gradient update per round, even with 256 agents. This is separate from mentorship. The shared update requires an accepted proposal.
+
+With `batch = "auto"`, the launcher reads Metal’s recommended working set once. For 4B it starts at 1 and selects 4, 8 or 16 at 22, 40 or 72 GiB respectively, capped at the wave size. For 9B it uses 60% of the same budget to leave more headroom. This heuristic cannot see what other apps will allocate. It never changes the model, population, wave, token limit or rounds. Run one campaign at a time. Use a fixed numeric batch for timing comparisons.
 
 ## Reading a live run
 
@@ -32,16 +88,16 @@ A **round** gives each agent one decision. A **wave** is the group acting on one
 
 The shared registry of explicit results is distinct from the shared neural weights. A registry entry alone is not evidence that the trunk learned anything.
 
-`swarm.py` defaults to 4 agents, waves of 2, 2 rounds, a 256-token completion limit and seed 101. See `.venv/bin/python swarm.py --help`. It accepts 4–32 agents, waves of 1–4 that evenly divide the population, and 64–512 tokens. Only 4 and 8 agents have been tested here. Start with wave 2 and run one arm at a time. If memory is tight, try `--wave 1`; this also changes when agents see one another’s results. Increasing rounds before wave size gives the agents more chances to act without increasing generation concurrency.
+`swarm.py` defaults to Gemma, 4 agents, waves of 2, 2 rounds, a 256-token completion limit and seed 101. Direct Qwen generation defaults to a batch of one without a profile. See `.venv/bin/python swarm.py --help`. The token limit can range from 64 to 512.
 
-The default directory is `results/<timestamp>-<arm>/`. `--out results/my-run` accepts a **new** directory only. Ctrl-C stops a run. The `.pt` file is sampled telemetry, not a resumable checkpoint.
+The default directory is `results/<timestamp>-<arm>/` for Gemma and `results/<timestamp>-<model>-<arm>/` for Qwen. `--out results/my-run` accepts a **new** directory only. Ctrl-C stops a run. The `.pt` file contains sampled telemetry and cannot resume training.
 
 - `config.json` holds the run settings. `decisions.jsonl` contains every action logged at collection-round boundaries. The upstream `llm_generations_*.jsonl` is only a sample.
 - `live_status_*.json` updates each training round. Check `status: completed` in `final_*.json` before interpreting the final state.
 - `final_summary.total_lean_passes` includes seed checks, including repeats. A Lean pass checks interfaces and an integer surrogate, **not** the accuracy of the real-valued equation. `pde` in the decision log contains the simulator result when one ran.
 - Look for `final_summary.novel_u_perp_discoveries`, `accepted_registry`, and `timeline[].convocation.trunk_rank` at the two-round meetings. The final shared weight norm is `final_lora_phylogeny.trunk_frob`. Do not infer a shared learning benefit from a run in which the trunk stayed at zero.
 
-## What happened on one Mac
+## What happened on one Mac with Gemma
 
 M3 Max, 64 GiB unified memory, macOS 27.2.1, Python 3.12.16. All four autonomous runs used seed 101, waves of two and four rounds. Times below include model initialization inside the launcher, not environment setup.
 
@@ -80,7 +136,7 @@ The [control](../test_local.py) substitutes four known actions from the upstream
 
 **Cached alloy refit.** The [refit launcher](../refit.py) runs the official evaluator on 208 cached training cells and 280 held-out defect and strain cells. It writes `results/refit.json` and exits nonzero if either comparison fails. [All saved metrics](../evidence/refit.json) matched the release at its reported precision. The refit for Table S8’s 128-agent/48-round run retained three law terms and gave R² 0.7513 and stress MAE 1.8227 GPa. The 256-agent/32-round refit retained four terms and gave 0.7419 and 1.5371 GPa. These are not fresh atomistic simulations, live Qwen3 swarms or the 0.98 GPa result selected by cross-validation during live training.
 
-## How this differs from the paper
+## How the Gemma pilot differs from the paper
 
 The §2.7 / Table 4 full-length configuration used 256 agents, 16 per tick, 32 rounds and 512 completion tokens on an NVIDIA GB10. Our 8 × 4 pilot used 32 of those 8,192 decisions per full-length arm. No local run establishes the paper’s reported 4.61× verification gain.
 

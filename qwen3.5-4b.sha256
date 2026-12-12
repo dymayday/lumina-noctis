@@ -1,0 +1,10 @@
+a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715  .local/mlx/Qwen3.5-4B-MLX-4bit/chat_template.jinja
+f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa  .local/mlx/Qwen3.5-4B-MLX-4bit/config.json
+52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a  .local/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors.index.json
+27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516  .local/mlx/Qwen3.5-4B-MLX-4bit/preprocessor_config.json
+14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b  .local/mlx/Qwen3.5-4B-MLX-4bit/processor_config.json
+87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4  .local/mlx/Qwen3.5-4B-MLX-4bit/tokenizer.json
+e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182  .local/mlx/Qwen3.5-4B-MLX-4bit/tokenizer_config.json
+7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13  .local/mlx/Qwen3.5-4B-MLX-4bit/video_preprocessor_config.json
+ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003  .local/mlx/Qwen3.5-4B-MLX-4bit/vocab.json
+5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db  .local/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors
