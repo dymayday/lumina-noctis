@@ -1,0 +1,694 @@
+{
+  "status": "completed",
+  "arm": "1_dual_lora_lean",
+  "hf_model_id": ".local/gemma",
+  "device": "mps",
+  "n_players": 4,
+  "total_ticks": 8,
+  "total_tokens_generated": 906,
+  "json_parse_rate": 1.0,
+  "elapsed_sec": 96.91,
+  "final_summary": {
+    "tick": 8,
+    "era": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "spectrometer"
+    ],
+    "registry_size": 4,
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "total_lean_checks": 13,
+    "total_lean_passes": 8,
+    "total_ood_explosions": 0,
+    "canon_buffer_size": 0,
+    "archetype_distribution": {
+      "Frontier Delver": 4
+    },
+    "avalanche_sizes": [
+      3,
+      3
+    ],
+    "eureka_events": [
+      {
+        "tick": 4,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Ada-003"
+      },
+      {
+        "tick": 4,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Faraday-004"
+      }
+    ]
+  },
+  "final_lora_phylogeny": {
+    "n_players": 4,
+    "n_eff_weights": 3.398,
+    "mean_player_frob": 0.21494,
+    "trunk_frob": 0.0,
+    "mean_pairwise_cos": 0.1301,
+    "phi2_index": 0.0,
+    "player_norms": [
+      0.2284,
+      0.1993,
+      0.2395,
+      0.1925
+    ],
+    "cos_matrix_sample": [
+      [
+        1.0,
+        0.3580000102519989,
+        -0.014000000432133675,
+        -0.04600000008940697
+      ],
+      [
+        0.3580000102519989,
+        1.0,
+        -0.0010000000474974513,
+        0.009999999776482582
+      ],
+      [
+        -0.014000000432133675,
+        -0.0010000000474974513,
+        1.0,
+        0.4729999899864197
+      ],
+      [
+        -0.04600000008940697,
+        0.009999999776482582,
+        0.4729999899864197,
+        1.0
+      ]
+    ]
+  },
+  "timeline": [
+    {
+      "tick": 2,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [],
+      "registry_size": 2,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.0,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 4
+      },
+      "avalanche_sizes": [],
+      "eureka_events": [],
+      "grpo_loss": -1.00012,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 74,
+      "elapsed_sec": 13.8,
+      "lora_phylogeny": {
+        "n_players": 4,
+        "n_eff_weights": 1.999,
+        "mean_player_frob": 0.08524,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.01862,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 4,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 3,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.3667,
+      "total_lean_checks": 6,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 4
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-003"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Faraday-004"
+        }
+      ],
+      "grpo_loss": -0.88406,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 140,
+      "elapsed_sec": 28.3,
+      "lora_phylogeny": {
+        "n_players": 4,
+        "n_eff_weights": 3.734,
+        "mean_player_frob": 0.18886,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.09869,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 2,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 6,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 10,
+      "total_lean_passes": 8,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 4
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-003"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Faraday-004"
+        }
+      ],
+      "grpo_loss": -1.71964,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 422,
+      "elapsed_sec": 57.6,
+      "lora_phylogeny": {
+        "n_players": 4,
+        "n_eff_weights": 3.73,
+        "mean_player_frob": 0.20463,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.09017,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 8,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 13,
+      "total_lean_passes": 8,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 4
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-003"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Faraday-004"
+        }
+      ],
+      "grpo_loss": 0.0,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 906,
+      "elapsed_sec": 96.9,
+      "lora_phylogeny": {
+        "n_players": 4,
+        "n_eff_weights": 3.398,
+        "mean_player_frob": 0.21494,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.1301,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 2,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    }
+  ],
+  "accepted_registry": {
+    "seed_graded_reed": {
+      "comp": {
+        "comp_id": "seed_graded_reed",
+        "name": "Seed: Radially Graded Valley Reed",
+        "signature_hash": "7eae2374f992652a",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_rig_kNm2",
+          "name": "NaturalReedRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 50,
+          "upper_int": 4000,
+          "witness_int": 700,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-001",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-001",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-001": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "bcf538665b273279a13847ac5ed56ac39a7ff10b0f35ed9ab8de81ab3053b39e",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_phototropic_stalk": {
+      "comp": {
+        "comp_id": "seed_phototropic_stalk",
+        "name": "Seed: Phototropic Fiber-Sliding Stalk",
+        "signature_hash": "20292f5b61f25776",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "tilt_work_W",
+          "name": "PhototropicSwellingWork_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1270,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "phototropic_reorient",
+            "name": "PhototropicFiberSlide",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "tilt_work_W",
+            "expr_real": "0.55 * x + 120.0",
+            "lean_expr_int": "x + 120",
+            "params": {
+              "fiber_angle_deg": 38.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Ada-003",
+            "origin_biome": "valley",
+            "physics_domain": "bio_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "phototropic_reorient",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Ada-003",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "bio_mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Ada-003": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "63b3a3ce4aa7d97f515114f21ad555705c849a6c30952ad793e063068e046c2e",
+      "pde_outcome": null,
+      "tick_discovered": 2,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_biolum_spore": {
+      "comp": {
+        "comp_id": "seed_biolum_spore",
+        "name": "Seed: Narrowband Bioluminescent Spore",
+        "signature_hash": "32fb095de3ccedb8",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_irrad_Wm2",
+          "name": "SporeIrradiance_Wm2",
+          "si_dim": [
+            0,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "kg\u00b7s^-3",
+          "lower_int": 10,
+          "upper_int": 600,
+          "witness_int": 140,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "biolum_spore_emit",
+            "name": "BioluminescentSpore",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "raw_irrad_Wm2",
+            "expr_real": "0.32 * x + 15.0",
+            "lean_expr_int": "x - 350",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Lyra-001",
+            "origin_biome": "valley",
+            "physics_domain": "optics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "biolum_spore_emit",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-001",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "optics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-001": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "aa780071b6012964766190e87326fbebae48e462555bf585f57df3750eb75916",
+      "pde_outcome": null,
+      "tick_discovered": 3,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_endothermic_salt": {
+      "comp": {
+        "comp_id": "seed_endothermic_salt",
+        "name": "Seed: Endothermic Salt-Hydrate Vent",
+        "signature_hash": "933771f28b9f2b6d",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicLatentSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-001",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-001",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "phase_chemistry"
+        ],
+        "distinct_biomes": [
+          "rift"
+        ],
+        "contributor_weights": {
+          "Lyra-001": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "39db33143537b9c7322bf57ac6ca249a271b113124361ad17fe2e62876347bc0",
+      "pde_outcome": null,
+      "tick_discovered": 5,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    }
+  },
+  "player_phenotypes": [
+    {
+      "player_id": "Lyra-001",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        3.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 3,
+      "cumulative_reward": 0.99,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-002",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        3.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-003",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.5,
+        0.7,
+        1.0,
+        0.8
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 1.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-004",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.5,
+        1.4,
+        0.0,
+        1.1
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.65,
+      "royalty_reward": 0.0
+    }
+  ]
+}

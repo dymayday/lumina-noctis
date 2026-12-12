@@ -1,0 +1,36 @@
+{
+  "n_train": 208,
+  "n_test": 280,
+  "computed": {
+    "overnight_v7_trunk_persr8_prune1__N128_R48_s101": {
+      "refit_r2_3d": 0.7513,
+      "refit_r2_hyd": 0.8011,
+      "refit_r2_vm": 0.8183,
+      "refit_r2_dE": 0.6346,
+      "refit_mae_hyd_GPa": 2.8798,
+      "refit_mae_vm_GPa": 0.7656,
+      "refit_mae_stress_GPa": 1.8227,
+      "refit_mae_dE_meV": 46.749,
+      "refit_nmae_3d": 0.4613,
+      "n_retained_probes": 6,
+      "n_retained_laws": 3
+    },
+    "overnight_v7_trunk_persr8_prune1__N256_R32_s101": {
+      "refit_r2_3d": 0.7419,
+      "refit_r2_hyd": 0.8589,
+      "refit_r2_vm": 0.7455,
+      "refit_r2_dE": 0.6214,
+      "refit_mae_hyd_GPa": 2.1708,
+      "refit_mae_vm_GPa": 0.9034,
+      "refit_mae_stress_GPa": 1.5371,
+      "refit_mae_dE_meV": 46.302,
+      "refit_nmae_3d": 0.4463,
+      "n_retained_probes": 9,
+      "n_retained_laws": 4
+    }
+  },
+  "matches_release": {
+    "overnight_v7_trunk_persr8_prune1__N128_R48_s101": true,
+    "overnight_v7_trunk_persr8_prune1__N256_R32_s101": true
+  }
+}

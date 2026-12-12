@@ -1,0 +1,289 @@
+{
+  "status": "completed",
+  "arm": "1_dual_lora_lean",
+  "model": ".local/gemma",
+  "n_players": 8,
+  "tick": 16,
+  "total_ticks": 16,
+  "latest": {
+    "tick": 16,
+    "era": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "spectrometer"
+    ],
+    "registry_size": 4,
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "total_lean_checks": 29,
+    "total_lean_passes": 12,
+    "total_ood_explosions": 0,
+    "canon_buffer_size": 0,
+    "archetype_distribution": {
+      "Frontier Delver": 2,
+      "Crossover Alchemist": 6
+    },
+    "avalanche_sizes": [
+      3,
+      3
+    ],
+    "eureka_events": [
+      {
+        "tick": 4,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Orion-007"
+      },
+      {
+        "tick": 4,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Sora-008"
+      }
+    ],
+    "grpo_loss": -1.73274,
+    "json_parse_rate": 1.0,
+    "total_tokens_generated": 2842,
+    "elapsed_sec": 315.6,
+    "lora_phylogeny": {
+      "n_players": 8,
+      "n_eff_weights": 7.147,
+      "mean_player_frob": 0.1976,
+      "trunk_frob": 0.0,
+      "mean_pairwise_cos": 0.05025,
+      "phi2_index": 0.0
+    },
+    "convocation": {
+      "apprentices_crossed": 2,
+      "trunk_rank": 0,
+      "trunk_nll": 0.0
+    }
+  },
+  "timeline": [
+    {
+      "tick": 4,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 3,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.3667,
+      "total_lean_checks": 6,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 8
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Orion-007"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Sora-008"
+        }
+      ],
+      "grpo_loss": -0.61167,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 140,
+      "elapsed_sec": 40.9,
+      "lora_phylogeny": {
+        "n_players": 8,
+        "n_eff_weights": 4.942,
+        "mean_player_frob": 0.10045,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.0179,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 8,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 13,
+      "total_lean_passes": 9,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 6,
+        "Continuum Artificer": 2
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Orion-007"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Sora-008"
+        }
+      ],
+      "grpo_loss": -1.71518,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 906,
+      "elapsed_sec": 117.0,
+      "lora_phylogeny": {
+        "n_players": 8,
+        "n_eff_weights": 6.496,
+        "mean_player_frob": 0.16185,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.04632,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 2,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 12,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 21,
+      "total_lean_passes": 10,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 2,
+        "Crossover Alchemist": 6
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Orion-007"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Sora-008"
+        }
+      ],
+      "grpo_loss": -2.49953,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 1874,
+      "elapsed_sec": 213.2,
+      "lora_phylogeny": {
+        "n_players": 8,
+        "n_eff_weights": 6.522,
+        "mean_player_frob": 0.1673,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.03925,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 16,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 29,
+      "total_lean_passes": 12,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 2,
+        "Crossover Alchemist": 6
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Orion-007"
+        },
+        {
+          "tick": 4,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Sora-008"
+        }
+      ],
+      "grpo_loss": -1.73274,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 2842,
+      "elapsed_sec": 315.6,
+      "lora_phylogeny": {
+        "n_players": 8,
+        "n_eff_weights": 7.147,
+        "mean_player_frob": 0.1976,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.05025,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 2,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "arm": "1_dual_lora_lean",
+  "hf_model_id": ".local/gemma",
+  "device": "mps",
+  "n_players": 4,
+  "r_pers": 8,
+  "trunk_keep_rank": 24,
+  "total_ticks": 8,
+  "day_ticks": 2,
+  "convocation_ticks": 4,
+  "players_per_wave": 2,
+  "max_new_tokens": 256,
+  "temperature": 0.75,
+  "lr_personal": 0.0003,
+  "lr_trunk": 0.0004,
+  "kl_beta": 0.03,
+  "burn_library_at_tick": null,
+  "work_dir": "results/dual",
+  "seed": 101
+}

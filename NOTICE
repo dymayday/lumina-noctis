@@ -1,0 +1,21 @@
+Lumina Noctis
+Copyright 2026 Lumina Noctis contributors
+
+This independent project builds on two works by Markus J. Buehler:
+
+  PRINCIPIA
+  https://github.com/lamm-mit/Principia/tree/ab1cecc16d91a40d0a2abc9fcae251f1ae9e65db
+  Copyright 2026 Markus J. Buehler, Laboratory for Atomistic and Molecular Mechanics (LAMM), MIT
+
+  By Their Own Making
+  https://github.com/lamm-mit/ByTheirOwnMaking/tree/3e4a019605c20de6060e20513fbe2cbe9c099dc0
+  Copyright 2026 Markus J. Buehler, Laboratory for Atomistic and Molecular Mechanics (LAMM), Massachusetts Institute of Technology
+
+Both projects are licensed under the Apache License, Version 2.0.
+Lumina Noctis adapts the PRINCIPIA runner for Apple Silicon, changes
+reference capture and experiment settings, restricts proof inputs, records
+decisions, and adapts the PRINCIPIA test_04 actions as a positive control.
+Its separate refit launcher uses the By Their Own Making evaluator.
+
+The upstream distributions, research paper, data, model weights and Lean
+toolchain are fetched separately by setup.sh under their respective terms.
