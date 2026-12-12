@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Lumina Noctis — eight stars above a mountain valley and a golden river</title>
+  <defs>
+    <path id="outline" d="M84 0H172C203 0 218 3 232 14C247 26 256 40 256 84V172C256 216 247 230 232 242C218 253 203 256 172 256H84C53 256 38 253 24 242C9 230 0 216 0 172V84C0 40 9 26 24 14C38 3 53 0 84 0Z"/>
+    <clipPath id="tile">
+      <use xlink:href="#outline"/>
+    </clipPath>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#a5edff" stop-opacity=".46"/>
+      <stop offset=".5" stop-color="#7897ad" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#8ab7dc" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#030b20"/>
+      <stop offset=".26" stop-color="#09234b"/>
+      <stop offset=".49" stop-color="#1d5381"/>
+      <stop offset=".68" stop-color="#8bcedb"/>
+    </linearGradient>
+    <radialGradient id="twilight">
+      <stop stop-color="#ffb264"/>
+      <stop offset=".46" stop-color="#ff9460" stop-opacity=".61"/>
+      <stop offset="1" stop-color="#ffbf69" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#ffbf60" stop-opacity=".92"/>
+      <stop offset=".36" stop-color="#ffb748" stop-opacity=".33"/>
+      <stop offset=".7" stop-color="#ff9a51" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ffac68" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffbc5" stop-opacity=".84"/>
+      <stop offset=".25" stop-color="#ffcd69" stop-opacity=".58"/>
+      <stop offset=".52" stop-color="#ffaf41" stop-opacity=".27"/>
+      <stop offset=".76" stop-color="#ffb13c" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffbf57" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starlight" x2="0" y2="1">
+      <stop stop-color="#ffe8a1"/>
+      <stop offset=".5" stop-color="#ffffef"/>
+      <stop offset="1" stop-color="#ffcb5f"/>
+    </linearGradient>
+    <radialGradient id="core">
+      <stop stop-color="#fffffa"/>
+      <stop offset=".33" stop-color="#ffffce" stop-opacity=".77"/>
+      <stop offset="1" stop-color="#fff0a7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="west" x2="1" y2="1">
+      <stop stop-color="#56b6db"/>
+      <stop offset=".5" stop-color="#196aa4"/>
+      <stop offset="1" stop-color="#10345c"/>
+    </linearGradient>
+    <linearGradient id="east" x1="1" x2="0" y2="1">
+      <stop stop-color="#a8f4fd"/>
+      <stop offset=".5" stop-color="#3999c3"/>
+      <stop offset="1" stop-color="#073a73"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#266ca8"/>
+      <stop offset=".5" stop-color="#16427c"/>
+      <stop offset="1" stop-color="#102b51"/>
+    </linearGradient>
+    <linearGradient id="valley" x2="0" y2="1">
+      <stop stop-color="#0b2649"/>
+      <stop offset=".5" stop-color="#05152e"/>
+      <stop offset="1" stop-color="#030e24"/>
+    </linearGradient>
+    <linearGradient id="river" x2="0" y2="1">
+      <stop stop-color="#ffffbc"/>
+      <stop offset=".5" stop-color="#ffc264"/>
+      <stop offset="1" stop-color="#ff7b33"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#sky)" d="M0 0H256V256H0Z"/>
+    <ellipse cx="128" cy="170" rx="112" ry="55" fill="url(#twilight)"/>
+    <g fill="#ffebba">
+      <path d="M39 71Q39 77 45 77Q39 77 39 83Q39 77 33 77Q39 77 39 71Z"/>
+      <circle cx="76" cy="43" r="2.2"/>
+      <circle cx="62" cy="110" r="1.8"/>
+      <circle cx="166" cy="28" r="1.6"/>
+      <path d="M199 49Q199 54 204 54Q199 54 199 59Q199 54 194 54Q199 54 199 49Z"/>
+      <circle cx="224" cy="81" r="2.1"/>
+      <circle cx="182" cy="112" r="2"/>
+    </g>
+    <circle cx="128" cy="85" r="94" fill="url(#aura)"/>
+    <circle cx="128" cy="85" r="57" fill="url(#glow)"/>
+    <g transform="translate(128 85) scale(.67)">
+      <path fill="url(#starlight)" d="M0 -100C5 -58 8 -36 16 -25L53 -53 25 -15Q31 -8 90 0Q31 8 25 15L53 53 16 25C8 36 5 58 0 100C-5 58 -8 36 -16 25L-53 53 -25 15Q-31 8 -90 0Q-31 -8 -25 -15L-53 -53 -16 -25C-8 -36 -5 -58 0 -100Z"/>
+      <path fill="#ffa524" opacity=".52" d="M0 0V-100C5 -58 8 -36 16 -25L0 0L53 -53 25 -15L0 0H90Q31 8 25 15L0 0L53 53 16 25L0 0V100C-5 58 -8 36 -16 25L0 0L-53 53 -25 15L0 0H-90Q-31 -8 -25 -15L0 0L-53 -53 -16 -25Z"/>
+      <circle r="39" fill="url(#core)"/>
+    </g>
+    <path fill="url(#west)" d="M0 95L58 132 76 125 128 169 0 193Z"/>
+    <path fill="url(#east)" d="M256 83L209 126 194 121 128 169 256 193Z"/>
+    <path fill="url(#ridge)" d="M0 110L56 141 69 142 128 169 182 144 202 141 256 103V210H0Z"/>
+    <path fill="url(#valley)" d="M0 122Q63 157 128 169Q201 153 256 119V256H0Z"/>
+    <ellipse cx="128" cy="169" rx="59" ry="22" fill="url(#aura)"/>
+    <ellipse cx="128" cy="169" rx="38" ry="7" fill="url(#glow)"/>
+    <path fill="url(#river)" d="M128 169C178 173 196 189 133 204C78 217 183 224 186 267H115C109 238 59 234 72 213C84 194 153 193 153 182C153 177 141 173 128 169Z"/>
+    <path fill="#fffada" opacity=".5" d="M128 169C178 173 196 189 133 204C164 194 178 181 128 169Z"/>
+    <path fill="#e76721" opacity=".28" d="M133 204C78 217 183 224 186 267H159C154 226 55 220 133 204Z"/>
+    <use xlink:href="#outline" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+  </g>
+</svg>
