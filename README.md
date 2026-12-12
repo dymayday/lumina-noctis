@@ -2,18 +2,38 @@
 
 *Many minds. A constellation of discoveries.*
 
+![Eight stars form a constellation above a valley lit by eight small fires and a hillside observatory.](docs/images/night-valley.png)
+
 > We do not seek to banish the darkness all at once.<br>
 > We light a thousand small fires, and let them find one another.
 
 *Lumina Noctis* means *lights of the night*. A single light tells you where someone has been. It takes a second, some distance away, to show you the shape of the valley between them.
 
-What could a group of AI scientists learn together that none would find alone?
+**What could a group of AI scientists learn together that none would find alone?**
 
-Lumina Noctis brings that question to a single **Apple Silicon Mac**. It runs a small version of Markus J. Buehler’s [PRINCIPIA](https://github.com/lamm-mit/Principia) experiment. Agents share one frozen Gemma model. Each can learn from its own attempts. A discovery that survives both a formal proof check and a physics simulation can change what the whole group knows.
+Lumina Noctis is an independent **Apple Silicon port** of [PRINCIPIA](https://github.com/lamm-mit/Principia), one of the experiments in Markus J. Buehler’s *By Their Own Making*. You can run a small swarm on your Mac and follow a proposal from the equation an agent writes to the simulation that puts it to the test.
+
+[Original paper](https://www.alphaxiv.org/pdf/2611.shared-representations-scientific-discovery) · [Buehler’s post on X](https://x.com/ProfBuehlerMIT/status/2130806624248021194) · [Watch the original video (12:03)](https://x.com/ProfBuehlerMIT/status/2130806624248021194/video/1) · [Direct MP4 (1080p)](https://video.twimg.com/amplify_video/2130802673804853248/vid/avc1/1920x1080/omDc3PtwkyfsEa_n.mp4?tag=29)
+
+## Why bring it to a Mac?
+
+This port is for the moment you finish a paper and think, *What if I changed just one thing?*
+
+The original experiment ran 256 agents on an NVIDIA GB10. We wanted to know whether **eight agents could still learn together**. On one Mac you can replay every decision from our pilot without downloading a model, then load Gemma and try giving the same eight agents twice as many rounds.
+
+![One full PRINCIPIA run per experimental arm: 256 agents × 32 rounds = 8,192 decisions. Our Mac pilot: 8 agents × 4 rounds = 32 decisions.](docs/images/swarm-scale.png)
+
+The Mac loads **one frozen copy of Gemma**. Each agent has its own small set of trainable weights. The agents act two at a time in our pilot and can read one another’s results. Before a new formula can update the group’s shared weights, it must pass two tests: Lean checks the formal rules, and a physics simulator checks both the design and the agent’s prediction.
+
+Our pilot used **1/256 of the paper’s per-arm decision budget**. That’s enough to follow a single idea all the way to rejection. It’s too little to establish the paper’s reported benefit from shared learning.
 
 ## The beam that held
 
 On [tick 13](evidence/eight-paper/decisions.jsonl#L25), an agent named Lyra combined a reed with a heat-absorbing salt. The challenge was to design a beam stiff enough to span a volcanic rift **and predict how stiff it would be**.
+
+![Lyra’s simulated 18-metre beam after 80 sweeps. Temperature rises from 320 K to a peak of 706 K, then falls to 360 K at the far end.](docs/images/lyra-beam.png)
+
+*We replayed Lyra’s proposal through the [original solver](https://github.com/lamm-mit/Principia/blob/ab1cecc16d91a40d0a2abc9fcae251f1ae9e65db/principia/world/continuum_pde.py#L99-L132). The colors show the simulated temperature at 64 points along the beam.*
 
 Lean accepted the formal part of Lyra’s proposal. After 80 sweeps, the benchmark simulator put the beam’s rigidity at 3,287 kN·m², well above the target of 2,400. But Lyra’s equation predicted just 1,478. The error was **55%**. The limit was **22%**.
 
@@ -69,8 +89,8 @@ The open question is whether a small group can make its **first shared update wi
 
 ## Origins and license
 
-This is an independent Apple Silicon adaptation of a **part** of Markus J. Buehler’s [*By Their Own Making: Shared Representations, Emergent Capabilities, and the Discovery Regime in Science*](https://www.alphaxiv.org/pdf/2611.shared-representations-scientific-discovery). The original [PRINCIPIA](https://github.com/lamm-mit/Principia) project supplies the world, learning algorithms and verifiers. [ByTheirOwnMaking](https://github.com/lamm-mit/ByTheirOwnMaking) supplies the alloy data and evaluator. Lumina Noctis adds the Metal launcher, scaled schedules, local proof restrictions and replayable traces.
+Markus J. Buehler, [*By Their Own Making: Shared Representations, Emergent Capabilities, and the Discovery Regime in Science*](https://www.alphaxiv.org/pdf/2611.shared-representations-scientific-discovery), §2.7 (PRINCIPIA) and §2.6 (alloy refit).
 
-Our live pilot used **1/256 of the paper’s per-arm decision budget**. It demonstrates local execution, not the paper’s reported advantage for shared learning.
+The original [PRINCIPIA](https://github.com/lamm-mit/Principia) project supplies the world, learning algorithms and verifiers. [ByTheirOwnMaking](https://github.com/lamm-mit/ByTheirOwnMaking) supplies the alloy data and evaluator. Lumina Noctis adds the Metal launcher, scaled schedules, local proof restrictions and replayable traces.
 
 [Apache License 2.0](LICENSE) · [Attribution](NOTICE). Setup downloads the research materials, toolchain and model separately under their respective terms.
