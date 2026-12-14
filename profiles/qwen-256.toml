@@ -1,0 +1,14 @@
+model = "qwen3.5-4b"
+backend = "mlx"
+arm = "dual"
+mode = "principia"
+agents = 256
+wave = 16
+batch = 16
+rounds = 1
+tokens = 256
+seed = 101
+scoring = "selected"
+score_cache = "reference"
+mlx_cache_mib = 512
+lean_filenames = "stable"

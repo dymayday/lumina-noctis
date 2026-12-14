@@ -1,0 +1,56 @@
+{
+  "machine": "Apple M3 Max, 64 GiB",
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "profile": "profiles/qwen-256.toml",
+  "command": "PYTHONHASHSEED=101 nice -n 12 /usr/bin/time -l .venv/bin/python -B -u swarm.py --config profiles/qwen-256.toml",
+  "runs": [
+    {
+      "mode": "principia",
+      "seed": 101,
+      "agents": 256,
+      "communities": 1,
+      "backend": "mlx",
+      "arm": "1_dual_lora_lean",
+      "rounds": 1,
+      "decisions": 256,
+      "seconds": 432.07,
+      "peak_process_gb": 9.803,
+      "decisions_per_minute": 35.55,
+      "distinct_replies": 122,
+      "parsed": 256,
+      "simulations": 1,
+      "distinct_physics_outcomes": 1,
+      "passed_simulations": 0,
+      "accepted": 0,
+      "novel": 0,
+      "old_scores": 12,
+      "unpadded_tokens": 23480,
+      "agents_updated": 12,
+      "crossovers": 0,
+      "exchanges": 0,
+      "imported": 0,
+      "trunk_norm": 0.0,
+      "phase_seconds": {
+        "generation": 371.285139,
+        "verification": 35.738095,
+        "training": 9.423994,
+        "mentorship": 0.0,
+        "reference_scoring": 9.608281,
+        "old_scoring": 0.369875
+      },
+      "score_cache": "reference",
+      "score_cache_hits": 12,
+      "lean_filenames": "stable",
+      "prompt_ids_sha256": "a2334a6bb52aa3e23950cf56e057aa976b56a53ae72f3d0f95d0fd481364095b",
+      "personal_b_sha256": "17bccf9dfaf7a9f55513d8d7d7c19823e65a8151c5b3962eb3e149f77766f61a",
+      "decisions_sha256": "7133ade34ade5c50cc85307f15718e8c27334004d9ec77924e7fee7560ad55be",
+      "batch": 16,
+      "verification_checks": 231,
+      "verification_passes": 31,
+      "time_output": [
+        "      432.07 real        39.89 user        39.90 sys",
+        "          9802633104  peak memory footprint"
+      ]
+    }
+  ]
+}

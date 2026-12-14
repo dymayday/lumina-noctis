@@ -80,6 +80,14 @@ This is a new experiment in the PRINCIPIA world. It changes the model and trains
 
 Eight agents see the same world at a time. Direct MLX can generate their answers together or in smaller batches. Use `--batch 2` to reduce peak generation memory while keeping the same schedule. [Choosing a profile and batch size](docs/reproduction.md#sizing-a-swarm).
 
+**Run 256 agents for one round.** The [256-agent profile](profiles/qwen-256.toml) shares one Qwen3.5-4B model across 16 waves of 16 agents. It enables reference caching and stabilizes Lean filenames in prompts.
+
+```bash
+PYTHONHASHSEED=101 nice -n 12 .venv/bin/python -B -u swarm.py --config profiles/qwen-256.toml
+```
+
+On a 64 GiB M3 Max, [one run](evidence/performance/qwen-256.json) took **7 min 12 s** and peaked at **9.80 GB** of process memory. All 256 decisions passed replay. Twelve agents received personal updates and no discovery was accepted. Only batch 16 was timed for the full round. Longer campaigns and the first shared meeting remain untested at this scale.
+
 **Change what the scientists can see.** Keep the same 32 agents, model and decision budget while changing how knowledge travels.
 
 | Mode | What an agent sees | How it specializes |
