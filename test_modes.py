@@ -5,7 +5,37 @@ import pytest
 import torch
 
 import swarm
+from benchmark import MODES, trials
 from communities import Communities
+
+
+def test_cache_comparison_reverses_each_pair(tmp_path):
+    args = SimpleNamespace(seeds=[101, 202], out=tmp_path, compare_score_cache=True)
+    runs = list(trials(args))
+    assert len({folder for folder, *_ in runs}) == 12
+    assert [(mode, cache) for _, mode, _, cache in runs[:6]] == [
+        (mode, cache) for _, mode, _, cache in reversed(runs[6:])]
+    assert {mode for _, mode, _, _ in runs} == set(MODES)
+    for left, right in zip(runs[::2], runs[1::2], strict=True):
+        assert left[1:3] == right[1:3] and {left[3], right[3]} == {'off', 'reference'}
+
+
+@pytest.mark.parametrize('schedule', ['selected', 'eager'])
+def test_exclusive_score_times(schedule, monkeypatch):
+    import campaign
+
+    phases = campaign.PhaseTimes()
+    runner = SimpleNamespace(cfg=SimpleNamespace(scoring=schedule),
+                             model=SimpleNamespace(score_seconds=dict(old_scoring=2., reference_scoring=3.)))
+    monkeypatch.setattr(campaign.time, 'perf_counter', iter([1, 8, 10, 21]).__next__)
+    with phases.measure('generation'):
+        pass
+    with phases.measure('training'):
+        pass
+    times = phases.snapshot(runner)
+    assert times['generation'] == (5 if schedule == 'eager' else 7)
+    assert times['training'] == (8 if schedule == 'eager' else 6)
+    assert sum(times.values()) == 18
 
 
 def test_profiles_and_guild_mapping(tmp_path):

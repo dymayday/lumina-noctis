@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -67,6 +68,8 @@ class QwenConfig(LocalConfig):
     omlx_port: int = 8000
     batch_size: int = 1
     scoring: str = 'selected'
+    score_cache: str = 'off'
+    lean_filenames: str = 'raw'
     mlx_cache_mib: int = 512
 
 
@@ -214,6 +217,14 @@ class QwenRun(LocalRun):
     def _format_chat_prompt(self, raw_prompt):
         return self.model.format_prompt(raw_prompt)
 
+    def step_real_token_grpo_(self, rollouts):
+        if self.cfg.score_cache == 'off':
+            return super().step_real_token_grpo_(rollouts)
+        try:
+            return super().step_real_token_grpo_(rollouts)
+        finally:
+            self.model.reference_inputs.clear()
+
     def _compute_completion_logprobs(self, prompt_texts, completion_texts, player_ids_t):
         return torch.stack([
             self.model.logprob(prompt, text, None if player_ids_t is None else player_ids_t[i].item(), i)
@@ -225,7 +236,13 @@ class QwenRun(LocalRun):
 
         result = run_campaign(self)
         backend = 'mixed' if 0 < self.model.served < self.total_decisions else self.model.backend
+        weights = hashlib.sha256()
+        for module in self.lora_modules:
+            weights.update(module.B_pers.detach().numpy())
         result.update(backend=backend, omlx_decisions=self.model.served,
+                      score_cache=self.cfg.score_cache, score_cache_hits=self.model.cache_hits,
+                      prompt_ids_sha256=self.model.prompt_digest.hexdigest(),
+                      personal_b_sha256=weights.hexdigest() if self.lora_modules else None,
                       adapter_projections=len(self.lora_modules))
         engine._atomic_write_json(self.work_dir / f'final_{self.cfg.arm}.json', result)
         return result
@@ -257,6 +274,10 @@ def parse_run(argv):
     parser.add_argument('--wave', type=int, default=2)
     parser.add_argument('--batch', default='1', help='Direct MLX agents per GPU batch, 1–16 or auto')
     parser.add_argument('--scoring', choices=('selected', 'eager'), help='Qwen old-policy scoring schedule')
+    parser.add_argument('--score-cache', choices=('off', 'reference'),
+                        help='Reuse frozen Qwen layers for selected old-policy scores (default off)')
+    parser.add_argument('--lean-filenames', choices=('raw', 'stable'),
+                        help='Keep or normalize random Lean certificate filenames in Qwen prompts (default raw)')
     parser.add_argument('--mlx-cache-mib', type=int, help='MLX free buffer target in MiB, -1 for library default')
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--tokens', type=int, default=256)
@@ -325,8 +346,12 @@ def parse_run(argv):
         parser.error('Use a batch size from 1 to the wave size, or auto for Qwen.')
     if not qwen and args.batch != 1:
         parser.error('Independent batch sizing is only supported for Qwen on MLX.')
-    if not qwen and (args.scoring is not None or args.mlx_cache_mib is not None):
+    if not qwen and (args.scoring is not None or args.mlx_cache_mib is not None or args.score_cache is not None):
         parser.error('Scoring and MLX cache settings require Qwen.')
+    if not qwen and args.lean_filenames is not None:
+        parser.error('Lean filename normalization requires Qwen.')
+    if args.score_cache == 'reference' and (args.scoring == 'eager' or args.arm == 'frozen'):
+        parser.error('The reference cache requires selected scoring and a trainable arm.')
     if args.mlx_cache_mib is not None and not -1 <= args.mlx_cache_mib < 2**43:
         parser.error('Use a nonnegative MLX cache size in MiB or -1.')
     if not qwen and args.backend != 'auto':
@@ -354,6 +379,10 @@ def parse_run(argv):
         cfg.backend, cfg.omlx_port, cfg.batch_size = args.backend, args.omlx_port, args.batch
         if args.scoring is not None:
             cfg.scoring = args.scoring
+        if args.score_cache is not None:
+            cfg.score_cache = args.score_cache
+        if args.lean_filenames is not None:
+            cfg.lean_filenames = args.lean_filenames
         if args.mlx_cache_mib is not None:
             cfg.mlx_cache_mib = args.mlx_cache_mib
     return args, cfg

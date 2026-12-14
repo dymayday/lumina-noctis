@@ -97,6 +97,97 @@ def test_selected_score_preserves_text_and_uses_pre_update_weights():
     assert 'old_lp' not in second
 
 
+@pytest.mark.parametrize('model', ['qwen3.5-4b', 'qwen3.5-9b'])
+def test_reference_cache_preserves_grpo_step(model, tmp_path, monkeypatch):
+    if os.getenv('RUN_QWEN_FIXTURES') != '1':
+        pytest.skip('Set RUN_QWEN_FIXTURES=1 to load the model')
+    from campaign import Rollout
+
+    _, cfg = swarm.parse_run(['--model', model, '--score-cache', 'reference', '--out', str(tmp_path)])
+    torch.set_num_threads(cfg.threads)
+    runner = swarm.QwenRun(cfg)
+    policy = runner.model
+    for module in policy.adapters:
+        module.start_trunk_increment_()
+        module.B_trunk_inc.data.normal_(0, .001)
+        assert module.bake_and_compress_trunk_svd_() == 4
+        module.B_pers.normal_(0, .0005)
+        module.project_personal_biorthogonal_()
+    initial = [m.B_pers.clone() for m in policy.adapters]
+    gradients, scores = [], []
+    clip = torch.nn.utils.clip_grad_norm_
+    score = policy.logprob
+
+    def capture_gradients(params, limit):
+        gradients.append([p.grad.clone() for p in params])
+        return clip(params, limit)
+
+    def capture_score(prompt, text, player, row):
+        value = score(prompt, text, player, row)
+        scores.append((player, torch.is_grad_enabled(), value.item()))
+        return value
+
+    monkeypatch.setattr(torch.nn.utils, 'clip_grad_norm_', capture_gradients)
+    monkeypatch.setattr(policy, 'logprob', capture_score)
+
+    def step(setting):
+        cfg.score_cache = setting
+        scores.clear()
+        rows = []
+        for p, reward in zip(runner.world.players, (.5, 0., .6, .4), strict=True):
+            prompt = runner._format_chat_prompt(swarm.engine.build_scientific_player_prompt(runner.world, p))
+            row = Rollout(runner, p, prompt, '  {"action":"formalize_wild","phenom_id":"wild_reed"}\n')
+            row.update(step_reward=reward, valid_json=True)
+            p.last_rollout = {'status': 'scripted'}
+            rows.append(row)
+        loss = runner.step_real_token_grpo_(rows)
+        assert not policy.reference_inputs
+        return loss, scores.copy(), [m.B_pers.clone() for m in policy.adapters]
+
+    loss, baseline, weights = step('off')
+    assert len(baseline) == 9 and policy.cache_hits == 0
+    for m, b in zip(policy.adapters, initial, strict=True):
+        m.B_pers.copy_(b)
+        m._adam_m1.clear()
+        m._adam_m2.clear()
+        m._adam_step.clear()
+    cached_loss, cached, updated = step('reference')
+    assert policy.cache_hits == 3 and cached == baseline and cached_loss == loss
+    assert len(gradients) == 2 and any(torch.count_nonzero(g) for g in gradients[0])
+    assert all(torch.equal(a, b) for a, b in zip(*gradients, strict=True))
+    assert all(torch.equal(a, b) for a, b in zip(weights, updated, strict=True))
+    with torch.no_grad():
+        score('one', ' answer', None, 0)
+        different = score('two', ' answer', 0, 0)
+        assert different == score('two', ' answer', 0, 0)
+        assert policy.cache_hits == 3 and not policy.reference_inputs
+
+
+def test_score_cache_selection(tmp_path):
+    path = tmp_path / 'scores.toml'
+    path.write_text('model = "qwen3.5-4b"\nscore_cache = "reference"')
+    argv = ['--config', str(path)]
+    assert swarm.parse_run(argv)[1].score_cache == 'reference'
+    assert swarm.parse_run(argv + ['--score-cache', 'off'])[1].score_cache == 'off'
+    for override in (['--model', 'gemma'], ['--scoring', 'eager'], ['--arm', 'frozen']):
+        with pytest.raises(SystemExit):
+            swarm.parse_run(argv + override)
+
+
+def test_paired_prompts_remove_only_lean_filename_randomness():
+    from qwen_mlx import QwenPolicy
+
+    cfg = swarm.QwenConfig()
+    tokenizer = SimpleNamespace(apply_chat_template=lambda messages, **kw: messages[0]['content'])
+    model = SimpleNamespace(cfg=cfg, tok=tokenizer)
+    path = '/tmp/principia_lean_certs/tmp'
+    raw = f'{path}a1_b3cd4.lean:128:2: error: decide\n{path}qy_k76bc.lean\n/tmp/tmpabcdefgh.lean'
+    assert QwenPolicy.format_prompt(model, raw) == raw
+    cfg.lean_filenames = 'stable'
+    assert QwenPolicy.format_prompt(model, raw) == (
+        f'{path}00000000.lean:128:2: error: decide\n{path}00000000.lean\n/tmp/tmpabcdefgh.lean')
+
+
 def test_mlx_personal_gradient_matches_projection():
     import mlx.core as mx
     import mlx.nn as nn

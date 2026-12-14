@@ -95,7 +95,11 @@ Eight agents see the same world at a time. Direct MLX can generate their answers
 
 The first command runs one campaign. The second runs all three modes for two seeds. Both community modes are experimental extensions of the paper. [How communities learn and exchange results](docs/reproduction.md#scientific-communities).
 
+For trainable Qwen runs, `--score-cache reference` lets two scoring passes reuse the frozen layers. The gradient pass stays independent. In [six matched pairs](docs/reproduction.md#paired-cache-results), scoring took 47.7% less time, while total runtime rose 2.4% under varying host load. Caching stays off by default. [Run the comparison and check the results](docs/reproduction.md#reusing-frozen-layers-in-qwen-scoring).
+
 In [six runs on the M3 Max](docs/reproduction.md#six-runs-on-one-mac), Principia finished fastest. It updated six agents per run, while the community modes updated 21–26 under the same decision budget. Across two seeds, Guilds produced six distinct physical outcomes, Archipelago two and Principia one. **None of the 576 decisions led to an accepted discovery.** [Browse the recorded decisions](evidence/communities/).
+
+Open the [optimisation report](docs/optimisations.html) locally in a browser to compare cache timings by mode and seed, inspect memory and batching results, or download the measurements. The page works offline.
 
 **Run the original Gemma baseline.** Allow at least 25 GiB of free disk, plus room for swap. The default setup reuses existing downloads and adds [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) (about 16 GB).
 

@@ -4,11 +4,34 @@
 
 import json
 import time
+from contextlib import contextmanager
 
 import torch
 
 from principia.evolution import real_gemma4_runner as engine
 from communities import Communities
+
+
+class PhaseTimes:
+    def __init__(self):
+        self.seconds = dict(generation=0., verification=0., training=0., mentorship=0.)
+
+    @contextmanager
+    def measure(self, name):
+        start = time.perf_counter()
+        try:
+            yield
+        finally:
+            self.seconds[name] += time.perf_counter() - start
+
+    def snapshot(self, runner):
+        phases = self.seconds.copy()
+        scores = getattr(runner.model, 'score_seconds', None)
+        if scores is not None:
+            phases.update(scores)
+            phases['training'] -= scores['reference_scoring']
+            phases['generation' if runner.cfg.scoring == 'eager' else 'training'] -= scores['old_scoring']
+        return {name: round(seconds, 6) for name, seconds in phases.items()}
 
 
 class Rollout(dict):
@@ -87,6 +110,7 @@ def run_campaign(runner):
     world = runner.world
     network = Communities(world, cfg)
     runner.unpadded_tokens = 0
+    phases = PhaseTimes()
     start = time.perf_counter()
     scored = 0
     common = dict(arm=cfg.arm, n_players=cfg.n_players, total_ticks=cfg.total_ticks, mode=cfg.mode)
@@ -97,22 +121,27 @@ def run_campaign(runner):
             network.start_tick(world.tick)
             idx = offset * cfg.players_per_wave
             players = world.players[idx:idx + cfg.players_per_wave]
-            prompts = [runner._format_chat_prompt(network.prompt(p)) for p in players]
-            wave = generate_wave(runner, players, prompts)
-            apply_wave(runner, network, wave)
+            with phases.measure('generation'):
+                prompts = [runner._format_chat_prompt(network.prompt(p)) for p in players]
+                wave = generate_wave(runner, players, prompts)
+            with phases.measure('verification'):
+                apply_wave(runner, network, wave)
             rows.extend(wave)
         steps = runner.lora_modules[0]._adam_step if runner.lora_modules else {}
         before = steps.copy()
-        loss = runner.step_real_token_grpo_(rows)
+        with phases.measure('training'):
+            loss = runner.step_real_token_grpo_(rows)
         updated = [p.player_id for p in world.players if steps.get(p.player_idx, 0) > before.get(p.player_idx, 0)]
         scored += sum('old_lp' in row for row in rows)
         for player in world.players:
             player.reset_day_returns()
         meeting = None
         if world.tick % cfg.convocation_ticks == 0:
-            meeting = network.meet(runner)
+            with phases.measure('mentorship'):
+                meeting = network.meet(runner)
             runner.save_checkpoint(world.tick)
         snapshot = network.summary()
+        snapshot['phase_seconds'] = phases.snapshot(runner)
         if meeting:
             snapshot['convocation'] = meeting
         phylo = engine.compute_lora_phylogeny_metrics(runner.lora_modules)
@@ -127,6 +156,7 @@ def run_campaign(runner):
         print(f'Tick {world.tick}/{cfg.total_ticks} · {runner.total_decisions} decisions · {scored} old scores', flush=True)
 
     return dict(common, status='completed', hf_model_id=cfg.hf_model_id, device=cfg.device,
+                phase_seconds=snapshot['phase_seconds'],
                 total_tokens_generated=runner.total_tokens_generated, old_policy_scores=scored,
                 json_parse_rate=snapshot['json_parse_rate'], elapsed_sec=round(time.perf_counter() - start, 2),
                 final_summary=network.summary(), final_lora_phylogeny=phylo, timeline=runner.timeline,

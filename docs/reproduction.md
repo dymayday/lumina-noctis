@@ -61,7 +61,57 @@ Direct MLX uses `mlx_cache_mib = 512` for its process-wide cache of free GPU buf
 
 Qwen defaults to `scoring = "selected"`. The original GRPO trainer ranks decisions after royalties settle. Only when it reads an eligible decision’s old-policy score does the runner evaluate that response under the unchanged personal weights, before the optimizer step. It retains a separate forward pass with the original prompt and completion text. To compare against scoring every response at generation time, use `--scoring eager`. The cumulative count is `old_policy_scores` in the timeline and final report. Frozen runs need no old-policy scores.
 
-We compared both changes together in [two matched pairs](../evidence/performance/matched-16.json) on the 64 GiB M3 Max. Each trial ran Qwen3.5-4B with 16 agents, one round, seed 101, waves and batches of eight, and a 256-token limit. The original runner went first in pair one and second in pair two.
+### Reusing frozen layers in Qwen scoring
+
+Set `score_cache = "reference"` in TOML or pass `--score-cache reference` with a trainable Qwen arm and selected scoring. The default is `off`. This switch is independent of `mlx_cache_mib`.
+
+For each selected response, the reference pass saves the full sequence entering the last decoder block. The old-policy pass can reuse it when the input token IDs match exactly. Both passes run final attention with the causal mask, then normalization and the output head with their own adapter settings. A mismatch falls back to a full forward pass. The current policy always runs the full model under gradient tracing. In local checks, MLX attention produced different values under tracing even with identical inputs. Sharing the reference pass with the current policy changed the update.
+
+The cache holds up to two sequences, one training microbatch. A 1,024-token sequence uses 5 MiB on 4B or 8 MiB on 9B for the saved BF16 activations. Longer sequences need proportionally more. The runner discards entries as it scores the old policy and clears leftovers when training ends. No activations are shared with generation or trunk distillation.
+
+Use the paired benchmark to check both settings on the same schedule.
+
+```bash
+.venv/bin/python benchmark.py --compare-score-cache --seeds 101 202 --quiet-start
+```
+
+Each mode and seed runs twice in fresh processes. The first setting alternates by mode and reverses for the second seed. For both settings the paired benchmark adds `--lean-filenames stable`. Lean chooses random temporary certificate filenames. When verification fails, those names can appear in later agents’ prompts. Stable mode replaces the random characters with zeros in prompt text only. The certificates and Lean checks are unchanged. Ordinary Qwen runs use `lean_filenames = "raw"` by default.
+
+Check `summary.json` for cache hits, phase timings and SHA-256 hashes of the generation prompt IDs, decision log and final personal B matrices. The prompt hash covers each unpadded sequence in order, prefixed by its length, as little-endian 32-bit integers. A warning identifies pairs with different hashes. Treat them as different trajectories. The model-backed `test_reference_cache_preserves_grpo_step` checks individual scores, gradients, loss and updated weights on both Qwen sizes with nonzero personal and shared adapters.
+
+The Qwen timeline reports cumulative wall seconds in `phase_seconds`. The final report and benchmark summary include the totals.
+
+| Field | Work included |
+| --- | --- |
+| `generation` | Building prompts, tokenization, sampling and decoding |
+| `verification` | Parsing, world actions, Lean and physics checks, and action logging |
+| `reference_scoring` | Reference scores with personal adapters disabled |
+| `old_scoring` | Old-policy scores, whether eager or selected |
+| `training` | Personal training including current-policy scoring, gradients, AdamW and decision logging |
+| `mentorship` | Meetings including community exchange, crossover and any shared adapter training |
+
+These intervals exclude startup, checkpoint writes, reporting and shutdown. The two scoring times are subtracted from the enclosing generation or training interval. End-to-end seconds and peak process memory come from macOS `/usr/bin/time -l`.
+
+### Paired cache results
+
+The [12 recorded runs](../evidence/performance/score-cache.json) used Qwen3.5-4B on a 64 GiB M3 Max. Each run used the [benchmark profile](../profiles/benchmark.toml) with 32 agents, three rounds, eight agents per wave and seeds 101 or 202. We ran one process at a time at reduced priority (`nice -n 12`). The initial quiet-start check timed out before any timed trial, so these runs omit `--quiet-start`. The record includes five-second CPU idle samples. The mean idle fraction per run varied from 26% to 50%.
+
+Each row sums both seeds, giving 192 decisions per setting. Scoring combines reference and old-policy time. The last two columns include the whole process.
+
+| Mode | Cache hits / eligible | Scoring, cache off (s) | Scoring, cache on (s) | Total, cache off (s) | Total, cache on (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Principia | 12 / 12 | 23.92 | 12.35 | 511.95 | 565.32 |
+| Archipelago | 63 / 63 | 149.17 | 77.73 | 725.57 | 670.72 |
+| Guilds | 65 / 65 | 147.69 | 77.72 | 731.18 | 780.69 |
+| **All modes** | **140 / 140** | **320.78** | **167.80** | **1,968.70** | **2,016.73** |
+
+All six pairs matched on generation prompt IDs, decision logs, reported per-round losses and final personal B weights. All 1,152 decisions parsed. No live run registered a discovery or changed the shared adapter. The nonzero shared adapter checks use scripted inputs.
+
+Old-policy scoring fell from 161.11 to 8.20 seconds. Combined scoring fell 47.7% across the six pairs and improved in each pair. Cached runs took 2.4% longer overall. Generation and verification together took 169.71 seconds longer with caching, outweighing the 152.98 seconds saved in scoring. Peak process footprints reached 6.912 GB with caching off and 6.913 GB with it on. The varying load and two seeds leave the end-to-end effect uncertain, so caching stays opt-in.
+
+### Earlier measurements and hardware profiles
+
+We compared selected scoring and the 512 MiB free-buffer limit together in [two matched pairs](../evidence/performance/matched-16.json) on the 64 GiB M3 Max. Each trial ran Qwen3.5-4B with 16 agents, one round, seed 101, waves and batches of eight, and a 256-token limit. The original runner went first in pair one and second in pair two.
 
 | Runner | Old scores | Wall time (pair 1, pair 2) | Peak process GB (pair 1, pair 2) |
 | --- | ---: | ---: | ---: |
@@ -80,7 +130,7 @@ We tested the laptop profile on an M3 Max with 64 GiB. The [64-agent run](../evi
 .venv/bin/python swarm.py --config profiles/large.toml --model qwen3.5-9b --batch 4 --dry-run
 ```
 
-Use a flat TOML file. Command-line overrides take priority. Set `model`, `arm`, `agents`, `wave`, `rounds`, `tokens`, `seed`, `temperature`, `kl_beta`, `lr_personal` and `lr_trunk` to define the experiment. Use `batch`, `backend`, `omlx_port`, `scoring`, `mlx_cache_mib` and `threads` for the local runtime. The thread count applies to PyTorch CPU work. Pass `--out` on the command line. The output directory records the resolved settings in `config.json`.
+Use a flat TOML file. Command-line overrides take priority. Set `model`, `arm`, `agents`, `wave`, `rounds`, `tokens`, `seed`, `temperature`, `kl_beta`, `lr_personal` and `lr_trunk` to define the experiment. Use `batch`, `backend`, `omlx_port`, `scoring`, `score_cache`, `lean_filenames`, `mlx_cache_mib` and `threads` for the local runtime. The thread count applies to PyTorch CPU work. Pass `--out` on the command line. The output directory records the resolved settings in `config.json`.
 
 - **Population** counts distinct agents. Every agent acts once per round. Qwen allows 4–256 agents with waves of 1–16. Gemma retains its 4–32 agents and waves of 1–4. A wave must divide the population evenly. The upper bounds are configuration limits. Larger runs can take hours.
 - **Wave size** controls when agents see each other’s results. All prompts in a wave use one snapshot. The world applies the responses in player order after generation finishes. A wider wave gives agents fewer opportunities to react.

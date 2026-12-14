@@ -1,4 +1,8 @@
+import hashlib
 import json
+import re
+import time
+from collections import deque
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 
@@ -7,6 +11,7 @@ import mlx.nn as nn
 import numpy as np
 import torch
 from mlx_lm.generate import PromptProcessingBatch, StopSequences, generate_step
+from mlx_lm.models.base import create_attention_mask, create_ssm_mask
 from mlx_lm.models.cache import make_prompt_cache
 from mlx_lm.sample_utils import make_sampler
 from mlx_lm.utils import load_model
@@ -71,18 +76,22 @@ class PackedProjection(torch.nn.Module):
         return out
 
 
-def attach_adapters(net, cfg):
-    layer = net.layers[-1]
-    states = []
+def adapter_targets(layer):
     for block, names in (
         (layer.self_attn, ('q_proj', 'k_proj', 'v_proj', 'o_proj')),
         (layer.mlp, ('gate_proj', 'up_proj', 'down_proj')),
     ):
         for name in names:
-            projection = PackedProjection(getattr(block, name))
-            state = Gemma4DualLoRALinear(projection, cfg.n_players, cfg.r_pers, seed_offset=len(states))
-            setattr(block, name, projection)
-            states.append(state)
+            yield block, name
+
+
+def attach_adapters(net, cfg):
+    states = []
+    for block, name in adapter_targets(net.layers[-1]):
+        projection = PackedProjection(getattr(block, name))
+        state = Gemma4DualLoRALinear(projection, cfg.n_players, cfg.r_pers, seed_offset=len(states))
+        setattr(block, name, projection)
+        states.append(state)
     return states
 
 
@@ -113,6 +122,10 @@ class QwenPolicy(torch.nn.Module):
         self.net = None
         self.adapters = []
         self.served = 0
+        self.prompt_digest = hashlib.sha256()
+        self.reference_inputs = deque(maxlen=2)
+        self.cache_hits = 0
+        self.score_seconds = dict(reference_scoring=0., old_scoring=0.)
         self.frozen = cfg.arm == '3_frozen_rag'
         if not self.frozen and cfg.backend == 'omlx':
             raise ValueError('oMLX cannot train online adapters')
@@ -142,8 +155,16 @@ class QwenPolicy(torch.nn.Module):
         mx.random.seed(self.cfg.seed)
         if not self.frozen:
             self.adapters = attach_adapters(self.net, self.cfg)
+        if self.cfg.score_cache == 'reference':
+            model = self.net.language_model.model
+            last = model.layers[-1]
+            if (model.pipeline_size != 1 or last.is_linear or self.cfg.scoring != 'selected'
+                    or {m.base_layer for m in self.adapters} != {getattr(b, n) for b, n in adapter_targets(last)}):
+                raise ValueError('Reference caching requires selected scoring and only final-block Qwen adapters')
 
     def format_prompt(self, raw):
+        if self.cfg.lean_filenames == 'stable':
+            raw = re.sub(r'(?<=/principia_lean_certs/tmp)[a-z0-9_]{1,8}', lambda m: '0' * len(m[0]), raw)
         return self.tok.apply_chat_template(
             [{'role': 'user', 'content': raw}], tokenize=False,
             add_generation_prompt=True, enable_thinking=False,
@@ -219,6 +240,8 @@ class QwenPolicy(torch.nn.Module):
     def generate(self, input_ids, attention_mask, max_new_tokens, temperature, top_p, pad_token_id, **kwargs):
         players = self.adapters[0].active_player_ids.tolist() if self.adapters else [None] * len(input_ids)
         prompts = [row[mask.bool()].tolist() for row, mask in zip(input_ids, attention_mask, strict=True)]
+        for ids in prompts:
+            self.prompt_digest.update(np.asarray([len(ids), *ids], dtype='<i4'))
         width = self.cfg.batch_size if self.backend == 'mlx' else 1
         completions = []
         for start in range(0, len(prompts), width):
@@ -231,25 +254,56 @@ class QwenPolicy(torch.nn.Module):
                 ))
         outputs = [torch.tensor(tokens, dtype=input_ids.dtype) for tokens in completions]
         padded = torch.nn.utils.rnn.pad_sequence(outputs, batch_first=True, padding_value=pad_token_id)
+        if self.backend == 'mlx':
+            mx.synchronize()
         return torch.cat((input_ids, padded), dim=1)
 
+    def cached_hidden(self, model, ids, player, row):
+        last = model.layers[-1]
+        if player is None:
+            if row == 0:
+                self.reference_inputs.clear()
+            hidden = model.embed_tokens(mx.array([ids]))
+            causal = create_attention_mask(hidden)
+            ssm = create_ssm_mask(hidden)
+            for layer in model.layers[:-1]:
+                hidden = layer(hidden, mask=ssm if layer.is_linear else causal)
+            mx.eval(hidden)
+            self.reference_inputs.append((ids, hidden))
+        else:
+            if not self.reference_inputs:
+                return model(mx.array([ids]))
+            key, hidden = self.reference_inputs.popleft()
+            if key != ids:
+                return model(mx.array([ids]))
+            self.cache_hits += 1
+            causal = create_attention_mask(hidden)
+        return model.norm(last(hidden, mask=causal))
+
     def logprob(self, prompt, completion, player, row):
+        start = time.perf_counter()
+        no_grad = not torch.is_grad_enabled()
         prefix = self.tok.encode(prompt, add_special_tokens=False)[:8192]
         targets = self.tok.encode(completion.strip(), add_special_tokens=False)
         if not targets:
             return torch.tensor(0.)
-        tokens = mx.array([prefix + targets[:-1]])
+        ids = prefix + targets[:-1]
+        cached = no_grad and self.cfg.score_cache == 'reference'
+        tokens = None if cached else mx.array([ids])
         lm = self.net.language_model
         head = lm.model.embed_tokens.as_linear if lm.args.tie_word_embeddings else lm.lm_head
 
         def score(params):
             select_adapters(self.adapters, player, params)
-            hidden = lm.model(tokens)[:, -len(targets):]
-            logits = head(hidden).astype(mx.float32)
+            if cached:
+                hidden = self.cached_hidden(lm.model, ids, player, row)
+            else:
+                hidden = lm.model(tokens)
+            logits = head(hidden[:, -len(targets):]).astype(mx.float32)
             return -nn.losses.cross_entropy(logits, mx.array([targets]), reduction='mean')
 
         try:
-            if not torch.is_grad_enabled():
+            if no_grad:
                 return torch.tensor(score([]).item())
             if player is None:
                 tensors = [p for m in self.adapters for p in (m.A_trunk_inc, m.B_trunk_inc)]
@@ -259,3 +313,5 @@ class QwenPolicy(torch.nn.Module):
         finally:
             for m in self.adapters:
                 m.base_layer.updates = []
+            if no_grad:
+                self.score_seconds['reference_scoring' if player is None else 'old_scoring'] += time.perf_counter() - start
