@@ -49,7 +49,7 @@ Curie cited Maxwell’s bridge in eight drafts. **Seven came after the relay pas
 
 In round 31, their [adapter profiles](docs/reproduction.md#swarm-observatory) were each other’s closest match. Whether sharing helped either agent remains open.
 
-## What does quantization cost?
+## What changes at 4 bits?
 
 We compare the paper’s [Gemma](profiles/paper-gemma.toml) with [Qwen3.5-4B](profiles/paper-bf16.toml) at 16 bits (BF16). [4-bit quantization](profiles/paper-4bit.toml) cuts Qwen’s weight files to **a third the size**. Personal adapters stay in BF16.
 
@@ -58,17 +58,17 @@ We compare the paper’s [Gemma](profiles/paper-gemma.toml) with [Qwen3.5-4B](pr
   <img src="docs/images/model-sizes.webp" alt="Weight files on disk. Gemma 4 E4B BF16 takes 15.99 GB. Qwen3.5-4B takes 9.08 GB in BF16 and 3.03 GB at 4 bits. Qwen3.5-9B at 4 bits takes 5.95 GB.">
 </picture>
 
-Does it still discover as much? [Both Qwen3.5-4B runs](docs/reproduction.md#paper-rules-comparison) get 8,192 decisions each. [Qwen3.5-9B](docs/reproduction.md#qwen35-on-apple-silicon) is a separate experiment.
+Does Qwen still discover as much? Our [comparison](docs/reproduction.md#paper-rules-comparison) is underway, with 8,192 decisions per precision. We test [Qwen3.5-9B](docs/reproduction.md#qwen35-on-apple-silicon) separately.
 
 ## What the port adds
 
-- **Less memory.** Selective scoring and a smaller MLX cache cut mean peak memory from **13.91 to 6.61 GB** in [two paired 16-agent Qwen tests](docs/reproduction.md#earlier-measurements-and-hardware-profiles). Decisions matched.
+- **Less memory.** Selective scoring and a smaller MLX cache cut mean peak process memory from **13.91 to 6.61 GB** in [two paired 16-agent Qwen tests](docs/reproduction.md#earlier-measurements-and-hardware-profiles). Decisions matched.
 - **Stricter physics.** An [optional simulator](docs/reproduction.md#simulator-integrity) removes components to test which ones matter.
 - **Independent labs.** [Archipelago and Guilds](docs/reproduction.md#scientific-communities) let groups explore separately and exchange results.
 
 ## Explore the run
 
-Open the [observatory](evidence/gemma-256/observatory.html) locally, press **Play** and pick a star to follow its decisions. No model required.
+Open the observatory locally. Press **Play** or pick a star to follow its decisions. No model required.
 
 ```bash
 git clone https://github.com/dymayday/lumina-noctis.git
