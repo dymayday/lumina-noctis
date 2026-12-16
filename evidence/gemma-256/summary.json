@@ -1,0 +1,153 @@
+{
+  "study": "paper-20261215-170320",
+  "model": "Gemma 4 E4B BF16",
+  "hardware": "Apple M3 Max, 64 GiB",
+  "protocol": "paper",
+  "backend": "mlx",
+  "arm": "1_dual_lora_lean",
+  "seed": 101,
+  "agents": 256,
+  "rounds": 32,
+  "decisions": 8192,
+  "simulations": 1225,
+  "accepted": 2,
+  "novel": 2,
+  "replay_passed": true,
+  "recovery": {
+    "previous_scoring": "eager",
+    "scoring": "selected",
+    "transition_tick": 240,
+    "top13_from_round": 16,
+    "previous_recovery": null
+  },
+  "verification": {
+    "seed": {
+      "checks": 85,
+      "passes": 85
+    },
+    "proposal": {
+      "checks": 7591,
+      "passes": 1225
+    },
+    "repair": {
+      "checks": 48,
+      "passes": 0
+    }
+  },
+  "agents_updated": 117,
+  "first_nonzero_shared_round": 2,
+  "crossovers": 256,
+  "decisions_sha256": "cee242c6fe0ae71e4ad04a3f5968375012fc77c719ced7b59e456841a15dda67",
+  "accepted_designs": [
+    {
+      "decision": 251,
+      "round": 1,
+      "tick": 16,
+      "player": "Maxwell-251",
+      "choice": {
+        "action": "propose_composition",
+        "operator": "crossover",
+        "recipient_id": "seed_graded_reed",
+        "donor_id": "seed_endothermic_salt",
+        "target_challenge": "zone2_magma_rift",
+        "expr_real": "1.5*x + 1.5*y",
+        "lean_expr_int": "1*p.1 + 2*p.2",
+        "params": {
+          "fiber_angle_deg": 30.0,
+          "endo_flux_gain": 1.0,
+          "bragg_pairs": 3,
+          "shunt_q": 1.0
+        }
+      },
+      "pde": {
+        "challenge_id": "zone2_magma_rift",
+        "passed": true,
+        "predicted_metric": 2985.75,
+        "simulated_pde_metric": 3287.3625,
+        "rel_model_error": 0.0917,
+        "target_threshold": 2400.0,
+        "ood_explosion": false,
+        "r2_uncoupled_prior": -0.8868,
+        "is_novel_u_perp": true,
+        "field_diagnostics": {
+          "T_midspan_K": 706.3002,
+          "midspan_deflection_m": 0.1663,
+          "laminate_gain": 2.9727
+        }
+      }
+    },
+    {
+      "decision": 2844,
+      "round": 12,
+      "tick": 178,
+      "player": "Curie-028",
+      "choice": {
+        "action": "propose_composition",
+        "operator": "crossover",
+        "recipient_id": "seed_endothermic_salt",
+        "donor_id": "seed_biolum_spore",
+        "target_challenge": "zone3_prism_caverns",
+        "expr_real": "1.0*x + 0.0*y",
+        "lean_expr_int": "1*p.1 + 0*p.2",
+        "params": {
+          "fiber_angle_deg": 10.0,
+          "endo_flux_gain": 0.5,
+          "bragg_pairs": 10,
+          "shunt_q": 1.0
+        }
+      },
+      "pde": {
+        "challenge_id": "zone3_prism_caverns",
+        "passed": true,
+        "predicted_metric": 768.8,
+        "simulated_pde_metric": 757.1088,
+        "rel_model_error": 0.0154,
+        "target_threshold": 520.0,
+        "ood_explosion": false,
+        "r2_uncoupled_prior": 0.11,
+        "is_novel_u_perp": true,
+        "field_diagnostics": {
+          "delivered_irradiance_Wm2": 757.1088,
+          "peak_transmission_490nm": 0.5488
+        }
+      }
+    }
+  ],
+  "peaks": {
+    "simulations": 102,
+    "target_kw": 2500.0,
+    "met_target": 59,
+    "underpredictions_at_or_above_target": 59,
+    "accepted": 0,
+    "prediction_error_limit": 0.24,
+    "lowest_relative_error_at_or_above_target": 0.6801
+  },
+  "curie_028_drafts_citing_maxwell_251_bridge_by_round": [
+    3,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20
+  ],
+  "adapter_profiles": {
+    "round": 31,
+    "active": 150,
+    "sampled_projections": 43,
+    "total_projections": 258,
+    "nearest_neighbors": [
+      {
+        "agent": "Curie-028",
+        "nearest": "Maxwell-251",
+        "distance": 0.03461084
+      },
+      {
+        "agent": "Maxwell-251",
+        "nearest": "Curie-028",
+        "distance": 0.03461084
+      }
+    ]
+  }
+}
