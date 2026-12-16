@@ -1,0 +1,373 @@
+{
+  "source": "https://raw.githubusercontent.com/lamm-mit/Principia/ab1cecc16d91a40d0a2abc9fcae251f1ae9e65db/results/real_v046_512_n256",
+  "sha256": {
+    "final_1_dual_lora_lean.json": "e10055759c62daea2603dde19d8db17dc0a701b85ac4a4e9b0fe87aedd4b0b45",
+    "llm_generations_1_dual_lora_lean.jsonl": "dc0ea46419565afe07acc4c8d4673d442f0da308d86bbdf226da9e5845025970"
+  },
+  "sample_rows": 5864,
+  "discoveries": [
+    {
+      "tick": 10,
+      "author": "Orion-151",
+      "line": 68,
+      "proposal": {
+        "action": "propose_composition",
+        "operator": "crossover",
+        "recipient_id": "seed_graded_reed",
+        "donor_id": "seed_endothermic_salt",
+        "target_challenge": "zone2_magma_rift",
+        "expr_real": "1.5*x + 2.0*y",
+        "lean_expr_int": "1*p.1 + 2*p.2",
+        "params": {
+          "fiber_angle_deg": 30.0,
+          "endo_flux_gain": 1.0,
+          "bragg_pairs": 1,
+          "shunt_q": 1.0
+        }
+      },
+      "upstream": {
+        "status": "breakthrough_accepted",
+        "pde": {
+          "challenge_id": "zone2_magma_rift",
+          "passed": true,
+          "predicted_metric": 3739.75,
+          "simulated_pde_metric": 3287.3625,
+          "rel_model_error": 0.1376,
+          "target_threshold": 2400.0,
+          "ood_explosion": false,
+          "r2_uncoupled_prior": -0.8868,
+          "is_novel_u_perp": true,
+          "field_diagnostics": {
+            "T_midspan_K": 706.3002,
+            "midspan_deflection_m": 0.1663,
+            "laminate_gain": 2.9727
+          }
+        },
+        "comp_id": "comp_rift_t10_p150"
+      },
+      "local": {
+        "status": "breakthrough_accepted",
+        "pde": {
+          "challenge_id": "zone2_magma_rift",
+          "passed": true,
+          "predicted_metric": 3739.75,
+          "simulated_pde_metric": 3287.3625,
+          "rel_model_error": 0.1376,
+          "target_threshold": 2400.0,
+          "ood_explosion": false,
+          "is_novel_u_perp": true,
+          "field_diagnostics": {
+            "T_midspan_K": 706.3002,
+            "midspan_deflection_m": 0.1663,
+            "laminate_gain": 2.9727,
+            "without_grading": 1287.21,
+            "without_endo": 777.78,
+            "without_both": 217.7887,
+            "additive_prediction": 1847.2013
+          }
+        },
+        "comp_id": "comp_rift_t10_p150"
+      }
+    },
+    {
+      "tick": 501,
+      "author": "Lyra-065",
+      "line": 5716,
+      "proposal": {
+        "action": "propose_composition",
+        "operator": "crossover",
+        "recipient_id": "seed_endothermic_salt",
+        "donor_id": "seed_biolum_spore",
+        "target_challenge": "zone3_prism_caverns",
+        "expr_real": "1.0*x + 0.0*y",
+        "lean_expr_int": "1*p.1 + 1*p.2",
+        "params": {
+          "fiber_angle_deg": 30.0,
+          "endo_flux_gain": 1.0,
+          "bragg_pairs": 13,
+          "shunt_q": 1.0
+        }
+      },
+      "upstream": {
+        "status": "breakthrough_accepted",
+        "pde": {
+          "challenge_id": "zone3_prism_caverns",
+          "passed": true,
+          "predicted_metric": 768.8,
+          "simulated_pde_metric": 940.5621,
+          "rel_model_error": 0.1826,
+          "target_threshold": 520.0,
+          "ood_explosion": false,
+          "r2_uncoupled_prior": 0.11,
+          "is_novel_u_perp": true,
+          "field_diagnostics": {
+            "delivered_irradiance_Wm2": 940.5621,
+            "peak_transmission_490nm": 0.5488
+          }
+        },
+        "comp_id": "comp_cavern_t501_p64"
+      },
+      "local": {
+        "status": "wrong_operating_input"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "tick": 16,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 227,
+      "passes": 103,
+      "shared": 0.0
+    },
+    {
+      "tick": 32,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 472,
+      "passes": 109,
+      "shared": 0.16518
+    },
+    {
+      "tick": 48,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 710,
+      "passes": 127,
+      "shared": 0.16518
+    },
+    {
+      "tick": 64,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 949,
+      "passes": 156,
+      "shared": 0.16518
+    },
+    {
+      "tick": 80,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 1196,
+      "passes": 180,
+      "shared": 0.16518
+    },
+    {
+      "tick": 96,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 1445,
+      "passes": 198,
+      "shared": 0.16518
+    },
+    {
+      "tick": 112,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 1694,
+      "passes": 231,
+      "shared": 0.16518
+    },
+    {
+      "tick": 128,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 1944,
+      "passes": 283,
+      "shared": 0.16518
+    },
+    {
+      "tick": 144,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 2196,
+      "passes": 336,
+      "shared": 0.16518
+    },
+    {
+      "tick": 160,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 2440,
+      "passes": 393,
+      "shared": 0.16518
+    },
+    {
+      "tick": 176,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 2690,
+      "passes": 459,
+      "shared": 0.16518
+    },
+    {
+      "tick": 192,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 2939,
+      "passes": 511,
+      "shared": 0.16518
+    },
+    {
+      "tick": 208,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 3183,
+      "passes": 573,
+      "shared": 0.16518
+    },
+    {
+      "tick": 224,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 3426,
+      "passes": 635,
+      "shared": 0.16518
+    },
+    {
+      "tick": 240,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 3670,
+      "passes": 697,
+      "shared": 0.16518
+    },
+    {
+      "tick": 256,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 3910,
+      "passes": 755,
+      "shared": 0.16518
+    },
+    {
+      "tick": 272,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 4146,
+      "passes": 812,
+      "shared": 0.16518
+    },
+    {
+      "tick": 288,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 4374,
+      "passes": 878,
+      "shared": 0.16518
+    },
+    {
+      "tick": 304,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 4604,
+      "passes": 945,
+      "shared": 0.16518
+    },
+    {
+      "tick": 320,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 4843,
+      "passes": 1013,
+      "shared": 0.16518
+    },
+    {
+      "tick": 336,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 5082,
+      "passes": 1089,
+      "shared": 0.16518
+    },
+    {
+      "tick": 352,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 5317,
+      "passes": 1161,
+      "shared": 0.16518
+    },
+    {
+      "tick": 368,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 5555,
+      "passes": 1233,
+      "shared": 0.16518
+    },
+    {
+      "tick": 384,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 5791,
+      "passes": 1302,
+      "shared": 0.16518
+    },
+    {
+      "tick": 400,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 6025,
+      "passes": 1386,
+      "shared": 0.16518
+    },
+    {
+      "tick": 416,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 6262,
+      "passes": 1468,
+      "shared": 0.16518
+    },
+    {
+      "tick": 432,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 6492,
+      "passes": 1554,
+      "shared": 0.16518
+    },
+    {
+      "tick": 448,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 6729,
+      "passes": 1639,
+      "shared": 0.16518
+    },
+    {
+      "tick": 464,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 6967,
+      "passes": 1735,
+      "shared": 0.16518
+    },
+    {
+      "tick": 480,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 7206,
+      "passes": 1814,
+      "shared": 0.16518
+    },
+    {
+      "tick": 496,
+      "era": 2,
+      "discoveries": 1,
+      "checks": 7435,
+      "passes": 1899,
+      "shared": 0.16518
+    },
+    {
+      "tick": 512,
+      "era": 3,
+      "discoveries": 2,
+      "checks": 7666,
+      "passes": 1947,
+      "shared": 0.23229
+    }
+  ]
+}

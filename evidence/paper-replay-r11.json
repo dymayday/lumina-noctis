@@ -1,0 +1,82 @@
+{
+  "run": "persistent-20261214-194134",
+  "tick": 176,
+  "rounds": 11,
+  "decisions": 2816,
+  "sha256": "72eef32ccb213a82b4116611ee709456145ef9d2b618c3dc33bc84f5096fb9e8",
+  "paper": {
+    "tick": 176,
+    "era": 2,
+    "discoveries": 1,
+    "checks": 2690,
+    "passes": 459,
+    "shared": 0.16518
+  },
+  "local": {
+    "era": 1,
+    "checks": {
+      "seed": {
+        "checks": 4,
+        "passes": 4
+      },
+      "proposal": {
+        "checks": 76,
+        "passes": 0
+      },
+      "repair": {
+        "checks": 75,
+        "passes": 0
+      }
+    },
+    "outcomes": {
+      "instrument_prereq_missing": 1,
+      "insufficient_registry_parents": 2,
+      "seed_formalized": 4,
+      "seed_already_known": 11,
+      "missing_parent_in_registry": 36,
+      "invalid_lean_syntax": 1347,
+      "missing_physical_mechanism": 648,
+      "instrument_crafted": 2,
+      "invalid_formula_syntax": 491,
+      "missing_operating_parameter": 7,
+      "lean_rejected_safe_block": 76,
+      "invalid_formula_divisor": 36,
+      "proof_repair_failed": 75,
+      "instrument_already_crafted": 8,
+      "no_pending_lean_ticket": 63,
+      "unsupported_local_input": 8,
+      "unavailable_phenomenon": 1
+    },
+    "shared": 0.0,
+    "personal_updates": {
+      "insufficient_registry_parents": 2,
+      "seed_formalized": 4,
+      "seed_already_known": 7,
+      "instrument_crafted": 2,
+      "instrument_already_crafted": 2,
+      "missing_parent_in_registry": 30,
+      "no_pending_lean_ticket": 63
+    },
+    "mentor_transfers": 60,
+    "discoveries": 0
+  },
+  "upstream_fixed_text": {
+    "compositions": {
+      "insufficient_registry_parents": 2,
+      "missing_parent_in_registry": 36,
+      "invalid_lean_syntax": 1352,
+      "lean_rejected_safe_block": 716,
+      "invalid_formula_syntax": 493,
+      "pde_subthreshold": 26,
+      "ood_contraption_explosion": 18
+    },
+    "local_outcomes_of_simulated": {
+      "missing_physical_mechanism": 36,
+      "lean_rejected_safe_block": 8
+    },
+    "era": 1,
+    "checks": 913,
+    "passes": 59,
+    "discoveries": 0
+  }
+}

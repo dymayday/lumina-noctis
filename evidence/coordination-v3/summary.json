@@ -1,0 +1,252 @@
+{
+  "machine": "Apple M3 Max, 64 GiB",
+  "simulator_version": 2,
+  "coordination_version": 3,
+  "base_commit": "7a4c88e4fe312479cdaff314a50a84e75f96472e",
+  "uncommitted_changes": true,
+  "source_sha256": {
+    "coordination.py": "d1324032bd9e8da83e41ff5f8c976ebd33070a98de25049288eb44b5fb5983aa",
+    "swarm.py": "cad0747d06cccbeda45d094f9c68bf79936f0797beff2486802ea21d1a75fded",
+    "benchmark.py": "187fdcdf265e61692623459acd5aa77cb03f93b2f43e366c6bd3707b944a64e4",
+    "campaign.py": "46e995970574d393fc4051191f0f2e9ccb53e0fd7df85557757a83b71ba6acef",
+    "communities.py": "2384c778d12ff17bee468a67d3a561299aa8f96783ea8b9e3c25d8169d725394",
+    "qwen_mlx.py": "d9acf952d3dc66f694651357bb7b4db39edda6a62d6694c486151ebc3df53e09",
+    "integrity.py": "bc8cd980b7be5a701f0935fd073da749cfe16e5f7c6de83a786f5aab79f7c3c0",
+    "simulator.patch": "a519a18810793819ff7fa4285706eafe5adc99eeddf140669336491364058068",
+    "prepare_simulator.py": "9a287dbd5490b12960c5e53713a81327730cc7b0829e1b89415053c742bd3252",
+    "profiles/qwen-256.toml": "df7e6c20368c9a4dc7ad1da7719fca849a2f4cea1bb674b936f750d30824ecaf",
+    "reference.sha256": "59f85dfbe6a5399d7e5395de83e4a09c01f55cb3192b300fcd19efe206e25b0f",
+    "requirements.lock": "13e2743cafc59156846a2ba6cb9cd0d53d04db98be8074f6908f304b076c4222",
+    "evidence/check_evidence.py": "65ffed6fe4beae674cac9a1003e604fc8e71491e8a2c832f235c9f4c2463c041",
+    "qwen3.5-4b.sha256": "3877f56ad686278a9ab65e0b41ab2d1f97c9c7fb02e6080bb7831ba35498e3bb",
+    "qwen3.5-9b.sha256": "788a66f7571a72a26e632de9289c3248d14f931cb38f01d0dee3eb91746c4e28",
+    ".local/simulators/a519a18810793819ff7fa4285706eafe5adc99eeddf140669336491364058068/local_world/archipelago.py": "577fbdb99ad0a86e0b1e421b078c2b52c37e9d6e5faa82e1076826dde71d3e68",
+    ".local/simulators/a519a18810793819ff7fa4285706eafe5adc99eeddf140669336491364058068/local_world/continuum_pde.py": "3aa24ab7718f3766891788afed8635baa2c4295c44ba35030a6d0599985b3f65"
+  },
+  "command": "PYTHONHASHSEED=101 nice -n 12 /usr/bin/time -l .venv/bin/python -B -u swarm.py --config profiles/qwen-256.toml --model qwen3.5-4b",
+  "baseline": "evidence/simulator-v2/4B",
+  "run": {
+    "mode": "principia",
+    "seed": 101,
+    "agents": 256,
+    "communities": 1,
+    "backend": "mlx",
+    "arm": "1_dual_lora_lean",
+    "rounds": 1,
+    "decisions": 256,
+    "seconds": 337.84,
+    "peak_process_gb": 9.801,
+    "decisions_per_minute": 45.47,
+    "distinct_replies": 252,
+    "parsed": 256,
+    "simulations": 0,
+    "distinct_physics_outcomes": 0,
+    "passed_simulations": 0,
+    "accepted": 0,
+    "novel": 0,
+    "old_scores": 12,
+    "unpadded_tokens": 27974,
+    "agents_updated": 12,
+    "crossovers": 0,
+    "exchanges": 0,
+    "imported": 0,
+    "trunk_norm": 0.0,
+    "coordination_version": 3,
+    "simulator_version": 2,
+    "verification": {
+      "seed": {
+        "checks": 4,
+        "passes": 4
+      },
+      "proposal": {
+        "checks": 49,
+        "passes": 0
+      },
+      "repair": {
+        "checks": 0,
+        "passes": 0
+      }
+    },
+    "status_counts": {
+      "seed_formalized": 4,
+      "insufficient_registry_parents": 6,
+      "seed_already_known": 3,
+      "missing_parent_in_registry": 4,
+      "missing_physical_mechanism": 39,
+      "invalid_lean_syntax": 128,
+      "instrument_crafted": 2,
+      "instrument_already_crafted": 1,
+      "invalid_formula_syntax": 10,
+      "lean_rejected_safe_block": 49,
+      "missing_operating_parameter": 6,
+      "invalid_formula_divisor": 4
+    },
+    "phase_seconds": {
+      "generation": 297.30354,
+      "verification": 14.777746,
+      "training": 10.364989,
+      "mentorship": 0.0,
+      "reference_scoring": 10.061142,
+      "old_scoring": 0.446075
+    },
+    "score_cache": "reference",
+    "score_cache_hits": 12,
+    "lean_filenames": "stable",
+    "prompt_ids_sha256": "284dd96d5c0f3878841b952c0275e05c405488fa58518e9216accc0a24e768e6",
+    "personal_b_sha256": "6f951dc791ac60c2e241b81c2b10930cda272a900819ff7a50705ed95dede75a",
+    "decisions_sha256": "7d4e32f082b15213304145edfc25954bf53be5fade8ce3b31dda737ec82f0292",
+    "model": "qwen3.5-4b",
+    "batch": 16,
+    "wave": 16,
+    "verification_checks": 53,
+    "verification_passes": 4,
+    "load_samples": 68,
+    "max_load": 4.36,
+    "load_over_16": 0,
+    "time_output": [
+      "      337.84 real        30.10 user        32.14 sys",
+      "          9801387920  peak memory footprint"
+    ],
+    "path": "4B",
+    "prompt_tokens": 279400,
+    "replayed_decisions": 256,
+    "prompt_digest_matched": true,
+    "started": "2026-12-14T18:22:49.486670-05:00",
+    "syntax_rejections": 138,
+    "seed_ids": [
+      "seed_graded_reed",
+      "seed_phototropic_stalk",
+      "seed_biolum_spore",
+      "seed_endothermic_salt"
+    ]
+  },
+  "comparison": {
+    "baseline": {
+      "all_parent_drafts": 210,
+      "beam": {
+        "drafts": 210,
+        "explicit_numeric_angle_and_gain": 209,
+        "distinct_explicit_settings": 6,
+        "most_common": [
+          [
+            10.0,
+            0.5
+          ],
+          202
+        ],
+        "at_old_example": 202,
+        "distinct_real_formula_strings": 153
+      },
+      "reed_salt": {
+        "drafts": 167,
+        "explicit_numeric_angle_and_gain": 166,
+        "distinct_explicit_settings": 2,
+        "most_common": [
+          [
+            10.0,
+            0.5
+          ],
+          165
+        ],
+        "at_old_example": 165,
+        "distinct_real_formula_strings": 113
+      },
+      "reed_salt_waves_5_to_16": {
+        "drafts": 161,
+        "explicit_numeric_angle_and_gain": 160,
+        "distinct_explicit_settings": 1,
+        "most_common": [
+          [
+            10.0,
+            0.5
+          ],
+          160
+        ],
+        "at_old_example": 160,
+        "distinct_real_formula_strings": 108
+      },
+      "statuses": {
+        "seed_formalized": 4,
+        "seed_already_known": 14,
+        "missing_physical_mechanism": 36,
+        "instrument_crafted": 2,
+        "instrument_already_crafted": 2,
+        "noop_no_wild": 1,
+        "invalid_formula_syntax": 17,
+        "ood_contraption_explosion": 1,
+        "lean_rejected_safe_block": 141,
+        "unsupported_formula": 2,
+        "proof_repair_failed": 23,
+        "invalid_lean_syntax": 5,
+        "invalid_formula_divisor": 8
+      },
+      "simulations": 1,
+      "after_wave_4_simulations": 0,
+      "simulations_at": [
+        54
+      ]
+    },
+    "coordinated": {
+      "all_parent_drafts": 246,
+      "beam": {
+        "drafts": 246,
+        "explicit_numeric_angle_and_gain": 240,
+        "distinct_explicit_settings": 99,
+        "most_common": [
+          [
+            45,
+            1.5
+          ],
+          24
+        ],
+        "at_old_example": 3,
+        "distinct_real_formula_strings": 227
+      },
+      "reed_salt": {
+        "drafts": 141,
+        "explicit_numeric_angle_and_gain": 136,
+        "distinct_explicit_settings": 72,
+        "most_common": [
+          [
+            45,
+            1.5
+          ],
+          14
+        ],
+        "at_old_example": 2,
+        "distinct_real_formula_strings": 130
+      },
+      "reed_salt_waves_5_to_16": {
+        "drafts": 131,
+        "explicit_numeric_angle_and_gain": 127,
+        "distinct_explicit_settings": 70,
+        "most_common": [
+          [
+            45,
+            1.5
+          ],
+          13
+        ],
+        "at_old_example": 1,
+        "distinct_real_formula_strings": 122
+      },
+      "statuses": {
+        "seed_formalized": 4,
+        "insufficient_registry_parents": 6,
+        "seed_already_known": 3,
+        "missing_parent_in_registry": 4,
+        "missing_physical_mechanism": 39,
+        "invalid_lean_syntax": 128,
+        "instrument_crafted": 2,
+        "instrument_already_crafted": 1,
+        "invalid_formula_syntax": 10,
+        "lean_rejected_safe_block": 49,
+        "missing_operating_parameter": 6,
+        "invalid_formula_divisor": 4
+      },
+      "simulations": 0,
+      "after_wave_4_simulations": 0,
+      "simulations_at": []
+    }
+  }
+}

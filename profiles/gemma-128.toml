@@ -1,0 +1,8 @@
+model = "gemma"
+mode = "principia"
+arm = "dual"
+agents = 128
+wave = 4
+rounds = 32
+tokens = 512
+seed = 101

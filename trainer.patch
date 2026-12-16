@@ -1,0 +1,21 @@
+--- a/trainer.py
++++ b/trainer.py
+@@ -445,7 +445,6 @@
+             return 0.0
+ 
+-        # Train on top-12 positive-advantage rollouts using an active [K<=12, d_out, r] float32 slice
+         pos_items.sort(key=lambda x: x[1], reverse=True)
+-        pos_items = pos_items[:12]
++        pos_items = pos_items[:13]
+         unique_pids = sorted({c[0]["player"].player_idx for c in pos_items})
+         pid_to_slot = {pid: idx for idx, pid in enumerate(unique_pids)}
+@@ -487,5 +486,8 @@
+                     diff = ref_lp - cur_lp
+                     kl = torch.exp(torch.clamp(diff, -2.0, 2.0)) - diff - 1.0
+-                    loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
++                    if len(pos_items) == 13:
++                        loss = (-surr.sum() + self.cfg.kl_beta * kl.sum()) / len(pos_items)
++                    else:
++                        loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
+                     loss.backward()
+                     total_loss += float(loss.item())

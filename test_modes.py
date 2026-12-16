@@ -48,7 +48,8 @@ def test_profiles_and_guild_mapping(tmp_path):
     network = Communities(world, cfg)
     left, right = world.players[:2]
     assert 'Prioritize repairing' in network.prompt(left)
-    assert network.prompt(right) == swarm.engine.build_scientific_player_prompt(world, right)
+    assert network.prompt(right) == swarm.scientific_prompt(network.site(right), right, version=3)
+    assert 'Both formulas' in network.prompt(right)
     assert network.site(left) is network.site(world.players[2])
     _, override = swarm.parse_run(argv + ['--guilds', 'parameters,equations'])
     assert override.guilds == ('parameters', 'equations')
@@ -130,7 +131,7 @@ def test_campaign_visibility_and_order(mode, tmp_path):
     runner.tok = Tokenizer()
     runner.model = SimpleNamespace(format_prompt=lambda p: p, generate=lambda input_ids, **kwargs: input_ids.repeat(1, 2))
     runner.lora_modules = []
-    runner.world = swarm.LocalWorld(n_players=8, require_lean_verification=True, strict_llm_authoring=True)
+    runner.world = swarm.world_class(cfg.coordination_version)(n_players=8, strict_llm_authoring=True)
     runner.work_dir = tmp_path
     runner.canon_text_pairs = []
     runner._last_distilled_canon_len = 0

@@ -1,0 +1,219 @@
+{
+  "machine": "Apple M3 Max, 64 GiB",
+  "simulator_version": 2,
+  "base_commit": "7a4c88e4fe312479cdaff314a50a84e75f96472e",
+  "uncommitted_changes": true,
+  "source_sha256": {
+    "swarm.py": "c44a370305154e2073312884a2df506b584f1c8f24225544c6214c3740ed1804",
+    "benchmark.py": "eb8bcc040393e95188fbcbfa23db0104441639777ecea690265b9dee8caced2b",
+    "campaign.py": "9718130d5fcf96213f042814907e10614ce87c2dc94dc3b35097be65307c2106",
+    "communities.py": "0a41f7bad38187b0a9a547ae9a8e7e5019d9077c32a9b5f4872bf1a7987c1cf9",
+    "qwen_mlx.py": "d9acf952d3dc66f694651357bb7b4db39edda6a62d6694c486151ebc3df53e09",
+    "integrity.py": "36dcf62c6a78aa665a885006702aa5801a6ad62c8b78f9e365cb68ca9bba346f",
+    "simulator.patch": "a276ab6ee3980f8b38d75acd3ee9f27bf48923c1f4b74d5b890a476a0f490a46",
+    "prepare_simulator.py": "9a287dbd5490b12960c5e53713a81327730cc7b0829e1b89415053c742bd3252",
+    "profiles/qwen-256.toml": "df7e6c20368c9a4dc7ad1da7719fca849a2f4cea1bb674b936f750d30824ecaf",
+    "reference.sha256": "59f85dfbe6a5399d7e5395de83e4a09c01f55cb3192b300fcd19efe206e25b0f",
+    "requirements.lock": "13e2743cafc59156846a2ba6cb9cd0d53d04db98be8074f6908f304b076c4222",
+    "evidence/check_evidence.py": "194fdc72506e15e260c166335e56740a54a623810d592dafca1cc8ce240f4538",
+    "qwen3.5-4b.sha256": "3877f56ad686278a9ab65e0b41ab2d1f97c9c7fb02e6080bb7831ba35498e3bb",
+    "qwen3.5-9b.sha256": "788a66f7571a72a26e632de9289c3248d14f931cb38f01d0dee3eb91746c4e28",
+    ".local/simulators/a276ab6ee3980f8b38d75acd3ee9f27bf48923c1f4b74d5b890a476a0f490a46/local_world/archipelago.py": "577fbdb99ad0a86e0b1e421b078c2b52c37e9d6e5faa82e1076826dde71d3e68",
+    ".local/simulators/a276ab6ee3980f8b38d75acd3ee9f27bf48923c1f4b74d5b890a476a0f490a46/local_world/continuum_pde.py": "3aa24ab7718f3766891788afed8635baa2c4295c44ba35030a6d0599985b3f65"
+  },
+  "command": "PYTHONHASHSEED=101 nice -n 12 /usr/bin/time -l .venv/bin/python -B -u swarm.py --config profiles/qwen-256.toml --model <model>",
+  "launch_order": [
+    "9B",
+    "4B"
+  ],
+  "runs": [
+    {
+      "mode": "principia",
+      "seed": 101,
+      "agents": 256,
+      "communities": 1,
+      "backend": "mlx",
+      "arm": "1_dual_lora_lean",
+      "rounds": 1,
+      "decisions": 256,
+      "seconds": 470.77,
+      "peak_process_gb": 9.806,
+      "decisions_per_minute": 32.63,
+      "distinct_replies": 164,
+      "parsed": 256,
+      "simulations": 1,
+      "distinct_physics_outcomes": 1,
+      "passed_simulations": 0,
+      "accepted": 0,
+      "novel": 0,
+      "old_scores": 12,
+      "unpadded_tokens": 24207,
+      "agents_updated": 12,
+      "crossovers": 0,
+      "exchanges": 0,
+      "imported": 0,
+      "trunk_norm": 0.0,
+      "simulator_version": 2,
+      "verification": {
+        "seed": {
+          "checks": 4,
+          "passes": 4
+        },
+        "proposal": {
+          "checks": 142,
+          "passes": 1
+        },
+        "repair": {
+          "checks": 23,
+          "passes": 0
+        }
+      },
+      "status_counts": {
+        "seed_formalized": 4,
+        "seed_already_known": 14,
+        "missing_physical_mechanism": 36,
+        "instrument_crafted": 2,
+        "instrument_already_crafted": 2,
+        "noop_no_wild": 1,
+        "invalid_formula_syntax": 17,
+        "ood_contraption_explosion": 1,
+        "lean_rejected_safe_block": 141,
+        "unsupported_formula": 2,
+        "proof_repair_failed": 23,
+        "invalid_lean_syntax": 5,
+        "invalid_formula_divisor": 8
+      },
+      "phase_seconds": {
+        "generation": 413.973454,
+        "verification": 27.467284,
+        "training": 11.713808,
+        "mentorship": 0.0,
+        "reference_scoring": 10.833483,
+        "old_scoring": 0.392666
+      },
+      "score_cache": "reference",
+      "score_cache_hits": 12,
+      "lean_filenames": "stable",
+      "prompt_ids_sha256": "60bf641f1e1200ef6f669848faf6fbdee980937e9e27459edeb97ae0df9c684b",
+      "personal_b_sha256": "159fa5aa69289d054ca35d43cd71d4f05564205877ebd36f9bf02c599365198b",
+      "decisions_sha256": "73cfbf871fbfde7e3bbf6f0077589ba3b300a43a8ba00a59504fc608f9476b0c",
+      "model": "qwen3.5-4b",
+      "batch": 16,
+      "wave": 16,
+      "verification_checks": 169,
+      "verification_passes": 5,
+      "load_samples": 95,
+      "max_load": 4.25,
+      "load_over_16": 0,
+      "time_output": [
+        "      470.77 real        38.65 user        37.30 sys",
+        "          9805697008  peak memory footprint"
+      ],
+      "path": "4B",
+      "prompt_tokens": 293504,
+      "replayed_decisions": 256,
+      "prompt_digest_matched": true,
+      "started": "2026-12-14T17:14:22.992384-05:00",
+      "syntax_rejections": 22,
+      "seed_ids": [
+        "seed_graded_reed",
+        "seed_biolum_spore",
+        "seed_phototropic_stalk",
+        "seed_endothermic_salt"
+      ]
+    },
+    {
+      "mode": "principia",
+      "seed": 101,
+      "agents": 256,
+      "communities": 1,
+      "backend": "mlx",
+      "arm": "1_dual_lora_lean",
+      "rounds": 1,
+      "decisions": 256,
+      "seconds": 530.11,
+      "peak_process_gb": 12.33,
+      "decisions_per_minute": 28.98,
+      "distinct_replies": 227,
+      "parsed": 256,
+      "simulations": 0,
+      "distinct_physics_outcomes": 0,
+      "passed_simulations": 0,
+      "accepted": 0,
+      "novel": 0,
+      "old_scores": 12,
+      "unpadded_tokens": 28007,
+      "agents_updated": 12,
+      "crossovers": 0,
+      "exchanges": 0,
+      "imported": 0,
+      "trunk_norm": 0.0,
+      "simulator_version": 2,
+      "verification": {
+        "seed": {
+          "checks": 2,
+          "passes": 2
+        },
+        "proposal": {
+          "checks": 0,
+          "passes": 0
+        },
+        "repair": {
+          "checks": 0,
+          "passes": 0
+        }
+      },
+      "status_counts": {
+        "instrument_prereq_missing": 2,
+        "seed_formalized": 2,
+        "seed_already_known": 10,
+        "instrument_crafted": 2,
+        "instrument_already_crafted": 16,
+        "missing_physical_mechanism": 109,
+        "invalid_lean_syntax": 58,
+        "invalid_formula_syntax": 50,
+        "wrong_operating_input": 7
+      },
+      "phase_seconds": {
+        "generation": 489.384715,
+        "verification": 1.737422,
+        "training": 16.512903,
+        "mentorship": 0.0,
+        "reference_scoring": 16.120279,
+        "old_scoring": 0.604439
+      },
+      "score_cache": "reference",
+      "score_cache_hits": 12,
+      "lean_filenames": "stable",
+      "prompt_ids_sha256": "a74f22f27efb08eabee5379bf5801a002c219b88a5d0a86d8778b6b7c15dfbed",
+      "personal_b_sha256": "def9666f7eecc81c7ffcccae368532ef71750e4e61c5b536e756f91ae96c699c",
+      "decisions_sha256": "974257d6d4ad249a2b211678e91859fd51dd78533e5e7e6dda1d803c32d87a06",
+      "model": "qwen3.5-9b",
+      "batch": 16,
+      "wave": 16,
+      "verification_checks": 2,
+      "verification_passes": 2,
+      "load_samples": 106,
+      "max_load": 5.3,
+      "load_over_16": 0,
+      "time_output": [
+        "      530.11 real        23.41 user        28.65 sys",
+        "         12329637840  peak memory footprint"
+      ],
+      "path": "9B",
+      "prompt_tokens": 206544,
+      "replayed_decisions": 256,
+      "prompt_digest_matched": true,
+      "started": "2026-12-14T17:05:07.387959-05:00",
+      "syntax_rejections": 108,
+      "seed_ids": [
+        "seed_graded_reed",
+        "seed_biolum_spore"
+      ]
+    }
+  ],
+  "replay_changes_sha256": {
+    "integrity.py": "bc8cd980b7be5a701f0935fd073da749cfe16e5f7c6de83a786f5aab79f7c3c0",
+    "simulator.patch": "a519a18810793819ff7fa4285706eafe5adc99eeddf140669336491364058068"
+  }
+}

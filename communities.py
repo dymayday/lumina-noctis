@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from principia.evolution import real_gemma4_runner as engine
 from principia.world.archipelago import ZONE_UNLOCK_CHALLENGE
+from coordination import AUTONOMOUS_PROTOCOLS, COORDINATION_VERSION, autonomous_prompt
 
 
 ROLES = {
@@ -14,6 +15,34 @@ ROLES = {
 }
 DEFAULT_GUILDS = ('conservative', 'conservative', 'parameters', 'parameters',
                   'equations', 'equations', 'repair', 'free')
+
+
+def scientific_prompt(world, player, version=COORDINATION_VERSION):
+    if version == AUTONOMOUS_PROTOCOLS['paper']:
+        return engine.build_scientific_player_prompt(world, player, include_public_board=True)
+    if version >= 3 and hasattr(world, 'verification') and world.proof_repair_queue:
+        world = copy(world)
+        ticket = world.proof_repair_queue[0]
+        world.proof_repair_queue = [replace(ticket, error_diagnostic='Lean verification failed')]
+    text = engine.build_scientific_player_prompt(world, player)
+    if not hasattr(world, 'verification'):
+        return text
+    rules = (
+        'Only mechanisms wired from registered parents count. Match the challenge input and physical domains. '
+        'Both formulas must use both parents positively, give zero at (0,0), reach the target at the operating '
+        'point and agree there within the challenge error limit. Use + - * and optionally divide expr_real '
+        'by numeric constants. Optional lean_divisor is a positive integer dividing the whole integer formula. '
+        'Shared learning requires both mechanisms to be necessary and their additive baseline to miss the target.'
+    )
+    if 'peaks' in world.unlocked_zones:
+        rules += ' For the collider also supply support_ids as [accepted beam ID, accepted optical ID].'
+    if version in AUTONOMOUS_PROTOCOLS.values():
+        return autonomous_prompt(text, rules, player.notebook, version)
+    if hasattr(world, 'research'):
+        text = text.replace('ParameterSearchRanges:', rules + '\nParameterSearchRanges:')
+        return world.research.prompt(text, world, player, version)
+    return (text.replace('0.4*x + 0.6*y', 'x + y').replace('2*p.1 + 5*p.2', 'p.1 + p.2')
+            .replace('ParameterSearchRanges:', rules + '\nParameterSearchRanges:'))
 
 
 class Communities:
@@ -41,7 +70,7 @@ class Communities:
         return self.cfg.guilds[self.index(player)] if self.cfg.mode == 'guilds' else None
 
     def prompt(self, player):
-        text = engine.build_scientific_player_prompt(self.site(player), player)
+        text = scientific_prompt(self.site(player), player, getattr(self.cfg, 'coordination_version', COORDINATION_VERSION))
         role = self.role(player)
         if role and ROLES[role]:
             text = f'Research strategy: {ROLES[role]}\n{text}'
@@ -109,6 +138,11 @@ class Communities:
                           if record.pde_outcome and record.pde_outcome.is_novel_u_perp)
         totals = {key: sum(s[key] for s in summaries)
                   for key in ('total_lean_checks', 'total_lean_passes', 'total_ood_explosions')}
+        if 'verification' in summaries[0]:
+            totals['verification'] = {
+                kind: {key: sum(s['verification'][kind][key] for s in summaries) for key in ('checks', 'passes')}
+                for kind in summaries[0]['verification']
+            }
         return dict(totals, tick=self.sites[0].tick, registry_size=len(records),
                     unlocked_zones=sorted(set.union(*(site.unlocked_zones for site in self.sites))),
                     novel_u_perp_discoveries=discoveries, communities=summaries)

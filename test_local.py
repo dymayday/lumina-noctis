@@ -13,6 +13,134 @@ import torch
 import swarm
 
 
+def test_gemma_population_limit():
+    profile = ['--config', str(swarm.ROOT / 'profiles/gemma-128.toml')]
+    _, cfg = swarm.parse_run(profile)
+    assert (cfg.n_players, cfg.day_ticks, cfg.total_ticks) == (128, 32, 1024)
+    with pytest.raises(SystemExit):
+        swarm.parse_run(profile + ['--agents', '260'])
+
+
+def test_gemma_mlx_requires_large_checkpoint_layout(tmp_path):
+    checkpoint = tmp_path / 'round-state.pt'
+    checkpoint.touch()
+    args = ['--backend', 'mlx', '--resume-from', str(checkpoint), '--agents', '128', '--wave', '4']
+    with pytest.raises(SystemExit):
+        swarm.parse_run(args)
+    for override in (['--agents', '256'], ['--wave', '8']):
+        assert isinstance(swarm.parse_run(args + override)[1], swarm.MLXGemmaConfig)
+
+
+def test_summary_preserves_mps_to_mlx_history_from_earlier_reports(tmp_path):
+    from benchmark import summarize
+
+    cfg = dict(n_players=1, total_ticks=2, players_per_wave=1, device='cpu', mode='principia',
+               seed=101, communities=1, arm=swarm.ARMS['dual'])
+    recovery = dict(previous_backend='mps', backend='mlx', transition_tick=1, mlx_seed=42)
+    report = dict(status='completed', player_phenotypes=[dict(player_id='a')], timeline=[{}, {}],
+                  final_summary=dict(novel_u_perp_discoveries=0), final_lora_phylogeny=dict(trunk_frob=0),
+                  backend='mlx', recovery=recovery)
+    (tmp_path / 'config.json').write_text(json.dumps(cfg))
+    (tmp_path / f"final_{cfg['arm']}.json").write_text(json.dumps(report))
+    action = dict(player='a', completion='{}', status='invalid_json', pde=None)
+    (tmp_path / 'decisions.jsonl').write_text((json.dumps(action) + '\n') * 2)
+    row = summarize(tmp_path, '5.0 real\n100 peak memory footprint')
+    assert row['backend'] == 'mixed' and row['recovery'] == recovery
+
+
+def test_full_gemma_wave_preserves_snapshot_and_player_order(monkeypatch, tmp_path):
+    import campaign
+    from study import PAIR
+
+    configs = [swarm.parse_run(['--config', str(swarm.ROOT / profile), '--round-checkpoints'])[1]
+               for _, profile in PAIR]
+    for cfg in configs:
+        assert cfg.n_players == 256 and cfg.players_per_wave == 16
+        assert cfg.total_ticks == 512 and cfg.day_ticks == 16 and cfg.convocation_ticks == 32
+        assert cfg.coordination_version == 6 and cfg.arm == swarm.ARMS['dual']
+    gemma, qwen = configs
+    assert gemma.generation_batch_size == 4 and qwen.batch_size == 16
+    assert gemma.personal_storage == 'bfloat16'
+    world = swarm.world_class(6)(n_players=256, strict_llm_authoring=True)
+    runner = SimpleNamespace(cfg=gemma, world=world, work_dir=tmp_path, total_decisions=0,
+                             valid_json_count=0, release_wave_memory=lambda: None)
+    network = campaign.Communities(world, gemma)
+    network.start_tick(1)
+    players = world.players[:16]
+    prompts = [network.prompt(p) for p in players]
+    batches = []
+
+    def generate(runner, members, inputs):
+        assert not world.registry and inputs == [network.prompt(p) for p in members]
+        batches.append([p.player_idx for p in members])
+        return [campaign.Rollout(runner, p, prompt, '{"action":"formalize_wild","phenom_id":"wild_reed"}')
+                for p, prompt in zip(members, inputs, strict=True)]
+
+    monkeypatch.setattr(campaign, 'generate_wave', generate)
+    rows = campaign.generate_batches(runner, players, prompts)
+    assert batches == [list(range(i, i + 4)) for i in range(0, 16, 4)]
+    assert not world.registry
+    campaign.apply_wave(runner, network, rows)
+    assert runner.total_decisions == 16 and len(world.registry) == 1
+    assert len(next(tmp_path.glob('llm_generations*')).read_text().splitlines()) == 1
+
+
+def test_gemma_resume_repeats_next_round_and_preserves_optimizer(tmp_path, monkeypatch):
+    import campaign
+    import gemma_state
+    from principia.evolution.gemma4_dual_lora import Gemma4DualLoRALinear
+
+    def make_runner(name):
+        runner = object.__new__(swarm.LocalRun)
+        runner.work_dir = tmp_path / name
+        runner.work_dir.mkdir()
+        _, runner.cfg = swarm.parse_run(['--protocol', 'neutral', '--out', str(runner.work_dir)])
+        runner.world = swarm.AutonomousWorld(n_players=4, seed=runner.cfg.seed, require_lean_verification=True)
+        runner.dev = torch.device('cpu')
+        runner.tok = None
+        module = Gemma4DualLoRALinear(torch.nn.Linear(8, 8), n_players=4, r_pers=2)
+        runner.model = module
+        runner.lora_modules = [module]
+        runner._compute_completion_logprobs = lambda prompts, texts, ids: (
+            torch.zeros(len(texts)) if ids is None else module.B_active_slice.sum().expand(len(texts)))
+        runner.canon_text_pairs = []
+        runner.timeline = []
+        runner._last_distilled_canon_len = runner.total_tokens_generated = 0
+        runner.total_decisions = runner.valid_json_count = 0
+        return runner
+
+    def generate(runner, players, prompts):
+        texts = ['{"action":"formalize_wild","phenom_id":"wild_reed"}', '']
+        rows = [campaign.Rollout(runner, *args) for args in zip(players, prompts, texts, strict=True)]
+        for row in rows:
+            row['old_lp'] = 0.
+        return rows
+
+    metal = []
+    monkeypatch.setattr(torch.mps, 'get_rng_state', lambda: torch.tensor([321]))
+    monkeypatch.setattr(torch.mps, 'set_rng_state', lambda x: metal.append(x.item()))
+    monkeypatch.setattr(campaign, 'generate_wave', generate)
+    monkeypatch.setattr(swarm.lean_verifier, '_VERIFICATION_CACHE', {})
+    original = make_runner('original')
+    expected = original.run(checkpoint=gemma_state.save_round)
+    path = original.work_dir / 'round-state.pt'
+    resumed = make_runner('resumed')
+    resumed.cfg.seed += 1
+    with pytest.raises(ValueError, match='settings'):
+        gemma_state.load_round(resumed, path)
+    resumed.cfg.seed -= 1
+    gemma_state.load_round(resumed, path)
+    assert metal == [321] and resumed.lora_modules[0]._adam_step == {0: 1}
+    result = resumed.run(checkpoint=gemma_state.save_round)
+    assert result['resumed_from_tick'] == 2 and len(result['timeline']) == 2
+    assert result['final_summary'] == expected['final_summary']
+    assert result['json_parse_rate'] == .5 and result['old_policy_scores'] == 8
+    for name in ['decisions.jsonl', f'llm_generations_{resumed.cfg.arm}.jsonl']:
+        assert (resumed.work_dir / name).read_bytes() == (original.work_dir / name).read_bytes()
+    for field in gemma_state.FACTORS:
+        assert torch.equal(getattr(original.lora_modules[0], field), getattr(resumed.lora_modules[0], field))
+
+
 def test_local_proof_limits():
     assert swarm.approved({'action': 'repair_lean_proof', 'proof_patches': {'behavioral': 'decide'}})
     for extra in [{'helper_lemmas': 'text'}, {'proof_patches': {'behavioral': 'other'}},
@@ -30,7 +158,7 @@ def test_scripted_trunk_update(tmp_path, monkeypatch, model, mode):
     if os.getenv(flag) != '1':
         pytest.skip(f'Set {flag}=1 to load {model}')
     monkeypatch.setattr(swarm.engine, 'load_gemma4_text_model', swarm.load_model)
-    monkeypatch.setattr(swarm.engine, 'PrincipiaWorld', swarm.LocalWorld)
+    monkeypatch.setattr(swarm.engine, 'PrincipiaWorld', swarm.AutonomousWorld)
     torch.set_num_threads(4)
     config = swarm.LocalConfig if model == 'gemma' else swarm.QwenConfig
     groups = 2 if mode == 'archipelago' else 1
@@ -207,6 +335,78 @@ def test_mlx_personal_gradient_matches_projection():
     torch.testing.assert_close(weights.grad, expected.expand(8, -1))
 
 
+def test_gemma_mlx_recomputation_preserves_personal_and_trunk_gradients():
+    import mlx.core as mx
+    import mlx.nn as nn
+    from gemma_mlx import CheckpointedLayer, GemmaProjection, select_gemma
+
+    class Layer:
+        layer_type = 'full_attention'
+        self_attn = SimpleNamespace(q_proj=GemmaProjection(nn.Linear(8, 8, bias=False)))
+        mlp = SimpleNamespace()
+
+        def __call__(self, x):
+            return self.self_attn.q_proj(x)
+
+    layer = Layer()
+    layer.self_attn.q_proj.kernel.set_dtype(mx.bfloat16)
+    state = swarm.engine.Gemma4DualLoRALinear(layer.self_attn.q_proj, n_players=2, r_pers=2)
+    state.V_in_ref = torch.eye(8)[:, :1]
+    state.start_trunk_increment_(2)
+    x = mx.ones((1, 3, 8), dtype=mx.bfloat16)
+    params = [mx.ones((2, 8)), mx.ones((8, 2)), mx.ones((8, 2))]
+
+    def score(params, evaluate):
+        select_gemma([state], 1, params)
+        return evaluate(x).astype(mx.float32).sum()
+
+    direct = mx.grad(score)(params, layer)
+    recomputed = mx.grad(score)(params, CheckpointedLayer(layer))
+    for expected, actual in zip(direct, recomputed, strict=True):
+        assert mx.array_equal(expected, actual).item() and mx.any(actual != 0).item()
+    assert mx.all(recomputed[0][:, 0] == 0).item()
+
+
+@pytest.mark.parametrize('precision', ['bf16', '4bit'])
+def test_qwen_all_layers_backpropagate_through_linear_and_full_attention(monkeypatch, precision):
+    import mlx.core as mx
+    import mlx.nn as nn
+    from mlx_lm.models.qwen3_5 import Model, ModelArgs
+    import gemma_mlx
+
+    class Tokens:
+        eos_token_id, pad_token_id = 1, 0
+
+        def __call__(self, text, **kwargs):
+            return SimpleNamespace(input_ids=[ord(c) for c in text])
+
+    _, cfg = swarm.parse_run(['--config', str(swarm.ROOT / f'profiles/precision-{precision}.toml'),
+                              '--agents', '4', '--wave', '4'])
+    model = Model(ModelArgs('qwen3_5', dict(
+        hidden_size=64, intermediate_size=128, num_hidden_layers=32, num_attention_heads=1,
+        num_key_value_heads=1, head_dim=64, vocab_size=128, tie_word_embeddings=True,
+        linear_num_value_heads=1, linear_num_key_heads=1, linear_key_head_dim=64, linear_value_head_dim=64)))
+    model.set_dtype(mx.bfloat16)
+    config = {}
+    if precision == '4bit':
+        config['quantization'] = dict(bits=4, group_size=64, mode='affine')
+        nn.quantize(model, **config['quantization'])
+    model.eval()
+    monkeypatch.setattr(gemma_mlx, 'load_model', lambda path: (model, config))
+    monkeypatch.setattr(gemma_mlx.AutoTokenizer, 'from_pretrained', lambda *a, **kw: Tokens())
+    policy = gemma_mlx.FullQwenPolicy(cfg)
+    assert len(policy.adapters) == 176
+    for m in policy.adapters:
+        assert m.B_pers.dtype == torch.bfloat16
+        m.B_active_slice = torch.nn.Parameter(m.B_pers[:1].float())
+        m.active_slot_ids = torch.tensor([0])
+    loss = -policy.logprob('test', ' example', 1, 0)
+    loss.backward()
+    assert torch.isfinite(loss)
+    assert all(m.B_active_slice.grad.abs().max() > 0 for m in policy.adapters)
+    assert not model.layers[0].linear_attn.training
+
+
 def test_batch_keeps_player_weights_after_early_stop(monkeypatch):
     import mlx.core as mx
     import mlx.nn as nn
@@ -252,7 +452,7 @@ def test_config_overrides_preserve_schedule(tmp_path):
     assert compact.convocation_ticks == wide.convocation_ticks == 16
     assert swarm.batch_limit('qwen3.5-4b', 16, 50 * 1024**3) == 8
     assert swarm.batch_limit('qwen3.5-4b', 4, 100 * 1024**3) == 4
-    for override in (['--agents', '127'], ['--batch', '17'], ['--model', 'gemma', '--agents', '16', '--batch', '1']):
+    for override in (['--agents', '127'], ['--batch', '17'], ['--model', 'gemma', '--agents', '16', '--batch', '5']):
         with pytest.raises(SystemExit):
             swarm.parse_run(argv + override)
     path.write_text('agnts = 32')

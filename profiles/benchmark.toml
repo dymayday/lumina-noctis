@@ -8,3 +8,4 @@ rounds = 3
 tokens = 256
 scoring = "selected"
 mlx_cache_mib = 512
+protocol = "guided"

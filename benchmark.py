@@ -26,9 +26,17 @@ def quiet_start(log):
                 idle_samples = idle_samples + 1 if idle else 0
                 if idle_samples == 4:
                     return
+            if proc.wait():
+                raise subprocess.CalledProcessError(proc.returncode, proc.args)
         finally:
             proc.terminate()
-    raise RuntimeError('No quiet start in ten minutes. Partial results are in the output folder.')
+    raise TimeoutError('No quiet start in ten minutes. Partial results are in the output folder.')
+
+
+def campaign_backend(backend, recovery):
+    if backend == 'mlx' and isinstance(recovery, dict) and recovery.get('previous_backend') == 'mps':
+        return 'mixed'
+    return backend
 
 
 def summarize(folder, measurements):
@@ -52,6 +60,21 @@ def summarize(folder, measurements):
     seconds = float(re.search(r'^\s*([0-9.]+) real\s+', measurements, re.M)[1])
     peak = int(re.search(r'(\d+)\s+peak memory footprint', measurements)[1])
     extra = {}
+    if cfg.get('adapter_scope') == 'all' or (cfg.get('personal_storage') and cfg.get('backend') == 'mlx'):
+        extra.update(top13_from_round=report.get('top13_from_round', 0), scoring=report.get('scoring', cfg.get('scoring', 'eager')))
+        if extra['scoring'] != cfg.get('scoring', 'eager') or extra['top13_from_round'] != cfg.get('top13_from_round', 0):
+            raise ValueError('Scoring or personal update schedule differs from the run configuration')
+    if cfg.get('adapter_scope') == 'all':
+        extra.update(precision=cfg['precision'], adapter_scope=cfg['adapter_scope'],
+                     adapter_projections=report['adapter_projections'])
+    recovery = report.get('recovery')
+    if recovery is not None:
+        extra['recovery'] = recovery
+    if 'coordination_version' in cfg:
+        extra['coordination_version'] = cfg['coordination_version']
+    if 'simulator_version' in cfg:
+        extra.update(simulator_version=cfg['simulator_version'], verification=report['final_summary']['verification'],
+                     status_counts=dict(counts))
     if 'phase_seconds' in report:
         extra['phase_seconds'] = report['phase_seconds']
     if 'score_cache' in report:
@@ -60,7 +83,8 @@ def summarize(folder, measurements):
                      personal_b_sha256=report['personal_b_sha256'],
                      decisions_sha256=hashlib.sha256((folder / 'decisions.jsonl').read_bytes()).hexdigest())
     return dict(mode=cfg['mode'], seed=cfg['seed'], agents=n, communities=cfg['communities'],
-                backend=report.get('backend', cfg['device']), arm=cfg['arm'], rounds=expected // n,
+                backend=campaign_backend(report.get('backend', cfg['device']), recovery),
+                arm=cfg['arm'], rounds=expected // n,
                 decisions=len(rows), seconds=seconds, peak_process_gb=round(peak/1e9, 3),
                 decisions_per_minute=round(60*len(rows)/seconds, 2),
                 distinct_replies=len({r['completion'] for r in rows}),

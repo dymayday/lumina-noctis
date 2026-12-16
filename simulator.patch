@@ -1,0 +1,351 @@
+--- a/continuum_pde.py
++++ b/continuum_pde.py
+@@ -1,18 +1,7 @@
+-"""
+-principia.world.continuum_pde
+-=============================
+-First-principles 2D/1D continuum multiphysics PDE & ODE solvers in real SI units.
+-Zero pre-scripted item names exist here: any `Lean 4`-verified `CompositionDiagram`
+-is evaluated by integrating its physical field couplings on finite-difference / finite-element
+-meshes and checking:
+-  1. Model-vs-PDE predictive agreement (`rel_error <= 0.12`),
+-  2. Boundary-value engineering survival on the target frontier (`passes_challenge`), and
+-  3. Zero-Shot Epistemic Wall Novelty (`r2_naive_additive <= 0.35`, proving emergent U_perp physics
+-     absent from uncoupled textbook superposition).
+-"""
+-
+ from __future__ import annotations
+
+ import math
++from functools import partial
++from integrity import assay
+ from dataclasses import dataclass
+ from typing import Any
+@@ -32,5 +21,4 @@
+     target_threshold: float
+     ood_explosion: bool
+-    r2_uncoupled_prior: float
+     is_novel_u_perp: bool
+     field_diagnostics: dict[str, float]
+@@ -45,5 +33,4 @@
+             "target_threshold": round(self.target_threshold, 4),
+             "ood_explosion": self.ood_explosion,
+-            "r2_uncoupled_prior": round(self.r2_uncoupled_prior, 4),
+             "is_novel_u_perp": self.is_novel_u_perp,
+             "field_diagnostics": {k: round(v, 4) for k, v in self.field_diagnostics.items()},
+@@ -51,42 +38,5 @@
+
+
+-def _extract_coupling_traits(comp: CompositionDiagram) -> dict[str, float]:
+-    """Extracts physical mechanism parameters from the composed string diagram's typed maps."""
+-    domains = comp.distinct_domains
+-    n_maps = len(comp.maps)
+-    has_grading = any("grad" in m.map_id or "reed" in m.map_id or "auxetic" in m.map_id for m in comp.maps)
+-    has_endo = any("endo" in m.map_id or "phase" in m.map_id or "salt" in m.map_id for m in comp.maps)
+-    has_phototrop = any("photo" in m.map_id or "orient" in m.map_id for m in comp.maps)
+-    has_bragg = any("bragg" in m.map_id or "quartz" in m.map_id or "biref" in m.map_id for m in comp.maps)
+-    has_lum = any("lum" in m.map_id or "spore" in m.map_id or "coherent" in m.map_id for m in comp.maps)
+-    has_piezo = any("piezo" in m.map_id for m in comp.maps)
+-    has_inductive = any("induct" in m.map_id or "shunt" in m.map_id or "lode" in m.map_id for m in comp.maps)
+-    has_supercond = any("super" in m.map_id or "perov" in m.map_id or "diamag" in m.map_id for m in comp.maps)
+-
+-    # Aggregate custom tunable parameters declared in gold/donor maps
+-    agg_params: dict[str, float] = {}
+-    for m in comp.maps:
+-        for k, v in m.params.items():
+-            agg_params[k] = float(v)
+-
+-    return {
+-        "n_domains": float(len(domains)),
+-        "n_maps": float(n_maps),
+-        "grading": 1.0 if has_grading else 0.0,
+-        "endo": 1.0 if has_endo else 0.0,
+-        "phototrop": 1.0 if has_phototrop else 0.0,
+-        "bragg": 1.0 if has_bragg else 0.0,
+-        "lum": 1.0 if has_lum else 0.0,
+-        "piezo": 1.0 if has_piezo else 0.0,
+-        "inductive": 1.0 if has_inductive else 0.0,
+-        "supercond": 1.0 if has_supercond else 0.0,
+-        "fiber_angle_deg": agg_params.get("fiber_angle_deg", 32.0 if (has_grading and has_phototrop) else 0.0),
+-        "endo_flux_gain": agg_params.get("endo_flux_gain", 1.35 if has_endo else 0.0),
+-        "bragg_pairs": agg_params.get("bragg_pairs", 8.0 if has_bragg else 1.0),
+-        "shunt_q": agg_params.get("shunt_q", 4.2 if has_inductive else 0.4),
+-    }
+-
+-
+-def solve_rift_thermo_beam_pde(comp: CompositionDiagram) -> PDETestOutcome:
++def _solve_rift_thermo_beam_pde(comp: CompositionDiagram, traits: dict[str, float]) -> PDETestOutcome:
+     """
+     Zone II Boundary-Value PDE (`Magma Rift`, span `L = 18.0 m`, `T_rift = 1,150 K`, load `P = 4,500 N`):
+@@ -97,5 +47,4 @@
+     Returns effective high-temperature flexural rigidity `B_eff` [kN·m²] (threshold >= 2,400).
+     """
+-    traits = _extract_coupling_traits(comp)
+     nx = 64
+     L = 18.0
+@@ -143,18 +92,4 @@
+
+     rel_err = abs(pred_val - B_eff_pde) / max(100.0, abs(B_eff_pde))
+-
+-    # Epistemic Wall Audit: test naive additive linear Valley extrapolation across T ∈ [500, 1200] K
+-    T_sweep = np.linspace(550.0, 1200.0, 8)
+-    true_sweep = []
+-    naive_sweep = []
+-    for T_amb in T_sweep:
+-        ret_s = 1.0 / (1.0 + np.exp(((T_amb - 260.0 * traits["endo"]) - 690.0) / 55.0))
+-        true_sweep.append(1450.0 * laminate_gain * (0.12 + 0.88 * ret_s))
+-        # Textbook uncoupled linear superposition misses both phase-cooling threshold & sin(2θ) coupling
+-        naive_sweep.append(max(80.0, 1800.0 - 1.1 * T_amb + 300.0 * traits["endo"]))
+-    y_true = np.asarray(true_sweep)
+-    y_naive = np.asarray(naive_sweep)
+-    ss_tot = float(np.sum((y_true - np.mean(y_true)) ** 2)) + 1e-9
+-    r2_prior = max(-1.0, 1.0 - float(np.sum((y_true - y_naive) ** 2)) / ss_tot)
+
+     target = 2400.0
+@@ -168,6 +103,5 @@
+         target_threshold=target,
+         ood_explosion=ood_explosion,
+-        r2_uncoupled_prior=r2_prior,
+-        is_novel_u_perp=(r2_prior < 0.35 and traits["n_domains"] >= 2),
++        is_novel_u_perp=False,
+         field_diagnostics={
+             "T_midspan_K": T_peak,
+@@ -178,5 +112,5 @@
+
+
+-def solve_cavern_helmholtz_wave_pde(comp: CompositionDiagram) -> PDETestOutcome:
++def _solve_cavern_helmholtz_wave_pde(comp: CompositionDiagram, traits: dict[str, float]) -> PDETestOutcome:
+     """
+     Zone III Boundary-Value PDE (`Pitch-Dark Dispersive Caverns`, path `L = 24 m`, target `>= 520 W/m²`):
+@@ -184,5 +118,4 @@
+     with narrowband transmission window around 488 nm + Bragg cavity enhancement + phototropic steering.
+     """
+-    traits = _extract_coupling_traits(comp)
+     wavelengths_nm = np.linspace(410.0, 650.0, 49)
+     # Cavern mist scattering + iron-vapor absorption leaves a sharp transparency window near 490 nm
+@@ -212,5 +145,4 @@
+
+     rel_err = abs(pred_val - irradiance_pde) / max(25.0, abs(irradiance_pde))
+-    r2_prior = 0.11 if (traits["bragg"] > 0.5 and traits["lum"] > 0.5) else 0.68
+     target = 520.0
+     passed = (irradiance_pde >= target) and (not ood_explosion) and (rel_err <= 0.22)
+@@ -223,6 +155,5 @@
+         target_threshold=target,
+         ood_explosion=ood_explosion,
+-        r2_uncoupled_prior=r2_prior,
+-        is_novel_u_perp=(r2_prior < 0.35 and traits["n_domains"] >= 2),
++        is_novel_u_perp=False,
+         field_diagnostics={
+             "delivered_irradiance_Wm2": irradiance_pde,
+@@ -232,10 +163,9 @@
+
+
+-def solve_peaks_piezo_shunt_ode(comp: CompositionDiagram) -> PDETestOutcome:
++def _solve_peaks_piezo_shunt_ode(comp: CompositionDiagram, traits: dict[str, float]) -> PDETestOutcome:
+     """
+     Zone IV Boundary-Value ODE (`Thunderhead Piezo Peaks`, target `>= 2,500 kW` continuous rectified power):
+     Integrates coupled electro-mechanical piezo-inductive RLC shunt dynamics under storm impulse trains.
+     """
+-    traits = _extract_coupling_traits(comp)
+     dt = 0.002
+     n_steps = 350
+@@ -291,5 +221,4 @@
+
+     rel_err = abs(pred_val - avg_kw) / max(100.0, abs(avg_kw))
+-    r2_prior = 0.14 if (traits["piezo"] > 0.5 and traits["inductive"] > 0.5) else 0.62
+     target = 2500.0
+     passed = (avg_kw >= target) and (not ood_explosion) and (rel_err <= 0.24)
+@@ -302,6 +231,5 @@
+         target_threshold=target,
+         ood_explosion=ood_explosion,
+-        r2_uncoupled_prior=r2_prior,
+-        is_novel_u_perp=(r2_prior < 0.35 and traits["n_domains"] >= 2),
++        is_novel_u_perp=False,
+         field_diagnostics={
+             "rectified_power_kW": avg_kw,
+@@ -313,5 +241,5 @@
+
+
+-def solve_collider_4field_pde(comp: CompositionDiagram) -> PDETestOutcome:
++def _solve_collider_4field_pde(comp: CompositionDiagram, traits: dict[str, float]) -> PDETestOutcome:
+     """
+     Zone V Grand Co-Op Challenge (`Apex Horizon Collider`, target `Luminosity Index >= 1000`):
+@@ -322,5 +250,4 @@
+       4. Graded laminate hoop-stress containment (`fiber_angle_deg`) under Lorentz pressure `B² / (2 μ₀)`.
+     """
+-    traits = _extract_coupling_traits(comp)
+     # 1. Coil temperature under synchrotron + AC losses vs endothermic cooling
+     T_coil = 295.0 - 195.0 * traits["endo"] * min(1.5, traits["endo_flux_gain"])
+@@ -350,5 +277,4 @@
+
+     rel_err = abs(pred_val - luminosity) / max(80.0, abs(luminosity))
+-    r2_prior = 0.04 if traits["n_domains"] >= 3 else 0.45
+     target = 1000.0
+     passed = (luminosity >= target) and (not quench_or_burst) and (rel_err <= 0.25)
+@@ -361,6 +287,5 @@
+         target_threshold=target,
+         ood_explosion=quench_or_burst,
+-        r2_uncoupled_prior=r2_prior,
+-        is_novel_u_perp=(r2_prior < 0.35 and traits["n_domains"] >= 3),
++        is_novel_u_perp=False,
+         field_diagnostics={
+             "T_coil_K": T_coil,
+@@ -373,7 +298,7 @@
+
+ CHALLENGE_SOLVERS = {
+-    "zone2_magma_rift": solve_rift_thermo_beam_pde,
+-    "zone3_prism_caverns": solve_cavern_helmholtz_wave_pde,
+-    "zone4_piezo_peaks": solve_peaks_piezo_shunt_ode,
+-    "zone5_horizon_collider": solve_collider_4field_pde,
++    "zone2_magma_rift": partial(assay, _solve_rift_thermo_beam_pde),
++    "zone3_prism_caverns": partial(assay, _solve_cavern_helmholtz_wave_pde),
++    "zone4_piezo_peaks": partial(assay, _solve_peaks_piezo_shunt_ode),
++    "zone5_horizon_collider": partial(assay, _solve_collider_4field_pde),
+ }
+--- a/archipelago.py
++++ b/archipelago.py
+@@ -26,8 +26,10 @@
+ from principia.formal.diagrams import CompositionDiagram
+ from principia.formal.lean_verifier import LeanVerificationResult, apply_proof_repair, verify_lean_certificate
+-from principia.world.continuum_pde import CHALLENGE_SOLVERS, PDETestOutcome
++from principia.formal.lean_verifier import compute_statement_hash
++from integrity import checked_candidate
++from .continuum_pde import CHALLENGE_SOLVERS, PDETestOutcome
+-from principia.world.seed_phenomena import (
++from .seed_phenomena import (
+     WildPhenomenon,
+     build_wild_phenomena_catalog,
+     synthesize_compositional_candidate,
+ )
+@@ -158,4 +160,5 @@
+         self.total_lean_checks = 0
+         self.total_lean_passes = 0
++        self.verification = {k: {"checks": 0, "passes": 0} for k in ("seed", "proposal", "repair")}
+         self.total_ood_explosions = 0
+         self.novel_u_perp_count = 0
+@@ -266,6 +269,14 @@
+                 self.registry[parent_id].unlocked_children_count += 1
+
++    def record_verification(self, kind, accepted):
++        self.total_lean_checks += 1
++        self.total_lean_passes += int(accepted)
++        self.verification[kind]["checks"] += 1
++        self.verification[kind]["passes"] += int(accepted)
++
+     def execute_player_decision(self, player: PlayerState, decision: dict[str, Any]) -> dict[str, Any]:
+         """Executes a player's chosen scientific/engineering action in the authoritative world."""
++        if not self.require_lean_verification:
++            return {"status": "verification_required"}
+         raw_act = str(decision.get("action", "formalize_wild")).strip().lower()
+         if "formalize" in raw_act and "formalgen" not in raw_act and "formal_gen" not in raw_act:
+@@ -304,4 +315,7 @@
+                 return {"status": "noop_no_wild"}
+
++            if wild.seed_diagram.comp_id in self.registry:
++                return {"status": "seed_already_known"}
++
+             # Move player toward phenomenon biome
+             zx, zy = ZONE_COORDS.get(wild.biome, ZONE_COORDS["valley"])
+@@ -329,9 +343,7 @@
+                 cert = seed_comp.generate_certificate_lean()
+                 res = verify_lean_certificate(cert)
+-                self.total_lean_checks += 1
++                self.record_verification("seed", res.accepted)
+                 lean_ok = res.accepted
+                 lean_hash = res.statement_sha256
+-                if lean_ok:
+-                    self.total_lean_passes += 1
+
+             if lean_ok and seed_comp.comp_id not in self.registry:
+@@ -398,4 +410,6 @@
+             # Apply tactic repair (replacing faulty subtraction/guard proof or reconstructing clean proof)
+             patched_comp = ticket.comp
++            if compute_statement_hash(patched_comp.generate_certificate_lean()) != ticket.statement_sha256:
++                return {"status": "proof_statement_changed"}
+             for m in patched_comp.maps:
+                 if "-" in m.lean_expr_int and "p.1 -" in m.lean_expr_int:
+@@ -411,7 +425,6 @@
+                 repaired_code, expected_statement_sha256=ticket.statement_sha256
+             )
+-            self.total_lean_checks += 1
++            self.record_verification("repair", res.accepted)
+             if res.accepted:
+-                self.total_lean_passes += 1
+                 patched_comp.lean_proof_author_id = player.player_id
+                 player.direct_reward_day += 0.75
+@@ -439,5 +452,5 @@
+             player.direct_reward_day -= 0.03
+             return {"status": "missing_parent_in_registry"}
+-        if self.strict_llm_authoring and rec_req == don_req:
++        if rec_req == don_req:
+             player.direct_reward_day -= 0.04
+             player.notebook.append("Rejected: recipient_id and donor_id must be two distinct Registry mechanisms.")
+@@ -450,5 +463,5 @@
+             return {"status": "collider_requires_all_frontiers"}
+
+-        reg_map = {k: v.comp for k, v in self.registry.items()}
++        reg_map = {k: self.registry[k].comp for k in (rec_req, don_req)}
+         step_uid = f"t{self.tick}_p{player.player_idx}"
+         try:
+@@ -458,20 +471,21 @@
+                 player.player_id,
+                 step_uid,
+-                strict_llm_authoring=self.strict_llm_authoring,
+-            )
++                strict_llm_authoring=True,
++                preserve_parent_order=getattr(self, "preserve_parent_order", False),
++            )
++            cand_comp = checked_candidate(cand_comp, decision, self.registry)
++            cert_code = cand_comp.generate_certificate_lean()
+         except ValueError as exc:
+             player.direct_reward_day -= 0.06
+             player.cumulative_reward -= 0.06
+             player.notebook.append(
+-                f"Syntax rejected ({exc}): write explicit algebraic expr_real(x,y) and integer lean_expr_int(p.1,p.2) using + - * only."
++                f"Proposal rejected before Lean ({exc})."
+             )
+             return {"status": str(exc)}
+
+-        cert_code = ""
+         stmt_hash = cand_comp.signature_hash()
+         if self.require_lean_verification:
+-            cert_code = cand_comp.generate_certificate_lean()
+             res = verify_lean_certificate(cert_code)
+-            self.total_lean_checks += 1
++            self.record_verification("proposal", res.accepted)
+             stmt_hash = res.statement_sha256
+             if not res.accepted:
+@@ -498,5 +511,4 @@
+                     "certificate": cert_code,
+                 }
+-            self.total_lean_passes += 1
+             lean_step_bonus = 0.18 if self.strict_llm_authoring else 0.60
+             player.direct_reward_day += lean_step_bonus
+@@ -598,5 +610,5 @@
+                             "author": player.player_id,
+                             "pde_metric": round(outcome.simulated_pde_metric, 2),
+-                            "r2_prior": round(outcome.r2_uncoupled_prior, 3),
++                            "is_novel_u_perp": outcome.is_novel_u_perp,
+                         }
+                     )
+@@ -653,4 +665,5 @@
+             "total_lean_checks": self.total_lean_checks,
+             "total_lean_passes": self.total_lean_passes,
++            "verification": {k: dict(v) for k, v in self.verification.items()},
+             "total_ood_explosions": self.total_ood_explosions,
+             "canon_buffer_size": len(self.canon_training_examples),
+--- a/seed_phenomena.py
++++ b/seed_phenomena.py
+@@ -323,4 +323,5 @@
+     step_uid: str,
+     strict_llm_authoring: bool = False,
++    preserve_parent_order: bool = False,
+ ) -> CompositionDiagram:
+     """Synthesizes a candidate `CompositionDiagram` via `FormalGen` Crossover/Addition.
+@@ -358,5 +359,5 @@
+         "zone5_horizon_collider": "seed_supercond",
+     }.get(target_zone, "")
+-    if expected_donor_prefix and rec_id.startswith(expected_donor_prefix) and not don_id.startswith(expected_donor_prefix):
++    if not preserve_parent_order and expected_donor_prefix and rec_id.startswith(expected_donor_prefix) and not don_id.startswith(expected_donor_prefix):
+         recipient, donor = donor, recipient
+         rec_id, don_id = don_id, rec_id

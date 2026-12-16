@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lumina Noctis · Swarm Observatory</title>
+<style>
+*{box-sizing:border-box}
+:root{--dust:url("images/stellar-dust.webp");--sky:#070b14;--panel:#0f1522;--edge:#242d3e;--ink:#f2f5fb;--sub:#a4b1c8;--dim:#8797b2;--gold:#f6cc86;--blue:#86b5ff;--lilac:#bb9bff;--green:#6be4bf;--coral:#ff987a;--r:16px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+html{scrollbar-gutter:stable}
+body{margin:0;background:radial-gradient(ellipse at 38% 0,#111a2c66,transparent 65%),var(--sky);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;accent-color:var(--gold)}
+button,select{cursor:pointer}select.ghost{background:#172236;color:#ccd6e7;padding:6px 9px;border-color:#34435c}
+button{background:none;border:0;padding:0}
+button:disabled{cursor:default;opacity:.4}
+button:not(:disabled):hover{color:#fff;border-color:#536583}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button svg{pointer-events:none}
+svg{display:block;flex:none;overflow:visible}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.016em;line-height:1.2}
+h1{font:400 clamp(32px,3.1vw,47px)/1.1 var(--serif);letter-spacing:-.037em}
+h2{font-size:17px}
+h3{font-size:15px}
+b,strong{font-weight:600}
+small,.small{font-size:12px;color:var(--sub)}
+.muted{color:var(--sub)}
+.dim{color:var(--dim)}
+.gold{color:var(--gold)}
+.teal{color:var(--green)}
+.num{font-family:var(--mono);font-size:12px}
+.line,.flex,.title,.legend,.nav,.mast,.actions,.mark,.tag,.chip,.switch,.hero-title,.stat-label,.key,.subnav,.tap,.byline{display:flex;align-items:center;gap:9px}
+.line,.mast,.title,.hero-title{justify-content:space-between}
+.line>*{min-width:0}
+.grow{flex:1;min-width:0}
+.wrap{flex-wrap:wrap}
+.container{width:min(1420px,92%);margin:auto}
+header{border-bottom:1px solid #20293a;background:#090e19e3}
+.mast{height:72px;gap:clamp(24px,5vw,84px)}
+.mark{gap:12px;color:#f6e8cd;white-space:nowrap;font:500 22px/1 var(--serif);letter-spacing:.01em}
+.mark svg{color:var(--gold)}
+.nav{height:100%;gap:clamp(18px,2.6vw,42px)}
+.nav button{position:relative;display:flex;align-items:center;gap:9px;height:100%;color:var(--sub);font-size:14px;font-weight:500;white-space:nowrap}
+.nav button[aria-current]{color:var(--gold)}
+.nav button[aria-current]:after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--gold);box-shadow:0 -3px 18px #ffcf7b36}
+.actions{margin-left:auto;gap:18px}
+.iconbox{display:inline-grid;place-items:center;height:32px;width:32px;border:1px solid transparent;border-radius:9px;color:var(--sub);flex:none}
+.iconbox:hover,.ghost:hover,.switch button:hover{background:#ffffff0a}
+.ghost{color:var(--sub);border:1px solid var(--edge);border-radius:8px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.beacon{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;box-shadow:0 0 10px currentColor;flex:none}
+.chip,.tag{font-size:12px;line-height:1.3;font-weight:500}
+.chip{padding:5px 10px;border-radius:25px;color:var(--green);background:#11302991;border:1px solid #2c66555e}
+.chip.idle{color:var(--gold);background:#35281699;border-color:#493b2b}
+.chip.static{color:var(--sub);background:var(--panel);border-color:var(--edge)}
+.live{color:var(--green)}
+.live .beacon{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #70e7bd0d,0 0 15px currentColor}}
+.sep{height:19px;width:1px;background:var(--edge)}
+.title{margin:32px 0 25px;gap:16px}
+.byline{color:var(--sub);font-size:13px;margin-top:10px;gap:11px;flex-wrap:wrap}
+.dot{width:3px;height:3px;border-radius:50%;background:#64748d;display:inline-block;flex:none}
+.selectbox{position:relative}
+.switcher{width:206px;display:flex;align-items:center;background:#101827;border:1px solid #2a364a;border-radius:11px;padding:11px 14px;gap:11px;font-weight:500}
+.switcher svg:last-child{margin-left:auto;color:var(--sub)}
+.menu{position:absolute;right:0;top:calc(100% + 9px);background:#131c2d;border:1px solid #33405a;padding:6px;min-width:270px;z-index:10;box-shadow:0 16px 44px #0009;border-radius:12px}
+.menu button{width:100%;padding:12px;border-radius:8px;text-align:left}
+.menu button:hover,.menu button[aria-current]{background:#1c2940}
+.menu button[aria-current]{color:var(--gold)}
+.panel,.stats{border:1px solid var(--edge);border-radius:var(--r);background:var(--panel);min-width:0;isolation:isolate;overflow:hidden}
+.panel{position:relative}
+.stats{display:grid;grid-template-columns:1.24fr 1.15fr 1.1fr .95fr;align-items:center;padding:20px 0;margin-bottom:20px;background:linear-gradient(110deg,#111929,#0e1420)}
+.stat{padding:0 clamp(16px,2.1vw,34px);min-width:0}
+.stat+.stat{border-left:1px solid #263041}
+.stat-label{font-size:13px;font-weight:500;color:#bac5da;gap:8px;white-space:nowrap}
+.stat strong{font-size:31px;line-height:1.13;letter-spacing:-.045em;font-weight:500}
+.stat .value{display:flex;align-items:baseline;gap:7px;white-space:nowrap;margin-top:10px}
+.stat .value span{font-size:15px;color:var(--dim)}
+.stat .line{align-items:flex-end}
+.mini{width:32%;max-width:112px;margin-bottom:3px}
+.mini svg{width:100%}
+.ticks{display:flex;gap:2px;align-items:end;height:25px;flex:1;margin:0 0 5px 9px;max-width:145px}
+.ticks i{width:3px;flex:1;background:#2c354a;height:68%;border-radius:2px}
+.ticks i.lit{background:var(--gold);box-shadow:0 0 6px #ffda9322}
+.ticks i:last-child,.ticks i:nth-child(8n){height:94%}
+.tiles{display:grid;grid-template-columns:minmax(0,1.97fr) minmax(337px,1fr);gap:20px}
+.hero-title{gap:10px}
+.panel-pad,.head{padding:21px 23px}
+.head{padding-bottom:0}
+.map{display:flex;flex-direction:column;background:#080e1c;container-type:inline-size}
+.map .hero-title{position:absolute;z-index:2;top:18px;left:23px;right:21px;pointer-events:none}
+.map .hero-title button,.map .hero-title .switch{pointer-events:auto}
+.info{color:#8493ad;margin-left:0;border-radius:50%}
+.switch{border:1px solid #2a354a;border-radius:9px;background:#0c1320c9;gap:0;padding:3px}
+.switch button{color:#9aabc7;padding:6px 10px;border-radius:6px;font-size:12px;display:flex;align-items:center;gap:7px;line-height:1.3}
+.switch button.on{background:#253349;color:#edf4ff;box-shadow:inset 0 0 0 1px #364660}
+#cosmos{flex:1;position:relative;overflow:hidden;min-height:clamp(350px,42cqw,440px);background:#080e1c var(--dust) center center/100% 100% no-repeat}
+#cosmos:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080d18ab,transparent 22%,transparent 78%,#080e1c 100%);pointer-events:none}
+#cosmos.matrix{background:radial-gradient(ellipse,#14203e,#0a1223)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#sky [data-star]{cursor:pointer}
+#sky [data-star]:hover .rim{stroke:#fff;stroke-width:1.5}
+#sky .name{font:11px var(--mono);fill:#d8e3f7;paint-order:stroke;stroke:#080e1c;stroke-width:4;stroke-linejoin:round;pointer-events:none}
+#sky .wave{animation:glimmer 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glimmer{0%,100%{opacity:.42;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+#sky .current{stroke-dasharray:.085 .915;stroke-dashoffset:.1;animation:transfer 1.14s ease-in-out infinite}
+#sky .dense [data-link]:not(.lit) .current{display:none}
+#sky [data-star].similar .rim{stroke:#bcd8ff;opacity:.85}
+#sky .captions{pointer-events:none;paint-order:stroke;stroke:#0c1220;stroke-width:4;stroke-linejoin:round}
+#sky .flash{animation:flash .92s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes transfer{0%{stroke-dashoffset:.1;opacity:0}15%,78%{opacity:1}93%,100%{stroke-dashoffset:-.99;opacity:0}}
+@keyframes flash{0%{opacity:0;transform:scale(.12)}24%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){#sky .current{stroke-dashoffset:-.88}#sky .flash{display:none}}
+.signals{display:flex;justify-content:center;gap:6px 17px;flex-wrap:wrap;font-size:11.5px;color:#b5c3da;padding:0 14px 13px}
+.signals span{display:flex;align-items:center;gap:6px}
+.signals svg{color:var(--c)}
+.signals+.legend{border-top:1px solid #1d273b;padding:12px 14px}
+.signals:empty,.figures:empty{display:none}
+.figures{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit}
+.figure{padding:20px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 43%,#142339,#0e1523 65%)}
+.figure .head{padding:0;flex-wrap:wrap}
+.figure .eyebrow{margin-top:9px;letter-spacing:.09em}
+.figure .drawing{width:100%;max-width:670px;margin:auto;overflow:visible}
+.figure .drawing [data-star]{cursor:pointer}
+.figure .drawing [data-star]:hover{filter:drop-shadow(0 0 4px #fff);stroke:#fff}
+.figure .drawing text{font:12px var(--sans);fill:#afc0d7}
+.figure .drawing .strong{fill:#ecf4ff;font-size:14px;font-weight:600}
+.figure .drawing .label{font:11px var(--mono);paint-order:stroke;stroke:#10192a;stroke-width:4;stroke-linejoin:round}
+.figure-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12px;color:#c8d6ea}
+.figure .note{margin-top:13px;padding-top:13px;border-top:1px solid var(--edge)}
+.figure .note b{font-weight:600;color:var(--ink)}
+.figure .message{margin:auto}
+.figure .edges path{pointer-events:none}
+.adapter,.exchange{--a:#ffce7b;--b:#64eedb;container-type:inline-size}
+.adapter .drawing,.exchange .drawing{max-width:525px;margin:0 auto;touch-action:manipulation}
+.adapter .tree-lines{opacity:.65}
+.adapter .trace{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6;filter:drop-shadow(0 0 3px currentColor);stroke:currentColor}
+.adapter .lit-route{pointer-events:none}
+.adapter .sweep{animation:follow-branch .52s ease-out;stroke-dasharray:1}
+.adapter .pair-marker{animation:mark-leaf .65s ease-out}
+@keyframes follow-branch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mark-leaf{0%{opacity:.35}60%{opacity:1;filter:drop-shadow(0 0 7px currentColor)}100%{filter:none}}
+.adapter .drawing .tag-letter{font:700 12px var(--mono);fill:#071120}
+.adapter [data-leaf]{transition:opacity .16s ease}
+.adapter [data-leaf]:not(.picked){opacity:.78}
+.adapter [data-leaf].picked{filter:drop-shadow(0 0 4px #fff)}
+.tree-tools{display:flex;align-items:center;gap:7px;margin-top:14px}
+.tree-tools button{height:33px;padding:0 10px;border:1px solid #324158;background:#182338;border-radius:8px;color:#e1e8f6;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;white-space:nowrap}
+.tree-tools button:hover{background:#24324a;border-color:#647188}
+.tree-tools button[aria-pressed=true]{color:var(--a);border-color:#886b42;background:#342919}
+.tree-tools .step{width:32px;padding:0;flex:none}
+.tree-tools input{flex:1;min-width:36px}
+.tree-tools output{white-space:nowrap;font:11px var(--mono);color:#c1cfe5}
+.tree-hint{text-align:center;color:var(--sub);font-size:12px;margin-top:8px}
+.comparison{margin:14px 0 0;padding:14px 15px;border:1px solid #2a394e;border-radius:12px;background:#0a1120}
+.pair-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.pair-head button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px;text-align:left;color:var(--a)}
+.pair-head button:last-child{color:var(--b);text-align:right;grid-template-columns:minmax(0,1fr) auto}
+.pair-head button:last-child i{order:1}
+.pair-head button span{min-width:0}
+.pair-head button b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}
+.pair-head button b::after{content:" ↗";font-weight:400;font-size:11px}
+.pair-head button:first-child:hover{color:var(--a)}
+.pair-head button:hover b{text-decoration:underline;text-underline-offset:3px}
+.pair-head button i{font:700 12px var(--mono);border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;width:25px;height:25px}
+.pair-head small{font-size:11px}
+.pair-distance{display:grid;text-align:center}
+.pair-distance b{font:500 16px var(--mono);color:#f3f7ff}
+.projection-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--sub);margin-top:13px;padding-top:11px;border-top:1px solid var(--edge)}
+.projections{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.projections.sampled{gap:1px}
+.sampled .projection div{gap:1px}
+.sampled .projection i{width:45%}
+.sampled .projection span{display:none}
+.projection{display:grid;justify-items:center;gap:2px;font:11px var(--mono);color:#bac7dc}
+.projection div{height:47px;width:100%;display:flex;gap:3px;align-items:end;justify-content:center;border-bottom:1px solid #2b384f;margin:4px 0}
+.projection i{width:19%;max-width:11px;border-radius:2px 2px 0 0;transition:height .32s ease-out}
+.projection i:first-child{background:var(--a)}.projection i:last-child{background:var(--b)}
+.projection span:first-of-type{color:var(--a)}.projection span:last-child{color:var(--b)}
+.exchange .figure-key{gap:5px}
+.exchange .figure-key button{padding:5px 9px;border-radius:7px;border:1px solid transparent;font-size:12px}
+.exchange .figure-key button[aria-pressed=true]{background:#22314a;border-color:#415778;color:#fff}
+.exchange .figure-key button:hover{border-color:#415778}
+.exchange .edges path,.exchange [data-peer]{transition:opacity .2s ease}
+.exchange .flow{pointer-events:none}
+.exchange .flow-pulse{stroke-dasharray:.085 .915;stroke-dashoffset:-.86;animation:transfer 1.5s ease-in-out infinite}
+.exchange .drawing .flow-letter{font:700 12px var(--mono);fill:#071120}
+.exchange .drawing [data-peer].unavailable{cursor:default}
+.flow-details{border-top:1px solid var(--edge);margin-top:13px;padding-top:9px;min-height:113px;font-size:12px;color:var(--sub)}
+.flow-details .message{padding:19px 5px}
+.flow-details .line{gap:4px;flex-wrap:wrap}
+.flow-rows{display:grid;grid-template-columns:40px repeat(var(--rounds),minmax(0,1fr)) 28px;align-items:center;gap:4px 2px;margin-top:9px;font:11px var(--mono)}
+.flow-rows strong{text-align:right;color:var(--ink)}
+.flow-cell{display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:3px;height:22px;background:#1b283c}
+.flow-cell i{width:100%;background:var(--c)}
+.flow-cell:hover{outline:1px solid #adc2dc}
+.flow-rows small{text-align:center;white-space:nowrap;font-size:10px}
+.flow-details .key{gap:4px}
+.exchange .pair-head button:disabled b::after{content:none}
+@container(max-width:440px){
+ .tree-tools{gap:4px}.tree-tools button{padding:0 7px;gap:4px}.tree-tools .step{width:28px}
+ .tree-tools output{display:none}
+ .comparison{padding:12px 8px}.pair-head{gap:5px}.pair-head button{gap:4px}
+ .pair-head button i{display:none}.pair-head button,.pair-head button:last-child{display:block}
+ .pair-head button b::after{content:none}
+ .pair-head button small::before{content:"A · ";color:var(--a)}.pair-head button:last-child small::before{content:"B · ";color:var(--b)}
+ .pair-head button b{font-size:12px}.pair-distance b{font-size:13px}
+ .projection{font-size:10px}.tree-hint{font-size:11px}
+ .exchange .tree-hint{min-height:2lh}
+ .exchange .figure-key{gap:2px 3px}
+ .exchange .figure-key button{font-size:11px;padding:5px;gap:4px}
+ .flow-details{font-size:11px}
+ .flow-rows{grid-template-columns:35px repeat(var(--rounds),minmax(0,1fr)) 22px;column-gap:1px}
+}
+@container(max-width:370px){
+ .exchange .figure-key{display:grid;grid-template-columns:auto auto;column-gap:12px}
+ .exchange .figure-key button{justify-content:center}
+}
+@media(max-width:940px){.figures{grid-template-columns:1fr}}
+@media(max-width:610px){.figure{padding:14px}.figure-key{font-size:11px}.figure .drawing .label{font-size:13px}}
+.legend{justify-content:center;flex-wrap:wrap;gap:8px 23px;color:#bdc9dd;font-size:12px;padding:5px 14px 18px}
+.key{gap:7px}
+.key i,.point{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 42%,transparent);flex:none}
+.key b{font-weight:500;color:#f6f9ff}
+.playback{display:flex;align-items:center;gap:14px;padding:13px 22px;background:#101725;border-top:1px solid var(--edge);font-size:13px}
+.play{background:#202c42;border-radius:50%;color:#dce8ff;border:1px solid #33405b;width:31px;height:31px;display:grid;place-items:center;flex:none}
+.range{flex:1;display:flex;align-items:center;min-width:45px}
+input[type=range]{appearance:none;background:none;margin:0;width:100%;height:24px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--gold) var(--pct),#344158 var(--pct))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#ffe0a4;margin-top:-4px;border-radius:50%;width:12px;height:12px;box-shadow:0 0 12px #ffc65a6b}
+input[type=range]::-moz-range-track{background:#344158;height:4px}
+input[type=range]::-moz-range-progress{background:var(--gold)}
+input[type=range]::-moz-range-thumb{background:var(--gold);border:0;border-radius:50%;height:12px;width:12px}
+.latest{font-weight:500;color:var(--gold);font-size:12px;gap:6px}
+.latest.on{color:var(--green)}
+.front{display:flex;flex-direction:column}
+.scene{position:relative;isolation:isolate;width:100%;min-height:194px;flex:1;text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:20px 23px 15px;color:var(--ink)}
+.scene:before{position:absolute;content:"";inset:0;z-index:-2;background:#261723 url("images/magma-rift.webp") center 50%/cover;transition:transform .5s ease;filter:hue-rotate(var(--shift,0deg))}
+.scene:after{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(180deg,#090b19bb,transparent 32%,#0f152238 47%,#0f1522 100%),linear-gradient(65deg,#0c0e1cb0,transparent 72%)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font:500 10.5px/1.35 var(--mono);letter-spacing:.13em;color:var(--sub)}
+.scene .eyebrow{color:#ffe6c6;display:flex;align-items:center;gap:8px;text-shadow:0 1px 3px #000}
+.scene h2{font:400 34px/1.14 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 15px #000}
+.scene p{font-size:13px;color:#dde5f2;line-height:1.5;margin-top:6px;max-width:380px}
+.scene .arrow{background:#0b102770;border:1px solid #ddd4f34a;border-radius:50%;padding:7px}
+.scene:hover .arrow{background:#f6f3ff35}
+.pipeline{padding:7px 23px 20px;background:var(--panel)}
+.pipe-row{display:grid;grid-template-columns:118px 1fr 50px;align-items:center;gap:12px;font-size:13px;color:#c2cee0;margin-top:14px}
+.pipe-row b{text-align:right;font-weight:500;color:var(--ink)}
+.bar{background:#243049;border-radius:6px;overflow:hidden;height:5px}
+.bar span{background:var(--c);display:block;height:100%;border-radius:6px}
+.note{color:var(--sub);font-size:12px;line-height:1.55}
+.pipeline .note{border-top:1px solid var(--edge);padding-top:13px;margin-top:17px}
+.plots,.activity,.feed .message{grid-column:1/-1}
+.plots{display:grid;gap:inherit;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plots .panel{display:flex;flex-direction:column}
+.plots .head{padding:18px 18px 0}
+.plots .head h2{font-size:16px}
+.chart{padding:0 12px 12px;margin-top:auto}
+.chart svg{width:100%;height:164px;overflow:hidden}
+.chartkey{display:flex;gap:5px 16px;flex-wrap:wrap;padding:12px 18px 0;font-size:12px;color:var(--sub)}
+.chartkey .key{gap:6px;white-space:nowrap}
+.chartkey .key i{width:12px;height:3px;border-radius:2px}
+.chartkey .key b{font-weight:600}
+.feed{padding:7px 22px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+.feed .event+.event{border-top:none}
+.event{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 0}
+.event+.event{border-top:1px solid #20293a}
+.event:hover .event-title{color:var(--gold)}
+.event-title{display:block;font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.event-sub{color:var(--sub);font-size:12px;display:block;overflow-wrap:anywhere;margin-top:3px}
+.badge{display:inline-grid;place-items:center;background:color-mix(in srgb, var(--c) 10%,transparent);color:var(--c);height:35px;width:35px;border-radius:11px;flex:none}
+.interact{color:var(--gold);display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}
+.study{margin-top:20px}
+.study .rail{display:flex;gap:5px;margin:17px 0 9px}
+.study .rail>div{flex:1}
+.study .rail .bar{height:6px}
+.study .labels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;color:var(--sub);font-size:12px}
+.labels button{text-align:left}
+.end{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12px;padding:22px 1px 30px}
+#tip{position:fixed;display:none;z-index:40;background:#121c2ef5;border:1px solid #3c4a62;box-shadow:0 8px 34px #02050dad;border-radius:11px;padding:11px 14px;pointer-events:none;font-size:13px;line-height:1.7;max-width:min(350px,88vw);overflow-wrap:anywhere}
+#tip b{display:block}
+
+dialog{color:var(--ink);background:#101827;border:1px solid #37455d;border-radius:18px;padding:0;width:min(580px,94vw);max-height:min(86%,720px);box-shadow:0 22px 100px #0009}
+dialog::backdrop{background:#030712b8;backdrop-filter:blur(5px)}
+dialog .hero-title{padding:17px 22px;position:sticky;top:0;background:#101827;z-index:2;border-bottom:1px solid var(--edge)}
+.details{padding:22px}
+.details p,.paragraph{color:#bdc8db;font-size:14px;line-height:1.65;margin:8px 0 15px}
+.details .line,.fact{padding:10px 0;border-bottom:1px solid var(--edge);font-size:13px;color:var(--sub)}
+.details .line b,.fact b{color:var(--ink);text-align:right;overflow-wrap:anywhere}
+code,pre{font:12px/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word;color:#cbdcff}
+pre{padding:14px;background:#090f1a;border-radius:10px}
+.detail-title{font:normal 27px/1.23 var(--serif);margin:4px 0 16px}
+.proof{background:#0a101e;border:1px solid var(--edge);padding:16px;border-radius:12px;margin-top:15px}
+.proof .label{color:var(--sub);font-size:12px;margin-bottom:10px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.info-grid article{padding:22px}
+.ledger{display:grid;gap:16px}
+.record{display:block;text-align:left;width:100%;padding:19px 22px}
+.record:hover{background:#161f31}
+.record .line b{overflow-wrap:anywhere}
+.chain{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0;flex-wrap:wrap}
+.chain span{background:#162239;border:1px solid #304360;padding:10px 13px;border-radius:10px;color:#d8e3fb;overflow-wrap:anywhere;max-width:100%}
+.chain span:last-child{background:#302619;color:var(--gold);border-color:#60462c}
+.table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}
+.table td,.table th{padding:13px 14px;border-bottom:1px solid var(--edge)}
+.table th{color:var(--sub);font-weight:500}
+.table tr>*:first-child{text-align:left;padding-left:2px}
+.table td:last-child,.table th:last-child{padding-right:2px}
+.table tr:last-child td{border:0}
+.field{width:100%;max-width:300px;padding:10px 13px;border-radius:9px;background:#0d1320;border:1px solid #33405a;font-size:14px}
+.agent-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:12px;margin-top:18px}
+.agent-list .panel:hover{background:#192439;border-color:#46546e}
+.agent-list .panel{text-align:left;padding:16px}
+.agent-list .line{gap:5px}
+.agent-list .point{margin:0 5px 0 0}
+.history{display:flex;gap:3px;align-items:center;margin-top:16px}
+.history i{flex:1;height:12px;background:var(--c);border-radius:2px}
+.stack{display:grid;gap:18px}
+.message{padding:30px;color:var(--sub);text-align:center}
+.metric{font:500 26px/1.2 var(--sans);letter-spacing:-.04em;margin:5px 0}
+.statusbox{text-align:right;display:grid;gap:5px}
+.statusbox .flex{justify-content:end}
+.statusbox .note{color:var(--dim)}
+.compare{display:flex;gap:30px;flex-wrap:wrap}
+.compare div{flex:1;min-width:105px}
+.poster{padding:21px;text-align:left}
+.poster h3{font:400 25px/1.2 var(--serif);margin:10px 0}
+.tabs{gap:16px;justify-content:space-between;display:flex;align-items:center;flex-wrap:wrap}
+#app:has(#focus) .title,#app:has(#focus) .stats,#app:has(#focus) .end,#app:has(#focus) .tiles>*:not(#focus),#app:has(#focus) .study{display:none}
+#focus{position:fixed;inset:1.5%;z-index:20;box-shadow:0 0 0 5000px var(--sky)}
+#focus #cosmos{min-height:120px}#focus{overflow:auto}
+#focus .legend{padding-bottom:25px}
+#focus .playback{padding:20px}
+:root[data-embed]{scrollbar-gutter:auto}
+[data-embed] body,[data-embed] header{background:transparent}
+[data-embed] .container{width:100%;max-width:none}
+[data-embed] header{border:none}
+[data-embed] .mast{color:var(--foreground);height:42px;gap:18px}
+[data-embed] .mark,[data-embed] .nav button,[data-embed] .title,[data-embed] .end,[data-embed] .nav button[aria-current]{color:var(--foreground)}
+[data-embed] .nav button[aria-current]:after{background:var(--foreground)}
+[data-embed] .mark,[data-embed] .mast .sep,[data-embed] .expand,[data-embed] .title,[data-embed] .end,[data-embed] .actions .num{display:none}
+[data-embed] .stats{margin-top:14px}
+[data-embed] .tiles:has(.front){grid-template-columns:1fr}
+[data-embed] .front{display:grid;grid-template-columns:.88fr 1fr}
+[data-embed] .pipeline{padding-top:18px}
+[data-embed] .scene{padding:16px}
+[data-embed] .panel{--r:var(--radius,14px)}
+[data-embed] #view>.stack>p,[data-embed] #view>.tabs{color:var(--foreground)}
+[data-embed] .study{display:none}
+@media(max-width:1120px){
+.container{width:94%}
+.mast{gap:32px;height:65px}.nav{gap:22px}.nav button{font-size:13px}.nav button svg{display:none}.actions{gap:12px}
+.tiles{gap:15px;grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr)}
+.plots,.feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feed .event:nth-child(n+3){border-top:1px solid #20293a}
+.stat{padding:0 19px}.mini{width:27%}.stats{margin-bottom:15px}
+.pipe-row{grid-template-columns:110px 1fr 43px}
+.map .hero-title{top:15px;left:17px;right:15px}
+.legend{gap:8px 14px}.playback{gap:12px;padding:13px 18px}
+.pipeline,.feed,.head,.panel-pad{padding-inline:18px}
+}
+@media(max-width:940px){
+.actions .num,.mast .sep{display:none}
+.mast{gap:20px}.nav{gap:17px}
+.tiles{grid-template-columns:1fr}
+.front{display:grid;grid-template-columns:1fr 1.1fr}
+.pipeline{padding-top:20px}
+.mini,.ticks{display:none}
+.stat{padding:0 16px}.stat strong{font-size:26px}.stat .value span{font-size:13px}
+.stat-label{font-size:12px}.stats{grid-template-columns:1fr 1.18fr 1fr .98fr}
+#cosmos{min-height:clamp(325px,50cqw,405px)}
+}
+@media(max-width:760px){
+.mast{height:auto;flex-wrap:wrap;gap:0;padding-top:15px}
+.nav{order:4;height:45px;width:100%;justify-content:space-between;margin-top:6px;gap:8px}
+.nav button{font-size:13px}
+.title{margin:23px 0 18px}.statusbox{font-size:12px}.statusbox .note{font-size:11px}
+.byline{font-size:12px;gap:7px}
+.info-grid{grid-template-columns:1fr}
+[data-embed] .mast{padding:0;flex-wrap:nowrap}
+[data-embed] .nav{order:0;width:auto;gap:16px;margin:0;height:100%}
+[data-embed] .actions{gap:4px}.table td,.table th{padding:12px 7px}
+}
+@media(max-width:700px){
+.plots,.feed{grid-template-columns:1fr}
+.feed .event+.event{border-top:1px solid #20293a}
+}
+@media(max-width:610px){
+.container{width:92%}
+.mark{font-size:21px;gap:8px}.mark svg{width:33px}
+.title{align-items:start;flex-direction:column;gap:12px}.statusbox{display:flex;text-align:left;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{grid-template-columns:1fr 1.15fr;row-gap:17px;padding:16px 0}
+.stat{padding:0 14px}.stat:nth-child(3){border:none}.stat .value{margin-top:5px}
+.stat strong{font-size:25px}
+.mini,.ticks{display:none}.stat-label{gap:6px}
+.eyebrow{font-size:10px}
+#cosmos{min-height:302px;background-size:auto 93%}
+.map .hero-title{left:14px;right:12px;top:12px}
+.map .hero-title .flex{gap:7px}.map .hero-title h2{font-size:15px}
+.map .switch button{padding:6px 8px}.map .switch span{display:none}
+.legend{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;gap:8px 16px;font-size:11px;padding:3px 6px 14px}
+.legend .key{gap:6px}
+.playback{padding:12px;gap:9px;font-size:12px}
+.front,[data-embed] .front{display:block}
+.scene{padding:16px;min-height:205px}.scene h2{font-size:31px}
+.pipeline{padding:5px 16px 16px}
+.panel-pad,.info-grid article{padding:16px}.head{padding:16px 15px 0}
+.panel h2{font-size:16px}
+.plots .head{padding:16px 15px 0}
+.chartkey{padding:12px 15px 0;column-gap:12px;font-size:11px}
+.study .line{flex-wrap:wrap}
+.study .labels{font-size:11px}
+.hero-title{flex-wrap:wrap}.mark{font-size:20px}
+.nav button{font-size:12px}.actions{gap:7px}
+.statusbox .flex{justify-content:start}
+[data-embed] .nav{gap:9px}
+[data-embed] .chip{font-size:0;padding:5px;gap:0}
+[data-embed] .mast .iconbox{display:none}
+.table{font-size:12px}.table th,.table td{padding:10px 4px}
+.chain{font-size:12px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.lenses{display:flex;align-items:stretch;gap:5px;background:#101725;padding:6px;border-bottom:1px solid var(--edge)}
+.lenses button{display:flex;align-items:center;justify-content:center;gap:9px;flex:1;line-height:1.2;color:#a4b1cb;border-radius:9px;padding:11px 4px;font-size:13px;font-weight:500}
+.lenses button:hover{background:#192538}
+.lenses button[aria-pressed=true]{color:#ffdaa2;background:linear-gradient(110deg,#372d25,#27232a);box-shadow:inset 0 0 0 1px #5e4935}
+.map-area{position:relative;display:flex;flex-direction:column;flex:1}
+.map-area .hero-title{top:13px}
+#cosmos.analysis-sky{min-height:390px;background:#080e1c}
+#cosmos.analysis-sky:before{background:radial-gradient(ellipse at center,#080e1c50,#080e1cba),var(--dust) center/cover;opacity:.5}
+#cosmos.analysis-sky.matrix:before{opacity:.22}
+#sky [data-star] .rim:hover{stroke:#fff}
+.ring-icon{border:1px solid #fff;border-radius:50%;width:10px!important;height:10px!important}
+.ring-icon.faint{border-color:#ffca76}
+.front.analysis,[data-embed] .front.analysis{display:flex;flex-direction:column;align-items:stretch;padding:22px 23px}
+.analysis .event{padding:15px 0;text-align:left;gap:12px}
+.analysis .event .tot{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.analysis .event:disabled{opacity:.68}
+.analysis>.interact{margin-top:14px;align-self:start}
+.analysis .note{padding-top:16px;border-top:1px solid var(--edge);margin-top:auto}
+.role-stripe{display:flex;gap:2px;border-radius:5px;overflow:hidden;margin:18px 0 6px;height:7px}
+.role-items{margin-bottom:6px}
+.net-totals,.personal-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.net-totals .metric{color:#e2eaff;font-size:24px}
+.net-totals small{font-size:11px}
+.analysis .paragraph{font-size:13px;padding-bottom:15px;border-bottom:1px solid var(--edge)}
+.network-ranks{margin-top:6px;flex:1}
+.network-ranks button{width:100%;padding:10px 0;color:#c1cce2;font-size:13px}
+.network-ranks button+button{border-top:1px solid var(--edge)}
+.network-ranks b{color:var(--ink)}
+.profile-role{background:#0c1321;padding:16px 17px;border-radius:13px;border:1px solid var(--edge);margin-top:15px}
+.profile-role h2{color:var(--c)}
+.profile-role .hero-title{position:static;padding:0;background:transparent;border:0;flex-wrap:wrap}
+.profile-role p{font-size:13px}
+.profile-role .note{margin-top:11px}
+.personal-links{margin:12px 0 8px}
+.personal-links button{border:1px solid var(--edge);background:#141f33;border-radius:9px;text-align:left;padding:10px;font-size:12px}
+.personal-links button span,.pair-route{display:flex;align-items:center;gap:7px;justify-content:space-between;color:var(--sub)}
+.personal-links b{display:block;margin-top:6px;font-weight:500}
+.pair-row{padding:12px 0;border-bottom:1px solid var(--edge)}
+.pair-route{color:var(--ink);justify-content:start;gap:14px}
+.pair-route button:hover,.career:hover{color:var(--gold)}
+.pair-row small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.pair-route b{margin-left:auto;color:var(--gold);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.career{display:flex;align-items:center;gap:12px;font-size:13px;width:100%;border-top:1px solid var(--edge);padding:9px 0;text-align:left}
+.career .num{color:var(--sub);min-width:56px}
+.career svg{margin-left:auto}
+.agent-list .role-tag{display:flex;align-items:center;gap:6px;color:var(--c);font-size:13px;margin-top:11px}
+.notice{font-size:12px;color:#ebd3ac;padding:11px 15px;margin-bottom:16px;border:1px solid #4c3a28;background:#211c1a;border-radius:10px;line-height:1.55}
+[data-embed] .notice{margin-top:12px}
+.agent-list .role-tag small{margin-left:auto;color:var(--sub)}
+@media(max-width:1120px){.front.analysis{padding:18px}.analysis .event{gap:8px}.lenses button{font-size:12px}}
+@media(max-width:940px){
+ .role-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+ .role-items .event:nth-child(2){border:none}
+ .net-totals{max-width:420px}
+ .network-ranks{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+ .network-ranks button:nth-child(2){border:none}
+}
+@media(max-width:610px){
+ .role-items,.network-ranks{display:block}
+ .role-items .event:nth-child(2),.network-ranks button:nth-child(2){border-top:1px solid var(--edge)}
+ .lenses{gap:2px;padding:5px}.lenses button{font-size:11px;flex-direction:column;padding:9px 3px;gap:6px}
+ .lenses button:last-child{flex:1.25}
+ .lenses button:nth-child(2){flex:1.1}
+ .map .hero-title .switch.net-options button{padding:7px;font-size:11px}
+ .map-area:has(.net-options) h2{display:none}
+ .map .net-options{margin-inline:auto}
+ .map-area:has(.net-options) .hero-title{gap:5px}
+ .front.analysis,[data-embed] .front.analysis{padding:17px}
+ .personal-links button{font-size:11px;padding:8px 6px}
+ .personal-links button svg{display:none}
+ .pair-route{font-size:12px;gap:6px}
+ .agent-list .panel{min-width:0}
+ #cosmos.analysis-sky{min-height:375px}
+ #cosmos.analysis-sky.matrix{min-height:340px}
+ .tabs .field{max-width:none}.tabs select{max-width:49%;font-size:12px}
+}
+
+
+</style>
+</head>
+<body>
+<header id="header"></header>
+<main id="app" class="container"><p class="message">Reading the latest study results…</p></main>
+<dialog id="detail"></dialog>
+<div id="tip"></div>
+<script>
+"use strict";
+const mode="__MODE__", snapshot="__SNAPSHOT__";
+if(mode==="embed")document.documentElement.dataset.embed="";
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US"),pc=n=>Math.round(n*1000)/10+"%";
+const esc=value=>String(value??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const paths={
+ network:"M5 5a3 3 0 1 1 0 .01M17 6a3 3 0 1 1 0 .01M8 19a3 3 0 1 1 0 .01M5 7l3 9M10 17l7-9M10 5h7",
+ overview:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+ agents:"M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 3.5a4 4 0 0 1 0 7.5 M18 14a5 5 0 0 1 4 5v2",
+ log:"M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15",
+ paper:"M2 20h20 M5 16v-5m5 5V4m5 12V8m5 8V3",
+ expand:"M4 9V4h5M15 4h5v5m0 6v5h-5m-6 0H4v-5",close:"M5 5l14 14M5 19 19 5",
+ info:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6M12 7v.4",
+ round:"M21 10a9 9 0 0 0-16-4l-2 3m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6",
+ decision:"M2 12h4l4-9 4 18 4-9h4",learn:"M2 7l10-5 10 5-10 5zM5 10v7q7 5 14 0v-7M22 7v9",
+ discovery:"M10 3q0 8 8 9-8 1-8 9-1-8-8-9 8-1 8-9ZM19 2v6m-3-3h6M19 16v5m-2.5-2.5h5",
+ time:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2",
+ arrow:"M5 12h14m-6-6 6 6-6 6",diag:"M5 19 19 5M6 5h13v13",
+ orbit:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M4 11C-9 26 17 18 22 8q3-6-6-2M12 12h.1",
+ mountain:"M2 20 9 5l4 8 3-5 6 12zM6 11l3 2 2-3",play:"M7 4l12 8-12 8z",pause:"M8 5v14m8-14v14",
+ check:"M4 12l5 5L20 6",cross:"M3 6h4c4 0 6 12 10 12h4m-3-3 3 3-3 3M3 18h4c4 0 6-12 10-12h4m-3-3 3 3-3 3",
+ seed:"M3 21 16 8M6 18C-3 6 17 8 21 2c2 11-4 19-15 16Z",tool:"M10 3v6L3 20q-1 2 2 2h14q3 0 2-2L14 9V3M8 3h8M7 14h10",
+ repair:"M14 6a5 5 0 0 1 6-4l-3 4 2 2 4-3a6 6 0 0 1-8 7l-9 9q-4 2-4-3l9-9q-1-5 3-7",pin:"M5 3v18M5 4h14l-3 5 3 5H5",
+};
+function icon(name,size=16){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`}
+const mark=`<svg width="38" height="38" viewBox="0 0 42 42" fill="none" aria-hidden="true"><g stroke="currentColor"><circle cx="21" cy="21" r="15" stroke-opacity=".6"/><ellipse cx="21" cy="21" rx="21" ry="9" transform="rotate(-36 21 21)" stroke-width=".8"/><path d="M21 1l3 16 12 4-12 3-3 17-3-17-12-3 12-4Z" fill="currentColor" stroke="none"/><circle cx="34" cy="11" r="2" fill="currentColor"/></g></svg>`;
+const tabs={overview:"Overview",agents:"Agents",log:"Discoveries",paper:"Paper comparison"};
+const labels={formalize_wild:"Formalization",craft_instrument:"Craft instrument",propose_composition:"Composition",repair_lean_proof:"Proof repair"};
+const kind={formalize_wild:"seed",craft_instrument:"tool",propose_composition:"cross",repair_lean_proof:"repair"};
+const colors=["#87acff","#c196ff","#5ce4d4","#ffce7b","#f796ae","#f9ec88"];
+const groups=["Exploring","Proof repair","Lean review","Seed author","Simulated","Discovery"];
+const stages=[
+ ["Magma Rift","Build an 18 m span that holds at 1,150 K.","Rigidity","kN·m²",2400,22,"zone2_magma_rift"],
+ ["Prism Caverns","Direct light through 24 m of dispersive mist.","Irradiance","W/m²",520,22,"zone3_prism_caverns"],
+ ["Piezo Peaks","Convert a 420 A storm surge into steady power.","Power","kW",2500,24,"zone4_piezo_peaks"],
+ ["Horizon Collider","Sustain a superconducting ring under magnetic stress.","Luminosity","index",1000,25,"zone5_horizon_collider"]
+];
+const seeds={wild_reed:"Graded reed",wild_phototrop:"Phototropic stalk",wild_endo_salt:"Endothermic salt",wild_spore:"Bioluminescent spore",wild_bragg_quartz:"Bragg quartz",wild_piezo_basalt:"Piezo basalt",wild_inductive_lode:"Inductive shunt",wild_supercond:"Superconductor"};
+const human=v=>String(v??"").replace(/^seed_(?!already)/,"").replaceAll("_"," ").replace(/^./,x=>x.toUpperCase());
+const pretty=v=>esc(human(v));
+const titleFor=c=>c.action==="propose_composition"?[c.recipient_id,c.donor_id].filter(Boolean).map(pretty).join(" + ")||"Composition":c.action==="craft_instrument"?pretty(c.instrument)||"Craft instrument":c.action==="formalize_wild"?esc(seeds[c.phenom_id]||human(c.phenom_id))||"Formalization":c.action==="repair_lean_proof"?"Proof repair":"Unclassified response";
+const outcomes={lean_rejected_safe_block:"Rejected by Lean",invalid_lean_syntax:"Invalid Lean syntax",missing_physical_mechanism:"Missing mechanism",invalid_formula_syntax:"Invalid formula syntax",seed_formalized:"Seed registered",breakthrough_accepted:"Accepted discovery",pde_subthreshold:"Simulation failed",ood_contraption_explosion:"Unstable simulation",invalid_json:"Invalid JSON",no_pending_lean_ticket:"No proof to repair"};
+const outcome=x=>outcomes[x]||human(x);
+const state={tab:"overview",lens:"milestones",links:"references",roleFilter:"All",round:0,grid:false,timer:null,query:"",filter:"All",full:false};
+let data,run,summary,view,model,busy=false,queued=null;
+const paperRules=()=>data.protocol==="paper";
+function parseRow(row,index){
+ const [name,status,raw,pde,reward,at,submitted]=row;
+ const round=Math.floor(index/data.size)+1;
+ let choice=submitted||{};
+ if(!paperRules()){
+  try{if(status!=="invalid_json")choice=JSON.parse(raw)||{}}catch{}
+ }
+ const registered=run.rounds[round-1]?.registered?.[name];
+ return {name,status,raw,pde,reward,choice,registered,index,tick:at||Math.floor(index/data.wave)+1,round};
+}
+function category(r){
+ if(r.status==="breakthrough_accepted")return 5;
+ if(r.pde)return 4;
+ if(r.status==="seed_formalized")return 3;
+ if(r.status==="lean_rejected_safe_block")return 2;
+ return r.choice.action==="repair_lean_proof"?1:0;
+}
+
+const roleTypes=[
+ {name:"Frontier Delver",short:"Delver",color:"#ffca76",icon:"seed",hint:"Registered a seed or has no stronger signal"},
+ {name:"Crossover Alchemist",short:"Alchemist",color:"#8bb9ff",icon:"cross",hint:"Created a design or reached the proposal threshold"},
+ {name:"Continuum Artificer",short:"Artificer",color:"#65e2c1",icon:"tool",hint:"Built an instrument, tried a repair or had an unstable simulation"},
+ {name:"Lean Philosopher",short:"Philosopher",color:"#d49aff",icon:"log",hint:"Earned at least 2.20 cumulative reward"}
+];
+const basisRole={discovery:1,instrument:2,instability:2,repair:2,seed:0,reward:3,proposals:1,default:0};
+const basisText={discovery:"Authored an accepted composition",instrument:"Crafted a shared instrument",instability:"Submitted a design that became unstable",repair:"Attempted a repair on an existing proof ticket",seed:"Registered a seed mechanism",reward:"Reached 2.20 cumulative reward",proposals:"Reached the seven-proposal proxy",default:"Default label while other signals are absent"};
+const views={milestones:"Milestones",roles:"Specializations",network:"Knowledge network"};
+const linkTypes={references:"References",mentors:"Mentorship",lineage:"Lineage"};
+const linkHints={
+ references:"A line runs from a registry author to an agent who named their work. Rejected drafts count.",
+ mentors:"A line runs from mentor to apprentice. Pairs are reconstructed at meetings from cumulative rewards.",
+ lineage:"A line runs from the author of a parent design to the creator of a newly accepted composition."
+};
+function hasAnalysis(){return !!view.roles&&!run.issue}
+function roleAt(index,round){
+ const step=summary.rounds[round-1];
+ if(!step?.roles)return null;
+ const basis=step.roles[index],type=basisRole[basis];
+ let matches=0;
+ for(let n=Math.max(0,round-5);n<round;n++){
+  const prev=summary.rounds[n].roles[index];
+  if(prev!=="default"&&basisRole[prev]===type)matches++;
+ }
+ return {...roleTypes[type],type,basis,proxy:step.proxy[index],confidence:basis==="default"?null:matches*20};
+}
+const confidenceLabel=role=>role.confidence==null?"Default · no score":role.confidence+"% confidence";
+function buildNetwork(type){
+ const pairs=new Map();
+ const people=view.agents.map(()=>({given:0,received:0,links:[]}));
+ let total=0,missing=0;
+ for(let r=0;r<view.n;r++){
+  const frame=run.rounds[r];
+  if(!frame[type]){missing+=frame.crossed;continue}
+  for(const [from,to,item] of frame[type]){
+   const id=from+"-"+to;
+   if(!pairs.has(id)){
+    const pair={from,to,count:0,rounds:new Map(),items:new Set()};
+    pairs.set(id,pair);people[from].links.push(pair);people[to].links.push(pair);
+   }
+   const pair=pairs.get(id);
+   pair.count++;pair.rounds.set(r+1,(pair.rounds.get(r+1)||0)+1);if(item)pair.items.add(item);
+   people[from].given++;people[to].received++;total++;
+  }
+ }
+ const sources=people.map((p,i)=>i).filter(i=>people[i].given).sort((a,b)=>people[b].given-people[a].given);
+ return {total,pairs:[...pairs.values()],people,sources,missing};
+}
+function prepareView(){
+ if(!hasAnalysis()){view.rolesList=[];view.graph=null;state.roleFilter="All";return}
+ view.rolesList=view.agents.map((p,i)=>roleAt(i,view.n));
+ view.graph=buildNetwork(state.links);
+}
+function roleCount(k){return view.rolesList.filter(r=>r.type===k).length}
+function roleChanged(i){return view.n>1 && view.rolesList[i].type!==basisRole[summary.rounds[view.n-2].roles[i]]}
+function keyDot(color,label,value=""){
+ return `<span class="key"><i style="--c:${color}"></i>${label} <b>${value}</b></span>`;
+}
+function graphColor(i){
+ const p=view.graph.people[i];
+ return p.given&&p.received?colors[1]:p.given?colors[3]:p.received?colors[2]:"#475675";
+}
+function mapLegend(){
+ if(state.lens!=="milestones"&&!hasAnalysis())return "";
+ if(state.lens==="roles"){
+   const changed=view.rolesList.filter((_,i)=>roleChanged(i)).length;
+   return `<span>${changed} role change${changed===1?"":"s"} this round</span><span class="key"><i class="ring-icon"></i>Changed role</span><span class="key"><i class="ring-icon faint"></i>Default Delver</span>`;
+ }
+ if(state.lens==="network"){
+   const m=state.links==="mentors";
+   return [keyDot(colors[3],m?"Mentor":"Author"),keyDot(colors[2],m?"Apprentice":"Reuser"),keyDot(colors[1],"Both"),keyDot("#657592","No links")].join("");
+ }
+ return groups.map((g,i)=>{
+   const count=view.agents.filter(p=>p.level===i).length;
+   return count?keyDot(colors[i],g,count):"";
+ }).join("")||"Agent positions appear after the first complete round.";
+}
+function mapButtons(){
+ if(state.lens!=="milestones"&&!hasAnalysis())return "";
+ const net=state.lens==="network";
+ const options=net?Object.entries(linkTypes):[["orbit","Orbit"],["grid","Grid"]];
+ return `<div class="switch ${net?"net-options":""}">${options.map(([key,label],i)=>`<button data-command="${key}" aria-label="${label}" aria-pressed="${net?key===state.links:state.grid===!!i}" class="${(net?key===state.links:state.grid===!!i)?"on":""}">${net?label:icon(i?"overview":"orbit",14)+"<span>"+label+"</span>"}</button>`).join("")}</div>`;
+}
+function motionKey(){
+ if(!hasAnalysis())return view.n&&state.lens==="milestones"?"Movement unavailable without replay":"";
+ const type=state.lens==="network"?state.links:"mentors",links=view[type];
+ const caption={references:"mentions",mentors:"transfers",lineage:"parent links"}[type];
+ const position=state.lens==="network"?"Sources inside":state.grid?"Fixed positions":"Contributions inward";
+ const shared=new Set(view.agents.filter(p=>p.orbit.group>1).map(p=>p.orbit.approach)).size;
+ const signals=[["orbit",position,"#bbceff"],["cross",shared+" shared parent pairs","#bbceff"],["discovery","Glow by peer reach","#d7cbff"],
+   ["arrow",links?fmt(links.length)+" "+caption: "Unmatched transfers","#6be4d7"],
+   ["seed",view.agents.filter(p=>p.orbit.burst).length+" accepted this round","#ffd189"]];
+ return signals.map(([key,label,c])=>`<span style="--c:${c}">${icon(key,14)}${label}</span>`).join("");
+}
+function viewTabs(){
+ return `<div class="lenses" role="group" aria-label="Swarm view">${Object.entries(views).map(([k,v],i)=>`<button data-lens="${k}" aria-pressed="${state.lens===k}">${icon(["discovery","agents","network"][i])}<span>${v}</span></button>`).join("")}</div>`;
+}
+function sidePanel(){
+ if(state.lens==="milestones")return frontier();
+ if(!hasAnalysis())return `<section class="panel front analysis"><h2>${views[state.lens]}</h2><p class="paragraph">${run.issue?"The saved history could not be verified. Milestones are still available.":"Waiting for the first completed round."}</p></section>`;
+ if(state.lens==="roles"){
+  const defaults=view.rolesList.filter(r=>r.basis==="default").length;
+  return `<section class="panel front analysis"><div class="line"><h2>Role distribution</h2><small>Round ${view.n}</small></div>
+  <div class="role-stripe">${roleTypes.map((r,k)=>`<i style="flex:${roleCount(k)};background:${r.color}"></i>`).join("")}</div>
+  <div class="role-items">${roleTypes.map((r,k)=>`<button class="event" data-roster="${k}" style="--c:${r.color}" ${roleCount(k)?"":"disabled"}><span class="badge">${icon(r.icon,18)}</span><span class="grow"><span class="event-title">${r.name}</span><span class="event-sub">${r.hint}</span></span><b class="tot">${roleCount(k)}</b>${icon("arrow",13)}</button>`).join("")}</div>
+  <p class="note">${defaults} default Delver${defaults===1?"":"s"} included. Figure S11 uses a proposal proxy that includes syntax failures.</p>
+  <button class="interact" data-command="roles">How roles and confidence work ${icon("info",14)}</button></section>`;
+ }
+ const {total,pairs,sources,people,missing}=view.graph,mentor=state.links==="mentors";
+ const counts=mentor?"Transfers":state.links==="references"?"Mentions":"Parents used";
+ return `<section class="panel front analysis"><div class="line"><h2>${linkTypes[state.links]}</h2><small>Through R${view.n}</small></div>
+ <div class="net-totals">${[[counts,fmt(total)],["Directed pairs",pairs.length],["Agents linked",people.filter(p=>p.links.length).length]].map(([label,value])=>`<div><div class="metric">${value}</div><small>${label}</small></div>`).join("")}</div>
+ <p class="paragraph">${linkHints[state.links]} ${missing?esc(missing+" transfers could not be matched."):""}</p>
+ <div class="line"><h3>${mentor?"Top mentors":"Most referenced"}</h3>${sources.length?`<button class="interact" data-command="all-links">All pairs ${icon("arrow",13)}</button>`:""}</div>
+ <div class="network-ranks">${sources.slice(0,5).map(i=>`<button class="line" data-person="${i}"><span class="flex"><i class="point" style="--c:${graphColor(i)}"></i>${esc(view.agents[i].name)}</span><span class="flex"><b>${fmt(people[i].given)}</b>${icon("diag",14)}</span></button>`).join("")||`<p class="paragraph">${mentor?"No matched transfers yet.":state.links==="lineage"?"No accepted compositions have reused another agent’s work.":"No recorded peer references yet."}</p>`}</div>
+ <button class="interact" data-command="network">How to read the network ${icon("info",14)}</button></section>`;
+}
+
+
+function orbitRound(step,agents,memory){
+ if(run.issue||!step.roles)return;
+ const cited=agents.map(()=>new Set());
+ for(const [author,peer,id] of step.references){
+  memory[author].peers.add(peer);
+  cited[peer].add(id);
+ }
+ for(const [from,to] of [...(step.mentors||[]),...step.lineage])memory[from].peers.add(to);
+ const groups=new Map();
+ agents.forEach((p,i)=>{
+  const m=memory[i],row=p.history.at(-1),c=row.choice;
+  const burst=row.status==="breakthrough_accepted"&&row.pde?.passed===true;
+  if(burst||row.status==="seed_formalized"||row.status==="instrument_crafted")m.contributions++;
+  const {recipient_id:x,donor_id:y,target_challenge:zone}=c;
+  if(x!==y&&cited[i].has(x)&&cited[i].has(y)&&stages.some(s=>s[6]===zone)){
+   const key=JSON.stringify([zone,x,y]);
+   m.pairs.set(key,(m.pairs.get(key)||0)+1);
+  }
+  let approach="",count=1;
+  for(const [key,n] of m.pairs){
+   if(n>count){approach=key;count=n}
+   else if(n===count)approach="";
+  }
+  p.orbit={reach:m.peers.size,contributions:m.contributions,burst,approach,count};
+  if(approach)groups.set(approach,(groups.get(approach)||0)+1);
+ });
+ for(const p of agents)p.orbit.group=groups.get(p.orbit.approach)||0;
+}
+function processStudy(){
+ run=data.campaign;
+ const backbone=data.model==="gemma"?"Gemma 4 E4B":data.model.replace("qwen","Qwen").replace(/b$/,"B");
+ model=backbone+" "+(data.precision==="bf16"?"BF16":"4-bit");
+ const rows=run.rows.map(parseRow), samples=run.samples.map((r,i)=>parseRow(r,rows.length+i));
+ const learned=new Set(),out=[],profiles=new Map(),updates=new Map();
+ const memory=Array.from({length:data.size},()=>({peers:new Set(),pairs:new Map(),contributions:0}));
+ let crossed=0,accepted=0,novel=0,proposed=0,sims=0;
+ run.rounds.forEach((s,i)=>{
+   const part=rows.slice(i*data.size,(i+1)*data.size), expr=new Set(), settings=new Set();
+   s.updated.forEach(p=>learned.add(p));crossed+=s.crossed;
+   part.forEach(r=>{
+     const c=r.choice;
+     if(c.action==="propose_composition"){
+       proposed++;
+       if(typeof c.expr_real==="string")expr.add(c.expr_real.replace(/\s/g,""));
+       if(c.params && typeof c.params==="object")settings.add(JSON.stringify(Object.entries(c.params).sort()));
+     }
+     if(r.status==="breakthrough_accepted"){accepted++;if(r.pde?.is_novel_u_perp)novel++}
+     if(r.pde)sims++;
+     if(s.updated.includes(r.name))updates.set(r.status,(updates.get(r.status)||0)+1);
+     const agent=profiles.get(r.name)||{name:r.name,history:[],level:0,updates:0};
+     agent.level=Math.max(agent.level,category(r));
+     agent.history.push(r);
+     if(s.updated.includes(r.name))agent.updates++;
+     profiles.set(r.name,agent);
+   });
+   out.push({...s,formulas:expr.size,settings:settings.size,learners:learned.size,crossed,accepted,novel,proposed,sims,
+     updates:Object.fromEntries(updates),agents:Array.from(profiles.values(),p=>({...p,history:p.history.slice()}))});
+   orbitRound(s,out.at(-1).agents,memory);
+ });
+ const ticks=data.size/data.wave,done=run.tick*data.wave,limit=data.size*data.budget;
+ const recent=out.slice(-4),pace=recent.length?(out.at(-1).elapsed-(out.at(-5)?.elapsed||0))/recent.length:0;
+ summary={rows,samples,rounds:out,ticks,done,limit,pace,eta:pace*(limit-done)/data.size,current:Math.max(1,Math.ceil(run.tick/ticks)),wave:run.tick?(run.tick-1)%ticks+1:0};
+ summary.charts=chartData(out);
+ setView();
+}
+function setView(){
+ const n=Math.min(state.round||summary.rounds.length,summary.rounds.length);
+ view=summary.rounds[n-1]||{agents:[],learners:0,proposed:0,sims:0,accepted:0,zones:["valley"],updates:{}};
+ view.n=n;
+ view.rows=summary.rows.slice(0,n*data.size);
+ prepareView();
+}
+function timeText(sec){
+ const min=Math.ceil(sec/60);
+ return min>=60?Math.floor(min/60)+"h "+String(min%60).padStart(2,"0")+"m":min+"m";
+}
+function phase(){
+ if(mode!=="watch")return "Snapshot";
+ if(Date.now()/1000-data.updated>210 && !["stopped","interrupted","completed"].includes(data.phase))return "Update delayed";
+ return ({running:"Live",completed:"Completed",detached:"Worker only",interrupted:"Interrupted",stopped:"Stopped",waiting_for_quiet:"Waiting",replaying:"Replaying",starting:"Starting"})[data.phase]||human(data.phase);
+}
+function header(){
+ const s=phase(),live=s==="Live",stamp=new Date(data.updated*1000).toLocaleTimeString("en-GB");
+ $("#header").innerHTML=`<div class="container mast"><button class="mark" data-tab="overview">${mark}Lumina Noctis</button>
+ <nav class="nav" aria-label="Study views">${Object.entries(tabs).map(([k,v])=>`<button data-tab="${k}" ${state.tab===k?'aria-current="page"':""}>${icon(k)}${v}</button>`).join("")}</nav>
+ <div class="actions"><span class="chip ${live?"live":s==="Snapshot"?"static":"idle"}" title="Last read at ${stamp} · Study ${esc(human(data.phase))}"><i class="beacon"></i>${s}</span><span class="num muted">${stamp}</span><i class="sep"></i><button class="iconbox" data-command="help" aria-label="How to read this study">${icon("info",18)}</button></div></div>`;
+}
+const info=(id,label)=>`<button data-command="${id}" class="info" aria-label="${label}">${icon("info",14)}</button>`;
+function heading(){
+ const clock=summary.eta>0 && data.phase==="running" && ["Live","Snapshot"].includes(phase())?`~${timeText(summary.eta)} left`:run.finished?"Run finished":phase();
+ return `<div class="title"><div><h1>${state.tab==="overview"?"Swarm observatory":tabs[state.tab]}</h1><div class="byline">${esc(model)}<i class="dot"></i>${data.size} agents<i class="dot"></i>Dual-LoRA${paperRules()?'<i class="dot"></i>Paper rules':""}<i class="dot"></i>Seed ${data.seed}</div></div>
+ <div class="statusbox"><div class="flex">${icon("time",15)}${clock} ${info("timing","How remaining time is estimated")}</div>
+ <div class="note">${phase()==="Snapshot"?"At capture · ":""}Wave ${summary.wave} of ${summary.ticks} · Tick ${run.tick} of ${data.budget*summary.ticks}</div></div></div>`;
+}
+function spark(vals,color){
+ if(vals.length<2)return "";
+ const points=vals.map((v,i)=>[100*i/(vals.length-1),29-25*v/Math.max(...vals,1)]),d=points.map(v=>v.join(",")).join(" ");
+ return `<span class="mini"><svg viewBox="0 0 100 32"><defs><linearGradient id="sp${color}" x2="0" y2="1"><stop stop-color="${colors[color]}" stop-opacity=".27"/><stop offset="1" stop-color="${colors[color]}" stop-opacity="0"/></linearGradient></defs><polygon points="0,32 ${d} 100,32" fill="url(#sp${color})"/><polyline points="${d}" stroke="${colors[color]}" stroke-width="1.7" fill="none" stroke-linejoin="round"/><circle cx="100" cy="${points.at(-1)[1]}" r="2.5" fill="${colors[color]}"/></svg></span>`;
+}
+function stats(){
+ const r=summary.rounds,last=r.at(-1),tick=summary.current;
+ const items=[
+ ["round","Current round",run.tick?tick:"–","/ "+data.budget,3,`<div class="ticks">${Array.from({length:data.budget},(_,i)=>`<i class="${i<tick&&run.tick?"lit":""}"></i>`).join("")}</div>`],
+ ["decision","Decisions",fmt(summary.done),"/ "+fmt(summary.limit),0,spark([0,...r.map((s,i)=>(i+1)*data.size),summary.done],0)],
+ ["learn","Agents updated",last?.learners||0,"/ "+data.size,1,spark([0,...r.map(s=>s.learners)],1)],
+ ["discovery","Discoveries",last?.accepted||0,"accepted",2,""]];
+ return `<div class="stats">${items.map(([k,label,n,tail,c,art])=>`<div class="stat"><div class="stat-label"><span style="color:${colors[c]}">${icon(k,17)}</span>${label}</div><div class="line"><div class="value"><strong>${n}</strong><span>${tail}</span></div>${art}</div></div>`).join("")}</div>`;
+}
+
+
+function galaxy(){
+ const r=summary.rounds.length,n=view.n;
+ const classified=state.lens!=="milestones"&&hasAnalysis();
+ const grid=state.lens!=="network"&&state.grid;
+ return `<section class="panel map" ${state.full?'id="focus"':""}>
+ ${viewTabs()}<div class="map-area"><div class="hero-title">
+ <div class="flex"><h2>${({milestones:"Swarm map",roles:"Role map",network:"Network"})[state.lens]}</h2>${info(({milestones:"map",roles:"roles",network:"network"})[state.lens],"About this view")}</div>
+ <div class="flex">${mapButtons()}<button aria-label="Toggle expanded map" class="iconbox expand" data-command="expand">${icon(state.full?"close":"expand",17)}</button></div></div>
+ <div id="cosmos" class="${grid?"matrix":""} ${classified?"analysis-sky":""}"><svg id="sky" aria-label="${views[state.lens]} for round ${n}"></svg></div></div>
+ <div class="signals">${motionKey()}</div><div class="legend">${mapLegend()}</div>
+ <div class="playback"><button class="play" aria-label="${state.timer?"Pause":"Play"} round history" data-command="play" ${r<2?"disabled":""}>${icon(state.timer?"pause":"play",14)}</button>
+ <span>Round <b>${n||"—"}</b></span><div class="range"><input type="range" aria-label="Completed round" id="scrub" min="1" max="${r||1}" value="${n||1}" style="--pct:${r>1?pc((n-1)/(r-1)):"0%"}" ${r<2?"disabled":""}></div>
+ <button class="latest flex ${state.round?"":"on"}" data-command="latest">${state.round?icon('arrow',14):'<i class="beacon"></i>'} Latest</button></div></section>`;
+}
+
+function starDefs(palette){
+ return "<defs>"+palette.map((color,k)=>`<radialGradient id="light${k}"><stop stop-color="${color}"/><stop offset=".3" stop-color="${color}" stop-opacity=".46"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`).join("")+"</defs>";
+}
+function orbitSectors(ids,place){
+ const sectors=new Map();
+ for(const i of ids){
+  const role=view.rolesList[i],p=view.agents[i].orbit;
+  const type=!role||role.basis==="default"?4:role.type;
+  const key=type+"-"+(p?.group>1?p.approach:"");
+  if(!sectors.has(key))sectors.set(key,[]);
+  sectors.get(key).push(i);
+ }
+ const gap=sectors.size>1?Math.min(.105,1.2/sectors.size):0;
+ let start=-Math.PI/2;
+ for(const key of [...sectors.keys()].sort()){
+  const members=sectors.get(key);
+  const span=(2*Math.PI-gap*sectors.size)*members.length/ids.length;
+  place(members,start+gap/2,span);
+  start+=span+gap;
+ }
+}
+function orbitBand(points,ids,origin,inner,outer,tracks){
+ if(!ids.length)return;
+ const {cx,cy,rx,ry,tilt}=origin;
+ const lanes=Array.from({length:tracks},()=>[]);
+ orbitSectors(ids,(members,start,span)=>{
+  for(const i of members){
+   const slot=((i+.5)*.61803398875%1)*tracks;
+   lanes[Math.floor(slot)].push({i,jitter:slot%1-.5});
+  }
+  lanes.forEach((lane,k)=>{
+   lane.forEach(({i,jitter},j)=>{
+    const r=inner+(outer-inner)*(k+.5+jitter*.46)/tracks;
+    const a=start+span*(j+.5+.17*Math.sin(k*2.4)+jitter*.16)/lane.length;
+    points[i]={cx,cy,rx,ry,tilt,r,a,x:cx+r*rx*Math.cos(a),y:cy+r*(ry*Math.sin(a)-tilt*Math.cos(a))};
+   });
+   lane.length=0;
+  });
+ });
+ const spacing=Math.min(12,.85*Math.sqrt(Math.PI*rx*ry*(outer**2-inner**2)/ids.length));
+ separateStars(ids.map(i=>points[i]),spacing,inner,outer);
+}
+function separateStars(points,spacing,inner,outer){
+ for(let pass=0;pass<10;pass++){
+  let moved=false;
+  for(let i=0;i<points.length;i++){
+   const p=points[i];
+   for(let j=0;j<i;j++){
+    const q=points[j],dx=p.x-q.x,dy=p.y-q.y;
+    if(Math.abs(dx)>=spacing||Math.abs(dy)>=spacing)continue;
+    const distance=Math.hypot(dx,dy);
+    if(distance>=spacing-.05||!distance)continue;
+    const scale=.52*(spacing-distance)/distance;
+    p.x+=dx*scale;p.y+=dy*scale;q.x-=dx*scale;q.y-=dy*scale;
+    moved=true;
+   }
+  }
+  if(!moved)break;
+  for(const p of points){
+   const x=(p.x-p.cx)/p.rx,y=(p.y-p.cy+x*p.tilt)/p.ry;
+   p.a=Math.atan2(y,x);p.r=Math.max(inner,Math.min(outer,Math.hypot(x,y)));
+   p.x=p.cx+p.rx*p.r*Math.cos(p.a);p.y=p.cy+p.r*(p.ry*Math.sin(p.a)-p.tilt*Math.cos(p.a));
+  }
+ }
+}
+function contributionBands(points,ids,origin){
+ const bands=new Map();
+ for(const i of ids){
+  const n=view.agents[i].orbit?.contributions||0;
+  if(!bands.has(n))bands.set(n,[]);
+  bands.get(n).push(i);
+ }
+ for(const [n,band] of bands){
+  const inner=.41/(1+n),outer=n ? .41/n : 1;
+  const lanes=Math.max(1,Math.min(Math.ceil(Math.sqrt(band.length)/2.7),Math.floor((outer-inner)*origin.ry/10)));
+  orbitBand(points,band,origin,inner,outer,lanes);
+ }
+}
+function roleSky(points,w,h){
+ const big=w>560,gap=big?44:36,cell=(h-66)/2;
+ let backdrop="";
+ roleTypes.forEach((role,k)=>{
+  const ids=view.rolesList.flatMap((r,i)=>r.type===k?[i]:[]);
+  const cx=w*([0,3].includes(k)?.251:.749),cy=60+cell*(k>1?1.5:.5)+gap*.32;
+  const ry=(cell-gap)*.46,rx=w*.195;
+  backdrop+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx*1.35}" ry="${ry*1.45}" fill="url(#light${k})" opacity="${ids.length?.13:.035}"/>
+   <g fill="none" stroke="${role.color}" stroke-width=".75">${[.43,.75,1].map((s,j)=>`<ellipse opacity="${j===2?.32:.16}" cx="${cx}" cy="${cy}" rx="${rx*s}" ry="${ry*s}" stroke-dasharray="${j===1?"2 5":"none"}"/>`).join("")}</g>`;
+  contributionBands(points,ids,{cx,cy,rx,ry,tilt:0});
+  const title=big?role.name:role.short;
+  backdrop+=`<text x="${cx}" y="${cy-cell/2}" font-size="${big?13:12}" font-weight="500" fill="${role.color}" text-anchor="middle">${title} · ${ids.length}</text>`;
+  if(!ids.length)backdrop+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#a9b7ce" font-size="11">No agents</text>`;
+ });
+ return backdrop;
+}
+function networkSky(points,w,h){
+ const {sources,people}=view.graph,authors=new Set(sources);
+ const outer=people.flatMap((_,i)=>authors.has(i)?[]:[i]);
+ const origin={cx:w/2,cy:h/2+24,rx:w*.455,ry:(h-80)*.485,tilt:0};
+ orbitBand(points,outer,origin,.595,1,Math.max(1,Math.ceil(outer.length/70)));
+ orbitBand(points,sources,origin,.16,.51,Math.max(1,Math.ceil(sources.length/25)));
+ const rings=[.34,.58,.8,1].map(r=>`<ellipse cx="${origin.cx}" cy="${origin.cy}" rx="${r*origin.rx}" ry="${r*origin.ry}" stroke="#99b6ed" stroke-width=".7" stroke-opacity=".21" fill="none"/>`).join("");
+ return rings+(sources.length?"":`<text x="${origin.cx}" y="${origin.cy}" font-size="13" text-anchor="middle" fill="#f1f4ff">No links at round ${view.n}</text>`);
+}
+function milestoneSky(points,w,h){
+ const origin={cx:w/2,cy:h*.54,rx:w*.45,ry:(h-92)*.465,tilt:h*.108};
+ contributionBands(points,view.agents.map((_,i)=>i),origin);
+ const {cx,cy,rx,ry,tilt}=origin;
+ return `<g fill="none" transform="translate(${cx} ${cy}) matrix(1 ${-tilt/rx} 0 1 0 0)">${
+  [.21,.41,.51,.61,.71,.81,.91,1].map((r,i)=>`<ellipse rx="${rx*r}" ry="${ry*r}" stroke="${i===1?"#ebc587":"#b0c8ff"}" stroke-width=".85" opacity="${i===1?.42:.19}" ${i%3===0?'stroke-dasharray="3 6"':""}/>`).join("")
+ }</g>`;
+}
+function gridSky(points,w,h){
+ const count=view.agents.length,cols=Math.max(1,Math.ceil(Math.sqrt(count*w/Math.max(1,h-93)))),rows=Math.ceil(count/cols);
+ const sx=(w-45)/cols,sy=(h-90)/rows;
+ view.agents.forEach((_,i)=>{
+  points[i]={x:w/2+(i%cols-(cols-1)/2)*sx,y:63+(Math.floor(i/cols)+.5)*sy};
+ });
+ return Math.min(sx,sy)*.24;
+}
+function skyLinks(network){
+ if(!hasAnalysis())return [];
+ if(!network)return (view.mentors||[]).map(([from,to])=>({from,to,active:true,count:1}));
+ return view.graph.pairs.map(p=>({...p,active:p.rounds.has(view.n)}));
+}
+function linkLines(links){
+ const max=Math.max(1,...links.map(l=>l.count)),dense=links.length>100;
+ return links.map(({active,count},i)=>{
+  const strength=Math.sqrt(count/max),weight=dense?.43+.56*strength:.7+1.1*strength;
+  const color=active?"#70e5d6":"#91bbf4";
+  const opacity=dense?.035+.1*strength:.21+.47*strength;
+  return `<g data-link="${i}" stroke="${color}"><path opacity="${opacity}" stroke-width="${weight}"/>
+   ${active?`<path pathLength="1" class="current" stroke-width="${weight+.7}" stroke-linecap="round" style="animation-delay:${i%7*.012}s"/>`:""}</g>`;
+ }).join("");
+}
+function traceLinks(index){
+ const svg=$("#sky"),frame=svg?._frame;
+ if(!frame||frame.focus===index)return;
+ frame.focus=index;
+ const lit=new Set([index]);
+ svg.querySelectorAll("[data-link]").forEach(line=>{
+  const p=frame.links[+line.dataset.link],selected=p.from===index||p.to===index;
+  if(selected){lit.add(p.from);lit.add(p.to)}
+  line.style.opacity=index==null||selected?"":".04";
+  line.style.stroke=index==null||!selected?"":p.from===index?colors[3]:colors[2];
+  line.firstChild.style.opacity=selected?".85":"";
+  line.classList.toggle("lit",selected);
+ });
+ const approach=view.agents[index]?.orbit?.approach;
+ svg.querySelectorAll("[data-star]").forEach(node=>{
+  const i=+node.dataset.star;
+  if(state.lens==="network")node.style.opacity=index==null||lit.has(i)?"":".25";
+  else node.classList.toggle("similar",!!approach&&view.agents[i].orbit?.approach===approach);
+ });
+}
+function starLabel(name,side){
+ const length=name.length*6.7+12;
+ return `<g pointer-events="none"><path d="M${side*6} -4l${side*12} -16h${side*8}" stroke="#cde3ff" fill="none" opacity=".65"/>
+  <rect x="${side===1?27:-27-length}" y="-31" width="${length}" height="21" rx="6" fill="#081122d9"/>
+  <text class="name" x="${side*33}" y="-17" text-anchor="${side===1?"start":"end"}">${esc(name)}</text></g>`;
+}
+function starBody(i,point,palette,gridSize,labels,flash){
+ const p=view.agents[i],net=state.lens==="network",role=state.lens==="roles",o=p.orbit;
+ const peer=net?view.graph.people[i]:null;
+ const k=net?(peer.given?(peer.received?2:0):peer.received?1:3):role?view.rolesList[i].type:p.level;
+ const c=palette[k],ring=role?roleChanged(i):!net&&view.updated.includes(p.name);
+ const fallback=role&&view.rolesList[i].basis==="default";
+ const reach=Math.log1p(o?.reach||0)/Math.log(Math.max(2,data.size));
+ const base=net?(peer.given?3.6:peer.received?2.5:1.5):role?(roleCount(k)>95?1.65:roleCount(k)>32?2.35:3.4):2.25+k*.26;
+ const size=gridSize||base+reach*1.85;
+ const glow=size*(gridSize?2.3:3.75)+reach*11;
+ const star=`<path d="M0 -10L1 -1L10 0L1 1L0 10L-1 1L-10 0L-1 -1Z" fill="${c}" opacity=".9"/>`;
+ const burst=o?.burst?`<g fill="none" stroke="#ffe391" pointer-events="none"><circle r="${size+5}" stroke-width="1.6"/>
+   ${flash?'<g class="flash"><circle r="22"/><path d="M-34 0h68M0 -34v68M-19 -19l38 38M19 -19l-38 38" stroke-width="2"/></g>':""}</g>`:"";
+ return `<g data-star="${i}" transform="translate(${point.x} ${point.y})">
+ <g pointer-events="none"><circle r="${glow}" fill="url(#light${k})" opacity="${(fallback||net&&k===3?.15:.5)+.5*reach}"/>
+ ${!gridSize&&(o?.burst||reach>.4||(!net&&!role&&k>=2))?star:""}</g>
+ <circle class="rim ${ring?"wave":""}" r="${size+3}" stroke="${ring?"#fff":net&&peer.given?c:"transparent"}" fill="transparent"/>
+ <circle r="${size}" stroke="${c}" stroke-width="1.2" fill="${fallback?"#161828":c}"/>
+ ${fallback?"":`<circle r="${size*.56}" fill="#fff" opacity="${.7+.3*reach}"/>`}
+ ${burst}${labels.has(i)?starLabel(p.name,point.x>point.cx?1:-1):""}</g>`;
+}
+function moveSky(svg,points,links,previous,animate){
+ const stars=svg.querySelectorAll("[data-star]"),lines=svg.querySelectorAll("[data-link]");
+ const frame=svg._frame={points,links,round:view.n,focus:null};
+ const start=performance.now();
+ function step(now){
+  if(svg._frame!==frame||!svg.isConnected)return;
+  const t=animate?Math.min(1,Math.max(0,(now-start)/620)):1,ease=t*t*(3-2*t);
+  frame.points=t===1?points:points.map((p,i)=>{
+   const old=previous.points[i];
+   if(p.cx===old.cx&&p.cy===old.cy&&p.r!=null){
+    const delta=Math.atan2(Math.sin(p.a-old.a),Math.cos(p.a-old.a));
+    const a=old.a+delta*ease,r=old.r+(p.r-old.r)*ease;
+    return {...p,a,r,x:p.cx+r*p.rx*Math.cos(a),y:p.cy+r*(p.ry*Math.sin(a)-p.tilt*Math.cos(a))};
+   }
+   return {...p,x:old.x+(p.x-old.x)*ease,y:old.y+(p.y-old.y)*ease};
+  });
+  if(animate)stars.forEach(star=>{
+   const {x,y}=frame.points[+star.dataset.star];
+   star.setAttribute("transform",`translate(${x} ${y})`);
+  });
+  lines.forEach((line,i)=>{
+   const {from,to}=links[i],{x,y}=frame.points[from],{x:u,y:v}=frame.points[to];
+   const path=`M${x} ${y} Q${(x+u)*.5+.09*(v-y)} ${(y+v)*.5-.09*(u-x)} ${u} ${v}`;
+   for(const segment of line.children)segment.setAttribute("d",path);
+  });
+  if(t<1)requestAnimationFrame(step);
+ }
+ step(start);
+}
+function drawStars(previous=$("#sky")?._frame){
+ const svg=$("#sky");
+ if(!svg)return;
+ if(state.lens!=="milestones"&&!hasAnalysis()){
+   svg.innerHTML=`<text x="50%" y="50%" fill="#e7ecff" font-size="14" text-anchor="middle">${run.issue?"Analysis unavailable":"Waiting for the first complete round"}</text>`;
+   return;
+ }
+ if(!view.n)return;
+ const {width:w,height:h}=svg.getBoundingClientRect();
+ if(w<120||h<120)return;
+ const net=state.lens==="network",role=state.lens==="roles",grid=!net&&state.grid;
+ const palette=net?[colors[3],colors[2],colors[1],"#60718d"]:role?roleTypes.map(r=>r.color):colors;
+ const points=[],gridSize=grid?gridSky(points,w,h):0;
+ const backdrop=grid?"":net?networkSky(points,w,h):role?roleSky(points,w,h):milestoneSky(points,w,h);
+ const links=skyLinks(net),labels=new Set();
+ if(!grid&&!role&&w>500){
+  for(const side of [-1,1]){
+   const candidates=points.map((p,i)=>i).filter(i=>{
+    const p=points[i];
+    return (p.x-p.cx)*side>8&&p.x>136&&p.x<w-136&&p.y>93&&(net?view.graph.people[i].given:view.agents[i].orbit?.reach);
+   });
+   candidates.sort((a,b)=>view.agents[b].orbit.reach-view.agents[a].orbit.reach);
+   if(candidates.length)labels.add(candidates[0]);
+  }
+ }
+ if(previous?.round===0&&!grid){
+  previous.points=points.map((p,i)=>{
+   const a=i*2.399963,r=.58+.4*((i+.5)*.61803398875%1);
+   return {...p,a,r,x:p.cx+r*p.rx*Math.cos(a),y:p.cy+r*(p.ry*Math.sin(a)-p.tilt*Math.cos(a))};
+  });
+ }
+ const changed=previous?.round!==view.n;
+ const animate=changed&&!grid&&previous?.points?.length===points.length&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const order=points.map((_,i)=>i).sort((a,b)=>Number(labels.has(a))-Number(labels.has(b)));
+ svg.innerHTML=starDefs(palette)+backdrop+
+   `<g class="${links.length>100?"dense":""}" fill="none" pointer-events="none">${linkLines(links)}</g>`+
+   order.map(i=>starBody(i,points[i],palette,gridSize,labels,changed)).join("");
+ for(const text of svg.querySelectorAll(":scope > text")){
+  text.classList.add("captions");
+  svg.append(text);
+ }
+ moveSky(svg,points,links,previous,animate);
+}
+const stage=()=>Math.min(3,view.zones.length-1);
+function scene(idx){
+ const s=stages[idx];
+ return `<button class="scene" style="--shift:${[0,197,247,315][idx]}deg" data-command="frontier">
+ <span class="line" style="width:100%"><span class="eyebrow">${icon("mountain",17)} Frontier ${String(idx+1).padStart(2,"0")} / 04</span><span class="arrow">${icon("diag",15)}</span></span>
+ <span><span style="display:block;font:400 34px/1.14 var(--serif);letter-spacing:-.025em">${s[0]}</span><span style="display:block;font-size:13px;color:#e5e7f1;margin-top:6px">${s[1]}</span></span></button>`;
+}
+function frontier(){
+ const n=view.proposed,checked=view.checks?.proposal.checks||0;
+ const trials=view.rows.filter(r=>r.choice.action==="propose_composition"&&r.pde);
+ const accepted=trials.filter(r=>r.status==="breakthrough_accepted").length;
+ const flow=[["Proposals",n,0],["Lean checks",checked,1],["Simulations",trials.length,2],["Accepted",accepted,3]];
+ return `<section class="panel front">${scene(stage())}<div class="pipeline">
+ <div class="line"><h2>Verification</h2><span class="small">Through R${view.n}</span></div>
+ ${flow.map(([key,count,c])=>`<div class="pipe-row"><span>${key}</span><div class="bar"><span style="width:${pc(count/Math.max(n,1))};--c:${colors[c]}"></span></div><b>${fmt(count)}</b></div>`).join("")}
+ <div class="note">Direct proposals only. ${view.checks?.repair.checks||0} proof repair checks tracked separately.</div></div></section>`;
+}
+function chartData(rounds){
+ const charts={
+  learn:{title:"Learning",labels:["Agents updated","Mentor transfers"],series:[rounds.map(s=>s.learners),rounds.map(s=>s.crossed)]},
+  explore:{title:"Search diversity",labels:["Distinct formulas","Distinct settings"],series:[rounds.map(s=>s.formulas),rounds.map(s=>s.settings)]},
+  checks:{title:"Verification",labels:["Proposal checks","Repair checks"],series:[rounds.map(s=>s.checks.proposal.checks),rounds.map(s=>s.checks.repair.checks)]}
+ };
+ if(!run.issue&&rounds.at(-1)?.roles){
+  charts.roles={title:"Role history",labels:roleTypes.map(r=>r.short),series:roleTypes.map((_,k)=>rounds.map(s=>s.roles.filter(b=>basisRole[b]===k).length))};
+  charts.connections={title:"Network growth",labels:["Reference pairs","Mentor pairs"],series:["references","mentors"].map(type=>{
+   const pairs=new Set();
+   return rounds.map(s=>{for(const [a,b] of s[type]||[])pairs.add(a+"-"+b);return pairs.size});
+  })};
+ }
+ if(data.paper?.rounds?.length)charts.paper={title:paperRules()?"Novel discoveries":data.size===256?"Discovery milestones":"Discoveries by round",labels:["Paper · Gemma","Local · "+(data.model==="gemma"?"Gemma":"Qwen")],series:[data.paper.rounds.map(s=>s.discoveries),rounds.map(s=>paperRules()?s.novel:s.accepted)]};
+ return charts;
+}
+function chartColor(key,i){
+ return key==="roles"?roleTypes[i].color:i?colors[3]:colors[0];
+}
+function charts(){
+ return `<div class="plots">${Object.entries(summary.charts).map(([key,{title}])=>`
+ <section class="panel" data-chart="${key}">
+  <div class="head line"><div class="flex"><h2>${title}</h2>${info("chart","Chart definitions")}</div><small></small></div>
+  <div class="chartkey"></div><div class="chart"><svg role="img"></svg></div>
+ </section>`).join("")}</div>`;
+}
+function drawPlots(){
+ document.querySelectorAll("[data-chart]").forEach(card=>{
+  const key=card.dataset.chart,{labels,series}=summary.charts[key];
+  card.querySelector("small").textContent=view.n?"Round "+view.n:"";
+  card.querySelector(".chartkey").innerHTML=labels.map((label,i)=>{
+   const value=series[i][view.n-1];
+   return keyDot(chartColor(key,i),label,value==null?"—":fmt(value));
+  }).join("");
+  drawPlot(card.querySelector("svg[role=img]"),key);
+ });
+}
+function drawPlot(node,key){
+ const w=node.clientWidth,H=node.clientHeight;
+ if(w<60||!H)return;
+ const {title,labels,series}=summary.charts[key],n=Math.max(...series.map(s=>s.length)),max=Math.max(2,...series.flat());
+ const l=max>=1000?39:32,r=w-16,u=18,b=H-26;
+ const step=max<8?1:max<40?2:max<120?10:20,divs=max<=3?max:4;
+ const ceiling=Math.ceil(max/(step*divs))*step*divs;
+ const X=i=>l+(r-l)*i/Math.max(1,n-1),Y=v=>b-v/ceiling*(b-u);
+ let body="";
+ for(let i=0;i<=divs;i++){
+   const val=ceiling*i/divs,y=Y(val);
+   body+=`<path d="M${l} ${y}H${r}" stroke="#2a3447" stroke-dasharray="3 4"/><text x="${l-10}" y="${y+4}" text-anchor="end">${val}</text>`;
+ }
+ const skip=Math.max(1,Math.ceil(n/((w-50)/40)));
+ for(let i=0;i<n;i++)if(i===n-1||(i%skip===0&&i<=n-1-skip))body+=`<text x="${X(i)}" y="${b+20}" text-anchor="middle">R${i+1}</text>`;
+ if(n>0&&view.n)body+=`<path d="M${X(view.n-1)} ${u}V${b}" stroke="#6684a6" stroke-dasharray="4 4"/>`;
+ series.forEach((values,i)=>{
+   if(!values.length)return;
+   const c=chartColor(key,i),p=values.map((v,j)=>[X(j),Y(v)]),fill="area-"+key+"-"+i;
+   const path=p.map(([x,y],j)=>j&&["paper","roles"].includes(key)?`H${x}V${y}`:`${j?"L":"M"}${x} ${y}`).join("");
+   body+=`<defs><linearGradient id="${fill}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".23"/><stop offset="1" stop-color="${c}" stop-opacity=".01"/></linearGradient></defs>
+   <path d="${path}V${b}H${l}Z" fill="url(#${fill})"/><path d="${path}" stroke="${c}" fill="none" stroke-width="2.1" stroke-linejoin="round"/>`;
+   p.forEach(([x,y],j)=>{if(j===values.length-1||view.n===j+1||n<17)body+=`<circle cx="${x}" cy="${y}" r="${view.n===j+1?4:2.5}" fill="${c}" stroke="#101725" stroke-width="1.5"/>`});
+ });
+ for(let i=0;i<n;i++)body+=`<rect x="${(X(i-1)+X(i))/2}" y="0" height="${H}" width="${X(1)-l}" fill="transparent" data-round="${i+1}" style="cursor:crosshair"/>`;
+ node.setAttribute("viewBox",`0 0 ${w} ${H}`);
+ node.setAttribute("aria-label",title+". "+labels.map((label,i)=>label+" by round "+series[i].join(", ")).join(". "));
+ node.innerHTML=`<g fill="#94a4be" font-size="11">${body}</g>`;
+}
+function eventRow(r){
+ const c=r.choice,s=category(r),idx=r.index,sample=idx>=summary.rows.length;
+ return `<button class="event" data-event="${idx}">
+ <span class="badge" style="--c:${colors[s]}">${icon(kind[c.action]||"decision",17)}</span><span class="grow">
+ <span class="event-title">${esc(r.name)} <span class="muted" style="font-weight:400"> · ${esc(labels[c.action]||"Response")}</span></span>
+ <span class="event-sub">${esc(outcome(r.status))}${sample?" · Sample":""}</span></span><span class="num dim">T${r.tick}</span>${icon("diag",13)}</button>`;
+}
+function feed(){
+ const rows=state.round?view.rows:[...view.rows,...summary.samples];
+ const shown=[...rows].reverse().filter((r,i,a)=>!i||a[i-1].tick!==r.tick).slice(0,4);
+ return `<section class="panel activity"><div class="head line"><h2>${state.round?"Round "+view.n:"Recent"} activity</h2><span class="small">Wave samples</span></div><div class="feed">${shown.map(eventRow).join("")||'<p class="message">Waiting for the first wave</p>'}</div></section>`;
+}
+const explorer={checkpoint:null,first:0,second:0,pinned:false,timer:null};
+const projectionNames=["Q","K","V","Out","Gate","Up","Down"];
+function figureTools(kind){
+ const isTree=kind==="tree",label=isTree?"adapter":"exchange agent",id=isTree?"leaf-position":"peer-position";
+ return `<div class="tree-tools">
+  <button data-${kind}="tour" aria-pressed="false">${icon("play",13)}Tour</button>
+  <button data-${kind}="previous" class="step" aria-label="Previous ${label}"><span style="transform:rotate(180deg)">${icon("arrow")}</span></button>
+  <input id="${id}" type="range" min="1" aria-label="${isTree?"Adapter in tree order":"Exchange agent or connected peer"}">
+  <button data-${kind}="next" class="step" aria-label="Next ${label}">${icon("arrow")}</button>
+  <output for="${id}"></output>
+  <button data-${kind}="pin" aria-pressed="false">${icon("pin",14)}Pin A</button>
+ </div><p class="tree-hint"></p>`;
+}
+function updateTools(card,control,order,target,hint){
+ const pos=order.indexOf(target),slider=card.querySelector("input");
+ const tour=card.querySelector(".tree-tools button"),pin=card.querySelector(".tree-tools button:last-child");
+ tour.setAttribute("aria-pressed",!!control.timer);
+ tour.innerHTML=control.timer?icon("pause",13)+"Pause":icon("play",13)+"Tour";
+ slider.max=Math.max(1,order.length);slider.value=pos+1;
+ slider.style.setProperty("--pct",pc(Math.max(0,pos)/Math.max(1,order.length-1)));
+ slider.setAttribute("aria-valuetext",view.agents[target]?.name||"No agents");
+ card.querySelector("output").textContent=(pos+1)+" / "+order.length;
+ pin.setAttribute("aria-pressed",control.pinned);
+ pin.innerHTML=icon("pin",14)+(control.pinned?"Unpin":"Pin A");
+ card.querySelector(".tree-hint").textContent=hint;
+}
+function pairHeading(){
+ const agent=letter=>`<button data-agent="${letter}"><i>${letter}</i><span><b></b><small></small></span></button>`;
+ return `<div class="pair-head">${agent("A")}<div class="pair-distance"><b></b><small>Distance</small></div>${agent("B")}</div>`;
+}
+function pairAgent(card,frame,i,j){
+ const button=card.querySelectorAll("[data-agent]")[j],name=frame.agents[i]?.name;
+ button.disabled=!name;
+ button.dataset.person=i;
+ button.querySelector("b").textContent=name||"—";
+ button.querySelector("small").textContent=name?roleTypes[basisRole[frame.roles[i]]].short:"";
+ button.setAttribute("aria-label",name?"Open "+name+" history":"No agent");
+}
+function projectionNote(tree){
+ if(!tree)return "";
+ const {projections,stride}=tree;
+ if(stride===1)return `The tree compares all ${projections} projections in the final block.`;
+ return `The tree samples ${projections} of ${data.projections} adapted projections, from 1 to ${1+(projections-1)*stride} in steps of ${stride}.`;
+}
+function pairDetails(){
+ const sampled=run.tree.stride>1;
+ const labels=sampled?Array(run.tree.projections).fill(""):projectionNames;
+ return `<div class="comparison">${pairHeading()}
+  ${run.tree.profiles?`<div class="projection-title"><span>Share of squared adapter norm (%)</span><span>Smaller distance means closer profiles</span></div>
+  <div class="projections${sampled?" sampled":""}">${labels.map(name=>`<div class="projection"><div><i></i><i></i></div>${name}<span></span><span></span></div>`).join("")}</div>`:""}
+ </div>`;
+}
+function treeOrder(){
+ return explorer.pinned?run.tree.order.filter(id=>id!==explorer.first):run.tree.order;
+}
+function nearestLeaf(id){
+ return run.tree.active.indexOf(run.tree.nearest[id]);
+}
+function showPair(preview=null){
+ const card=$(".adapter");
+ if(!card)return;
+ const {first,second,pinned,nodes}=explorer,tree=run.tree,frame=summary.rounds[tree.round-1];
+ const a=pinned?first:preview??first;
+ const b=pinned?(preview===null||preview===a?second:preview):nearestLeaf(a);
+ const hint=explorer.timer?
+  `Touring ${pinned?"matches for A":"the tree"} at round ${tree.round}. Select a leaf to stop.`:
+  pinned?"A is pinned. Choose B on the ring or with the slider.":"Select a leaf for its nearest match. Pin A to choose B.";
+ updateTools(card,explorer,treeOrder().map(i=>tree.active[i]),tree.active[pinned?b:a],hint);
+ const overlay=card.querySelector(".lit-route"),key=a+"-"+b;
+ if(overlay.dataset.pair===key)return;
+ overlay.dataset.pair=key;
+ card.querySelectorAll(".picked").forEach(el=>el.classList.remove("picked"));
+ const path=steps=>steps.length?"M"+steps[0].start+steps.map(step=>step.d).join(""):"";
+ const route=nodes[a].route,other=nodes[b].route;
+ let fork=0;
+ while(fork<route.length&&route[fork]===other[fork])fork++;
+ const common=fork?`<path class="trace" style="color:#b1c7df;opacity:.7" d="${path(route.slice(0,fork))}"/>`:"";
+ const traces=[a,b].map((leaf,j)=>{
+  const i=tree.active[leaf],letter=j?"B":"A";
+  pairAgent(card,frame,i,j);
+  card.querySelector('[data-leaf="'+leaf+'"]').classList.add("picked");
+  const node=nodes[leaf],color=j?"var(--b)":"var(--a)";
+  const radius=j?193:213;
+  const x=240+radius*Math.cos(node.a),y=222+radius*Math.sin(node.a);
+  return `<g style="color:${color}"><path class="trace sweep" d="${path(node.route.slice(fork))}" pathLength="1"/>
+    <g class="pair-marker" transform="translate(${x} ${y})"><circle r="10" stroke="#071120" stroke-width="2" fill="currentColor"/>
+    <text y="4" text-anchor="middle" class="tag-letter">${letter}</text></g></g>`;
+ });
+ overlay.innerHTML=common+traces.join("");
+ if(!tree.profiles){
+  card.querySelector(".pair-distance b").textContent="—";
+  return;
+ }
+ const u=tree.profiles[a],v=tree.profiles[b];
+ const distance=Math.hypot(...u.map((x,i)=>x-v[i]))/Math.SQRT2;
+ card.querySelector(".pair-distance b").textContent=distance.toFixed(5);
+ card.querySelectorAll(".projection").forEach((column,k)=>{
+  if(tree.stride>1)column.title=`Projection ${1+tree.stride*k} · A ${(u[k]**2*100).toFixed(2)}% · B ${(v[k]**2*100).toFixed(2)}%`;
+  [u,v].forEach((p,j)=>{
+   const share=p[k]**2;
+   column.querySelectorAll("i")[j].style.height=pc(share/explorer.scale);
+   column.querySelectorAll("span")[j].textContent=(share*100).toFixed(2);
+  });
+ });
+}
+function chooseLeaf(id){
+ if(explorer.pinned){
+  if(id!==explorer.first)explorer.second=id;
+ }else explorer.first=id;
+ showPair();
+}
+function stepLeaf(delta){
+ const order=treeOrder(),i=order.indexOf(explorer.pinned?explorer.second:explorer.first);
+ chooseLeaf(order[(i+delta+order.length)%order.length]);
+}
+function stopTour(){
+ if(explorer.timer){clearInterval(explorer.timer);explorer.timer=null;showPair()}
+ if(exchange.timer){clearInterval(exchange.timer);exchange.timer=null;showExchange()}
+}
+function treeAction(command,leaf){
+ const touring=explorer.timer;
+ stopTour();stopPlay();tipOff();
+ if(leaf!==undefined)return chooseLeaf(+leaf);
+ if(command==="tour"){
+  if(touring)return;
+  explorer.timer=setInterval(()=>stepLeaf(1),2600);
+  stepLeaf(1);
+ }else if(command==="pin"){
+  explorer.pinned=!explorer.pinned;
+  explorer.second=nearestLeaf(explorer.first);
+  showPair();
+ }else stepLeaf(command==="previous"?-1:1);
+}
+function figurePanel(title,infoKey,round,subtitle,drawing,legend,caption){
+ const adapter=infoKey==="weights";
+ return `<section class="panel figure ${adapter?"adapter":"exchange"}"><div class="head line"><div class="flex"><h2>${title}</h2>${info(infoKey,"About "+title)}</div>
+ <small>${round}</small></div><div class="eyebrow">${subtitle}</div>
+ ${figureTools(adapter?"tree":"exchange")}
+ <svg class="drawing" viewBox="0 0 500 446" aria-label="${title}">${drawing}</svg>
+ <div class="figure-key">${legend}</div>${adapter?pairDetails():`<div class="comparison">${pairHeading()}<div class="flow-details"></div></div>`}<p class="note">${caption}</p></section>`;
+}
+function weightFigure(tree){
+ const frame=summary.rounds[tree.round-1],ids=tree.active,n=ids.length;
+ const checkpoint=tree.round+"-"+ids.join(",");
+ if(explorer.checkpoint!==checkpoint){
+  clearInterval(explorer.timer);explorer.timer=null;
+  explorer.checkpoint=checkpoint;explorer.first=tree.order[0];explorer.pinned=false;
+ }
+ if(tree.profiles)explorer.scale=Math.max(...tree.profiles.flat())**2;
+ const roles=ids.map(i=>basisRole[frame.roles[i]]),frequencies=roleTypes.map((_,k)=>roles.filter(r=>r===k).length);
+ const matches=tree.nearest.filter((id,i)=>basisRole[frame.roles[id]]===roles[i]).length;
+ const chance=frequencies.reduce((sum,c)=>sum+c*(c-1),0)/(n*(n-1));
+ const scores=ids.map(i=>Math.max(0,frame.proxy[i])).sort((a,b)=>a-b);
+ const cuts=[.25,.5,.75].map(q=>{
+  const p=(n-1)*q,f=Math.floor(p);
+  return scores[f]+(p-f)*(scores[f+1]-scores[f]);
+ });
+ const half=Math.min(.11,.46*1.8*Math.PI/(n-1)),max=Math.max(...tree.sister,1e-12);
+ const point=(angle,r)=>[240+Math.cos(angle)*r,222+Math.sin(angle)*r].join(" ");
+ const arc=(a,b,r)=>`M${point(a,r)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${point(b,r)}`;
+ const nodes=[];
+ let leaves="",branches="";
+ tree.order.forEach((id,k)=>{
+  const i=ids[id],a=Math.PI*(.1+1.8*k/(n-1)),r=roles[id],color=roleTypes[r].color;
+  const tier=cuts.filter(c=>frame.proxy[i]>c).length;
+  nodes[id]={a,role:r,height:0,r:152};
+  const hub=frame.agents[i].orbit.contributions;
+  leaves+=`<g data-star="${i}" data-leaf="${id}" data-neighbor="${tree.nearest[id]}" data-tier="${tier+1}" fill="none">
+   <path d="M${point(a,178)}L${point(a,181+tree.sister[id]/max*25)}" stroke="#a4b6cd" stroke-width="1.1"/>
+   <path d="${arc(a-half,a+half,159)}" stroke="${["#394861","#667b9c","#a7bbd6","#e5f0fd"][tier]}" stroke-width="10"/>
+   <path d="${arc(a-half,a+half,171)}" stroke="${color}" stroke-width="12"/>
+   ${hub?`<rect x="-4" y="-4" width="8" height="8" transform="translate(${point(a,213)}) rotate(45)" fill="${color}" stroke="#edf4fc"/>`:""}
+   <path d="${arc(a-half,a+half,158)}" stroke="transparent" stroke-width="84"/></g>`;
+ });
+ for(const [l,r] of tree.branches){
+  const left=nodes[l],right=nodes[r];
+  nodes.push({a:(left.a+right.a)/2,height:1+Math.max(left.height,right.height),role:left.role===right.role?left.role:null,left,right});
+ }
+ const root=nodes.at(-1);
+ root.r=30;root.route=[];
+ for(let i=nodes.length-1;i>=n;i--){
+  const parent=nodes[i],{left,right,r}=parent;
+  const color=roleTypes[parent.role]?.color||"#7b93ac";
+  branches+=`<path d="${arc(left.a,right.a,r)}" stroke="${color}"/>`;
+  for(const child of [left,right]){
+   child.r??=r+(152-r)/(child.height+1.05);
+   const d=`A${r} ${r} 0 0 ${child.a>parent.a?1:0} ${point(child.a,r)}L${point(child.a,child.r)}`;
+   child.route=parent.route.concat({start:point(parent.a,r),d});
+   branches+=`<path d="M${point(child.a,r)}L${point(child.a,child.r)}" stroke="${roleTypes[child.role]?.color||color}"/>`;
+  }
+ }
+ explorer.nodes=nodes;
+ const drawing=`<g class="tree-lines" fill="none" stroke-width="1.6" stroke-linecap="round">${branches}<path d="M240 222L${point(root.a,30)}" stroke="#849bb8"/></g>${leaves}
+ <circle cx="240" cy="222" r="23" fill="#1a2b43" stroke="#415675"/>
+ <text x="240" y="222" text-anchor="middle" class="strong">${n}</text><text x="240" y="235" text-anchor="middle" style="font-size:10px">active</text>
+ <path d="M${point(.1*Math.PI,158)}L409 237H416 M${point(.1*Math.PI,171)}L425 260H431" fill="none" stroke="#8296b1"/>
+ <text x="421" y="241">Draft tier</text><text x="436" y="264">Role</text><g class="lit-route"></g>`;
+ const legend=roleTypes.map((r,k)=>keyDot(r.color,r.short,frequencies[k])).join("");
+ return figurePanel("Adapter similarity","weights","Checkpoint · R"+tree.round,
+  `${n} active · ${data.size-n} inactive · ${tree.projections} ${tree.stride>1?"sampled ":""}projections`,drawing,legend,
+  `<b>${matches} of ${n} agents share their nearest neighbor’s role (${pc(matches/n)}).</b> The expected match rate after shuffling roles is ${pc(chance)}. ${projectionNote(tree)}`);
+}
+const exchange={type:"all",a:null,b:null,pinned:false,timer:null};
+const linkColors={references:"#9ebae5",mentors:"#72ebd2",lineage:"#ffcb79"};
+function indexExchange(){
+ const graph=view.exchange,peers=view.agents.map(()=>new Map());
+ for(const edge of graph.edges){
+  if(exchange.type!=="all"&&edge.type!==exchange.type)continue;
+  for(const [i,j] of [[edge.from,edge.to],[edge.to,edge.from]]){
+   const entry=peers[i].get(j)||{count:0,edges:[]};
+   entry.count+=edge.count;entry.edges.push(edge);
+   peers[i].set(j,entry);
+  }
+ }
+ graph.peers=peers;
+ graph.agents=peers.flatMap((list,i)=>list.size||exchange.type==="all"?[i]:[]);
+ graph.partners=peers.map(list=>[...list.keys()].sort((a,b)=>list.get(b).count-list.get(a).count||a-b));
+ if(!exchange.pinned&&!graph.agents.includes(exchange.a))exchange.a=graph.agents[0]??null;
+ const choices=graph.partners[exchange.a]||[];
+ if(!exchange.pinned||!choices.includes(exchange.b))exchange.b=choices[0]??null;
+ graph.order=exchange.pinned?choices:graph.agents;
+ if(graph.order.length<2){clearInterval(exchange.timer);exchange.timer=null}
+}
+function exchangeDetails(edges,a){
+ const totals={},rows=[0,1].map(()=>Array.from({length:view.n},()=>[]));
+ for(const {from,type,count,rounds} of edges){
+  totals[type]=(totals[type]||0)+count;
+  for(const [round,n] of rounds)for(let k=0;k<n;k++)rows[Number(from!==a)][round-1].push(type);
+ }
+ const peak=Math.max(1,...rows.flat().map(cell=>cell.length));
+ const key=Object.keys(linkTypes).filter(t=>exchange.type==="all"||exchange.type===t)
+  .map(t=>keyDot(linkColors[t],linkTypes[t],totals[t]||0)).join("");
+ const strips=rows.map((row,i)=>{
+  const direction=i?"B → A":"A → B";
+  const cells=row.map((events,j)=>{
+   const description=events.map(t=>linkTypes[t]).join(", ")||"No events";
+   return `<span class="flow-cell" title="R${j+1} · ${direction} · ${description}">${events.map(t=>`<i style="--c:${linkColors[t]};height:${100/peak}%"></i>`).join("")}</span>`;
+  });
+  return `<span style="color:var(--${i?"b":"a"})">${direction}</span>${cells.join("")}<strong>${fmt(row.flat().length)}</strong>`;
+ }).join("");
+ const step=Math.ceil(view.n/5);
+ const axis=rows[0].map((_,i)=>`<small>${i===view.n-1||i%step===0&&i+step<view.n?"R"+(i+1):""}</small>`).join("");
+ return `<div class="line">${key}</div><div class="flow-rows" style="--rounds:${view.n}">${strips}<span></span>${axis}</div>`;
+}
+function showExchange(preview=null){
+ const card=$(".exchange");
+ if(!card||!view.exchange)return;
+ const graph=view.exchange,{peers,partners,agents,order,edges,points}=graph;
+ const {pinned,type,timer}=exchange;
+ const a=!pinned&&agents.includes(preview)?preview:exchange.a;
+ const b=pinned?(order.includes(preview)?preview:exchange.b):partners[a]?.[0]??null;
+ const pair=peers[a]?.get(b);
+ const hint=!pair?"No connected peer for this selection.":timer?"Touring "+(pinned?"peers of A":"agents")+" through round "+view.n+".":
+  pinned?`A is pinned. Choose B from ${order.length} connected peer${order.length===1?"":"s"}.`:"Select an agent for its most frequent peer. Pin A to explore others.";
+ updateTools(card,exchange,order,pinned?b:a,hint);
+ for(const el of card.querySelectorAll(".tree-tools button, .tree-tools input")){
+  el.disabled=el.dataset.exchange==="pin"?!pinned&&!pair:order.length<2;
+ }
+ for(const el of card.querySelectorAll("[data-layer]"))el.setAttribute("aria-pressed",el.dataset.layer===type);
+ pairAgent(card,view,a,0);pairAgent(card,view,b,1);
+ card.querySelector(".pair-distance b").textContent=fmt(pair?.count||0);
+ card.querySelector(".pair-distance small").textContent=pair?.count===1?"Event":"Events";
+ const details=card.querySelector(".flow-details");
+ details.innerHTML=pair?exchangeDetails(pair.edges,a):`<p class="message">No ${type==="all"?"exchanges":linkTypes[type].toLowerCase()+" links"}${a===null?"":" for "+esc(view.agents[a].name)} through round ${view.n}.</p>`;
+ const paths=card.querySelectorAll(".edges path");
+ paths.forEach((line,i)=>{
+  const edge=edges[i],visible=type==="all"||type===edge.type;
+  const incident=edge.from===a||edge.to===a;
+  line.style.display=visible?"":"none";
+  line.style.opacity=!visible?"":incident?(peers[a].size>40?".18":".7"):preview!==null||pinned?".035":"";
+ });
+ card.querySelectorAll("[data-peer]").forEach(node=>{
+  const i=+node.dataset.peer;
+  node.classList.toggle("unavailable",pinned?!peers[a]?.has(i):type!=="all"&&!peers[i].size);
+  node.style.opacity=i===a||i===b||peers[a]?.has(i)?"1":pinned||preview!==null?".25":peers[i].size?".85":".4";
+ });
+ card.querySelector(".routes").innerHTML=(pair?.edges||[]).map(edge=>{
+  const {d,mx,my}=edge,color=linkColors[edge.type];
+  const start=points[edge.from],end=points[edge.to],dx=end.x-start.x,dy=end.y-start.y;
+  const marker=Math.hypot(dx,dy)<32?"":`<path transform="translate(${mx} ${my}) rotate(${Math.atan2(dy,dx)*180/Math.PI})" d="M-5 -5L6 0L-5 5Z" fill="${color}" stroke="#0a1120"/>`;
+  return `<path d="${d}" stroke="${color}" stroke-width="2.5"/>${marker}<path class="flow-pulse" pathLength="1" d="${d}" stroke="white" stroke-width="4" stroke-linecap="round"/>`;
+ }).join("");
+ card.querySelector(".flow-tags").innerHTML=[a,b].map((id,j)=>{
+  if(id===null)return "";
+  const {x,y,cy}=points[id],c=j?"var(--b)":"var(--a)";
+  const other=points[j?a:b];
+  const above=other&&Math.abs(other.x-x)<22?y<other.y:y<cy;
+  const dy=y<65?20:y>382?-20:above?-20:20;
+  return `<g transform="translate(${x} ${y})" class="pair-marker"><circle r="9" fill="none" stroke="${c}" stroke-width="2"/>
+   <circle cy="${dy}" r="9" fill="${c}" stroke="#091325" stroke-width="1.5"/>
+   <text class="flow-letter" text-anchor="middle" y="${dy+4}">${j?"B":"A"}</text></g>`;
+ }).join("");
+}
+function chooseExchange(id){
+ if(exchange.pinned){
+  if(!view.exchange.order.includes(id))return;
+  exchange.b=id;
+ }else{
+  if(!view.exchange.agents.includes(id))return;
+  exchange.a=id;
+  exchange.b=view.exchange.partners[id][0]??null;
+ }
+ showExchange();
+}
+function stepExchange(delta){
+ const order=view.exchange.order;
+ if(order.length<2)return;
+ const i=order.indexOf(exchange.pinned?exchange.b:exchange.a);
+ chooseExchange(order[(i+delta+order.length)%order.length]);
+}
+function exchangeAction(ds){
+ const touring=exchange.timer;
+ stopTour();stopPlay();tipOff();
+ if(ds.peer!==undefined)return chooseExchange(+ds.peer);
+ if(ds.layer!==undefined||ds.exchange==="pin"){
+  if(ds.layer!==undefined)exchange.type=ds.layer;
+  else exchange.pinned=!exchange.pinned;
+  indexExchange();showExchange();
+ }else if(ds.exchange==="tour"){
+  if(touring)return;
+  exchange.timer=setInterval(()=>stepExchange(1),2600);
+  stepExchange(1);
+ }else stepExchange(ds.exchange==="previous"?-1:1);
+}
+function exchangeFigure(){
+ const points=[],cells=[[125,127],[375,127],[125,319],[375,319]];
+ let background="",dots="",edges="",names="";
+ const hubs=new Set();
+ roleTypes.forEach((role,k)=>{
+  const [cx,cy]=cells[k],ids=view.rolesList.flatMap((r,i)=>r.type===k?[i]:[]);
+  const leaders=ids.filter(i=>view.agents[i].orbit.contributions);
+  leaders.forEach(i=>hubs.add(i));
+  const org={cx,cy,rx:111,ry:78,tilt:0};
+  orbitBand(points,leaders,org,.12,.33,1);
+  orbitBand(points,ids.filter(i=>!hubs.has(i)),org,leaders.length?.4:.08,1,Math.max(1,Math.ceil(Math.sqrt(ids.length)/2.6)));
+  background+=`<ellipse cx="${cx}" cy="${cy}" rx="112" ry="80" fill="${role.color}" fill-opacity=".035" stroke="${role.color}" stroke-opacity=".27" stroke-dasharray="3 5"/>
+    <text x="${cx}" y="${k<2?32:424}" class="strong" text-anchor="middle" style="fill:${role.color}">${role.short} · ${ids.length}</text>`;
+ });
+ const totals=[];
+ view.exchange={edges:[],points};
+ let missing=0;
+ for(const type of Object.keys(linkTypes)){
+  const graph=type===state.links?view.graph:buildNetwork(type);
+  totals.push(graph.pairs.length);
+  missing+=graph.missing;
+  for(const pair of graph.pairs){
+   const {from,to,count}=pair;
+   const {x,y}=points[from],{x:u,y:v}=points[to],ref=type==="references";
+   const bend=ref?.10:type==="mentors"?.24:.4;
+   const d=`M${x} ${y}Q${(x+u)*.5+(v-y)*bend} ${(y+v)*.5-(u-x)*bend} ${u} ${v}`;
+   view.exchange.edges.push({...pair,type,d,mx:(x+u+(v-y)*bend)/2,my:(y+v-(u-x)*bend)/2});
+   edges+=`<path data-from="${from}" data-to="${to}" d="${d}" stroke="${linkColors[type]}" opacity="${ref?.1:.66}" stroke-width="${(ref?.45:1.1)+.12*Math.sqrt(count)}"/>`;
+  }
+ }
+ points.forEach(({x,y},i)=>{
+  const role=view.rolesList[i],o=view.agents[i].orbit,r=2.5+3*Math.log1p(o.reach)/Math.log(Math.max(2,data.size));
+  dots+=`<g data-peer="${i}" data-star="${i}" transform="translate(${x} ${y})" fill="${role.color}" stroke="#0b1220">
+   <circle r="5" fill="transparent" stroke="none"/>
+   ${hubs.has(i)?'<rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" stroke="#edf4fc"/>':`<circle r="${r}" fill-opacity="${role.basis==="default"?.55:1}"/>`}
+   ${o.burst?'<circle r="10" fill="none" stroke="#ffd68c" stroke-width="2"/>':""}</g>`;
+ });
+ for(const i of [...hubs].sort((a,b)=>view.agents[b].orbit.reach-view.agents[a].orbit.reach).slice(0,4)){
+  const {x,y,cx}=points[i];
+  names+=`<text class="label" x="${x+(x>cx?10:-10)}" y="${y+4}" text-anchor="${x>cx?"start":"end"}">#${i+1}</text>`;
+ }
+ indexExchange();
+ const legend='<button data-layer="all">All</button>'+Object.entries(linkTypes).map(([type,name],i)=>
+  `<button class="key" data-layer="${type}"><i style="--c:${linkColors[type]}"></i>${name}<b>${totals[i]}</b></button>`).join("");
+ return figurePanel("Exchange across roles","exchange","Through R"+view.n,`${view.agents.length} agents · Directed pairs`,
+  background+`<g class="edges" fill="none">${edges}</g><g class="flow routes" fill="none"></g>${dots}<g pointer-events="none">${names}</g><g class="flow flow-tags"></g>`,legend,
+  `<b>Light follows the recorded direction.</b> Filters count distinct directed pairs. The timeline counts events for A and B, including references in rejected drafts.${missing?" "+missing+" unmatched transfers withheld.":""}`);
+}
+function figures(){
+ if(!hasAnalysis())return "";
+ const tree=run.tree;
+ const weights=tree&&tree.round<=view.n?weightFigure(tree):`<section class="panel figure"><h2>Adapter similarity</h2><p class="message">${tree?"No weights saved for this round. The tree is available at round "+tree.round+".":"A matching checkpoint with at least two active adapters is required."}</p></section>`;
+ return weights+exchangeFigure();
+}
+function overview(){
+ return stats()+`<div class="tiles">${galaxy()}${sidePanel()}${charts()}<div class="figures">${figures()}</div>${feed()}</div>`;
+}
+
+
+function listAgents(){
+ const needle=state.query.trim().toLowerCase();
+ const list=view.agents.map((p,i)=>({...p,i})).filter(p=>p.name.toLowerCase().includes(needle)&&(state.filter==="All"||groups[p.level]===state.filter)&&(state.roleFilter==="All"||view.rolesList[p.i]?.name===state.roleFilter));
+ return list.map(({name,i,history,level,updates})=>`<button class="panel agent-list-item" style="--c:${colors[level]}" data-star="${i}">
+ <span class="line"><span class="flex"><i class="point"></i><b>${esc(name)}</b></span>${icon("diag",14)}</span>
+ ${view.rolesList[i]?`<span class="role-tag" style="--c:${view.rolesList[i].color}">${view.rolesList[i].name}<small>${view.rolesList[i].confidence==null?"Default":view.rolesList[i].confidence+"%"}</small></span>`:""}
+ <span class="event-sub">${groups[level]} · ${updates} update${updates===1?"":"s"}</span><span class="history">${history.map(r=>`<i style="--c:${colors[category(r)]}" title="Round ${r.round} · ${esc(outcome(r.status))}"></i>`).join("")}</span></button>`).join("")||'<p class="message">No matching agents</p>';
+}
+function agents(){
+ return `<div class="tabs"><div class="flex wrap"><input class="field" id="query" type="search" placeholder="Find an agent by name or ID" aria-label="Search agents" value="${esc(state.query)}"><select class="ghost" id="group" aria-label="Agent milestone">${["All",...groups].map(k=>`<option ${state.filter===k?"selected":""} value="${k}">${k==="All"?"All milestones":k}</option>`).join("")}</select>
+ ${hasAnalysis()?`<select class="ghost" id="role-filter" aria-label="Agent specialization">${["All",...roleTypes.map(r=>r.name)].map(k=>`<option value="${k}" ${k===state.roleFilter?"selected":""}>${k==="All"?"All roles":k}</option>`).join("")}</select>`:""}</div><div class="flex">Through round ${view.n} ${info("roles","Role definitions")}${state.round?`<button data-command="reset-round" class="interact">Latest</button>`:""}</div></div>
+ <div class="agent-list">${listAgents()}</div>`;
+}
+function chain(c){
+ if(!c.recipient_id&&!c.donor_id)return "";
+ const zone=stages.find(s=>s[6]===c.target_challenge);
+ return `<div class="chain"><span>${pretty(c.recipient_id)}</span>+<span>${pretty(c.donor_id)}</span>${icon("arrow")}<span>${esc(zone?.[0]||"Composition")}</span></div>`;
+}
+function diagram(c,p){
+ const s=stages.find(s=>s[6]===p?.challenge_id);
+ if(!s)return "";
+ const n=stages.indexOf(s),color=[colors[3],colors[2],colors[1],colors[0]][n];
+ let g="",caption="";
+ if(n===0){
+  caption="18 m span · 4,500 N load";
+  g='<path d="M0 67h72l24 68H0M480 67h-72l-24 68h96" fill="#263047"/><path d="M48 60H432v8H48zM60 59l24-23h312l24 23" stroke-width="2"/>';
+  for(let j=0;j<12;j++)g+='<path d="M'+(84+j*26)+' 37l13 22 13-22"/>';
+  for(let j=0;j<3;j++)g+='<path d="M'+(182+j*58)+' 7v20l-6-6m6 6 6-6" stroke="#cfdbf6"/>';
+  for(let j=0;j<4;j++)g+='<path d="M96 '+(93+j*7)+'q36-12 72 0t72 0t72 0t72 0" stroke="#fe894f" opacity="'+(1-j*.18)+'"/>';
+ }else if(n===1){
+  caption="24 m path · 490 nm window";
+  const pairs=Math.min(14,Math.max(1,Math.round(Number(c.params?.bragg_pairs)||1)));
+  for(let j=0;j<pairs;j++)g+='<path d="M'+(66+j*9)+' 34v75" stroke-width="4" opacity="'+(.35+.65*j/pairs)+'"/>';
+  for(let j=-3;j<=3;j++)g+='<path d="M32 70L193 '+(70+8*j)+' 243 70L447 '+(70+1.6*j)+'" opacity=".6"/>';
+  g+='<ellipse cx="214" cy="70" rx="11" ry="51" fill="#69eadb44"/><circle cx="31" cy="70" r="9"/><path d="M451 36v68" stroke-width="4"/>';
+ }else{
+  caption=n===2?"420 A storm impulse":"Cryogenic collider ring";
+  for(let j=0;j<8;j++)g+='<ellipse cx="'+(n===2?100+j*40:240)+'" cy="68" rx="'+(n===2?25:165-j*6)+'" ry="'+(45-j)+'" opacity=".74"/>';
+  g+='<path d="M40 68H440" stroke-dasharray="5 6"/>';
+ }
+ return '<svg viewBox="0 0 480 136" style="width:100%;border-radius:10px;overflow:hidden;background:#080f1c;margin:12px 0" role="img" aria-label="'+caption+' schematic"><g fill="none" stroke="'+color+'" stroke-width="1.5">'+g+'</g></svg><div class="small">'+caption+' · Schematic</div>';
+}
+function metrics(p){
+ if(!p)return "";
+ const s=stages.find(s=>s[6]===p.challenge_id),unit=s?.[3]||"";
+ const vals=[["Prediction",p.predicted_metric],["Simulation",p.simulated_pde_metric],["Threshold",p.target_threshold]],max=Math.max(1,...vals.map(v=>Math.abs(v[1])));
+ return `<div class="proof"><div class="label">${esc(s?.[2]||"Measurement")} ${esc(unit)} · ${pc(p.rel_model_error)} prediction error</div>${vals.map(([k,v],i)=>`<div class="pipe-row" style="grid-template-columns:88px 1fr 83px"><span>${k}</span><div class="bar"><span style="--c:${colors[i]};width:${pc(Math.max(0,v/max))}"></span></div><b>${v.toLocaleString("en-US",{maximumFractionDigits:4})}</b></div>`).join("")}</div>`;
+}
+function logbook(){
+ const sims=view.rows.filter(r=>r.pde).reverse().sort((a,b)=>Number(b.status==="breakthrough_accepted")-Number(a.status==="breakthrough_accepted"));
+ const registry=view.rows.filter(r=>["seed_formalized","instrument_crafted"].includes(r.status));
+ return `<div class="stack"><div class="panel panel-pad"><div class="line"><h2>Designs at round ${view.n}</h2><button class="interact" data-tab="paper">Paper results ${icon("arrow",14)}</button></div>
+ <div class="compare" style="margin-top:19px">${[["Proposals",view.proposed],["Simulations",sims.length],["Accepted",view.accepted],["Novel",view.novel||0]].map(([label,n])=>`<div><small>${label}</small><div class="metric">${fmt(n)}</div></div>`).join("")}</div>
+ ${sims.length?"":`<p class="paragraph">No compositions have reached the simulator yet. The registry below lists the swarm’s starting mechanisms and instruments. These do not count as discoveries.</p>`}</div>
+ ${sims.length?`<div class="info-grid">${sims.map(r=>`<button class="panel record" data-event="${r.index}"><div class="line"><b>${esc(outcome(r.status))}</b><small>${esc(r.name)} · T${r.tick}</small></div>${diagram(r.choice,r.pde)}${chain(r.choice)}<code>${esc(r.choice.expr_real||"Proof repair")}</code>${metrics(r.pde)}</button>`).join("")}</div>`:""}
+ <div class="tiles"><section class="panel panel-pad"><h2>Shared registry and instruments</h2>${registry.map(r=>`<button class="event" data-event="${r.index}"><span class="badge" style="--c:${r.status==="seed_formalized"?colors[2]:colors[3]}">${icon(kind[r.choice.action],19)}</span><span class="grow"><b>${r.registered?pretty(r.registered):titleFor(r.choice)}</b><span class="event-sub">${esc(r.name)} · ${esc(outcome(r.status))}</span></span><span class="num dim">T${r.tick}</span>${icon("diag",14)}</button>`).join("")||'<p class="message">No records yet</p>'}</section>${frontier()}</div></div>`;
+}
+function fact(k,val){return `<div class="line fact"><span>${esc(k)}</span><b>${esc(val)}</b></div>`}
+function paperView(){
+ const last=summary.rounds.at(-1),n=summary.rounds.length;
+ if(!last||!data.paper.rounds)return '<div class="panel message">Waiting for a complete round and the paper reference.</div>';
+ const ref=data.paper.rounds[n-1],raw=Object.values(last.checks);
+ const paired=[
+ ["Decisions",fmt(n*data.size),fmt(ref.tick*16)],
+ ["Tick",fmt(n*summary.ticks),fmt(ref.tick)],
+ ["Era",last.zones.length+" / 5",ref.era+" / 5"],
+ [paperRules()?"Novel discoveries":"Accepted designs",paperRules()?last.novel:last.accepted,ref.discoveries],
+ ["Lean passes / checks",raw.reduce((a,s)=>a+s.passes,0)+" / "+fmt(raw.reduce((a,s)=>a+s.checks,0)),fmt(ref.passes)+" / "+fmt(ref.checks)],
+ ["Shared weights",last.shared?"Active":"Inactive",ref.shared?"Active":"Inactive"],
+ ["Adapted projections",data.projections,258]];
+ if(data.top13_from_round)paired.push(["Personal update cap",n>=data.top13_from_round?13:12,12]);
+ const audit=data.audit;
+ const old=audit?.upstream_fixed_text,affected=old?.local_outcomes_of_simulated;
+ return `<div class="stack">
+ <div class="tiles"><section class="panel panel-pad"><div class="hero-title"><h2>${n*data.size===ref.tick*16?"Same decision budget":"Same round · different budgets"}</h2><span class="chip static">Round ${n}</span></div>
+ <table class="table"><thead><tr><th>Dual learning</th><th class="gold">Local · ${data.model==="gemma"?"Gemma":"Qwen"}</th><th>Paper · Gemma</th></tr></thead><tbody>${paired.map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>
+ <p class="note" style="margin-top:14px">${paperRules()?"Both runs use the released world rules. Lean totals include repeated seed checks and repairs. Only novel registrations count here. The Discoveries tab includes every accepted design. Local input checks can still block unsupported proof patches and malformed submissions.":"The original run used different prompts and verification rules. Lean totals include seeds and repairs, and the original counts repeated seed checks. Our stricter simulator can reject designs the paper accepted."}</p></section>
+ <section class="panel panel-pad"><h2>What agents learned from</h2>
+ <p class="paragraph">${Object.values(last.updates).reduce((a,b)=>a+b,0)} personal updates across ${last.learners} agents. ${last.crossed} mentor transfers.</p>
+ ${Object.entries(last.updates).sort((a,b)=>b[1]-a[1]).map(([k,v])=>fact(outcome(k),v)).join("")}
+ <p class="note" style="margin-top:14px">Selection uses relative reward. An unsuccessful action can qualify when other agents score lower. ${data.top13_from_round?`The local cap rises to 13 in round ${data.top13_from_round}. The paper keeps 12 throughout.`:""}</p></section></div>
+ ${audit&&n>=audit.rounds?`<section class="panel panel-pad"><h2>Where the original rules made a difference</h2><p class="paragraph">We replayed the first ${fmt(audit.decisions)} local decisions through round ${audit.rounds} with the original simulator. Holding the generated text fixed, ${Object.values(affected).reduce((a,b)=>a+b,0)} proposals reached simulation there and zero here. Our simulator rejected ${affected.missing_physical_mechanism} of those for missing mechanisms and Lean rejected ${affected.lean_rejected_safe_block}. Neither replay produced a discovery.</p><div class="note">Offline replay only. The original parser and world can make different choices, and local proof input restrictions remain in place. No model regenerated these decisions.</div></section>`:""}
+ <section class="panel panel-pad"><div class="hero-title"><h2>Published discoveries · Reference only</h2><span class="small">PRINCIPIA §2.7 · Table 4</span></div>
+ <p class="paragraph">These are the authors’ two recorded Dual designs. We replayed them separately with their prerequisites. Neither was supplied to the live agents.</p>
+ <div class="info-grid">${data.paper.discoveries.map((r,i)=>`<button data-reference="${i}" class="panel record"><div class="line"><b>${i?"Optical relay":"Thermal bridge"}</b>${icon("diag",16)}</div><div class="small" style="margin-top:5px">${esc(r.author)} · Tick ${r.tick}</div>${diagram(r.proposal,r.upstream.pde)}${chain(r.proposal)}<code>${esc(r.proposal.expr_real)}</code>${metrics(r.upstream.pde)}<p class="paragraph">${paperRules()?"The released simulator accepted this design and reproduced its published measurements.":i?"The local simulator rejected the temperature input for a wavelength challenge.":"The local simulator reproduced the published rigidity and accepted this bridge."}</p></button>`).join("")}</div></section></div>`;
+}
+function render(){
+ const previous=$("#sky")?._frame;
+ setView();
+ header();
+ const section=({overview,agents,log:logbook,paper:paperView})[state.tab]();
+ $("#app").innerHTML=heading()+`<div id="view">${data.phase==="interrupted"?`<p class="notice">Study interrupted · Showing ${summary.rounds.length} saved rounds. ${summary.done>summary.rows.length?"Later wave samples are excluded from the maps.":""}</p>`:""}${section}</div><div class="end"><span>${esc(data.study)} · ${mode==="watch"?"Read-only monitoring":"Recorded snapshot"}</span><span>${data.replayed?"World replay passed":"Metrics through round "+summary.rounds.length} · ${fmt(summary.done)} decisions</span></div>`;
+ drawStars(previous);drawPlots();showPair();showExchange();tipOff();
+ if(!$(".exchange")||state.full||explorer.timer&&!$(".adapter"))stopTour();
+}
+function modal(title,content){
+ stopPlay();stopTour();
+ const d=$("#detail");
+ d.innerHTML=`<div class="hero-title"><h2>${title}</h2><button data-command="dismiss" aria-label="Close details" class="iconbox">${icon("close",19)}</button></div><div class="details">${content}</div>`;
+ if(!d.open)d.showModal();d.scrollTop=0;tipOff();
+}
+
+function showLinks(index,type=state.links){
+ const g=type===state.links?view.graph:buildNetwork(type);
+ if(!g)return;
+ const focus=index===undefined?null:view.agents[index];
+ const list=(focus?g.people[index].links:g.pairs).slice().sort((a,b)=>b.count-a.count);
+ const row=pair=>{
+  const from=view.agents[pair.from],to=view.agents[pair.to];
+  const rounds=[...pair.rounds.keys()].map(n=>"R"+n).join(", ");
+  const detail=[...pair.items].map(pretty).join(", ");
+  return `<div class="pair-row"><div class="pair-route"><button data-star="${pair.from}">${esc(from.name)}</button> ${icon("arrow",14)} <button data-star="${pair.to}">${esc(to.name)}</button><b>× ${pair.count}</b></div>
+  <small>${detail?detail+" · ":""}${rounds}</small></div>`;
+ };
+ modal(linkTypes[type]+(focus?" · "+esc(focus.name):""),`<p>${linkHints[type]} Through round ${view.n}.</p>${list.map(row).join("")||"<p>No peer links in this view.</p>"}`);
+}
+function orbitStats(i){
+ const o=view.agents[i].orbit;
+ if(!o)return "";
+ const reach=fmt(o.reach)+" peer"+(o.reach===1?"":"s")+" reached";
+ const work=o.contributions+" contribution"+(o.contributions===1?"":"s");
+ let details=o.burst?"Accepted design this round<br>":"";
+ details+=work+" · "+reach;
+ if(o.approach){
+  const [zone,x,y]=JSON.parse(o.approach);
+  details+=`<br>${pretty(x)} + ${pretty(y)} · ${stages.find(s=>s[6]===zone)[0]}<br>${o.count} drafts · ${o.group} ${o.group===1?"agent favors":"agents favor"} this pair`;
+ }
+ return details;
+}
+function profileStats(i){
+ const role=view.rolesList[i];
+ if(!role)return "";
+ const p=view.agents[i],spans=[];
+ for(let r=1;r<=view.n;r++){
+   const step=roleAt(i,r),last=spans.at(-1);
+   if(last&&last.type===step.type&&last.default===(step.basis==="default"))last.end=r;
+   else spans.push({...step,start:r,end:r,default:step.basis==="default"});
+ }
+ const timeline=spans.map(s=>`<button data-jump="${s.start}" class="career" style="--c:${s.color}">
+  <span class="num">R${s.start}${s.end===s.start?"":"–"+s.end}</span><span class="flex"><i class="point"></i>${s.short}${s.default?" (default)":""}</span>${icon("arrow",14)}</button>`).join("");
+ const passes=p.history.filter(s=>s.choice.action==="propose_composition"&&s.pde).length;
+ return `<section class="profile-role" style="--c:${role.color}">
+ <div class="hero-title"><div class="flex"><span class="badge">${icon(role.icon,18)}</span><h2>${role.name}</h2></div><small>${confidenceLabel(role)}</small></div>
+ <p>${basisText[role.basis]}. ${role.basis==="proposals"?`The proxy counts ${role.proxy} attempts, including possible syntax failures. `:""}${passes} composition${passes===1?"":"s"} passed Lean.</p>
+ <p>${orbitStats(i)}</p>
+ ${timeline}
+ <div class="note">Confidence measures repeat labels over five rounds. It does not measure ability. Select a period to see that round.</div></section>
+ <div class="personal-links">${Object.entries(linkTypes).map(([type,label])=>{
+   const person=(state.links===type?view.graph:buildNetwork(type)).people[i];
+   return `<button data-pairs="${type}" data-index="${i}" ${person.links.length?"":"disabled"}><span>${label} ${icon("diag",12)}</span><b>${person.received} in · ${person.given} out</b></button>`;
+ }).join("")}</div>`;
+}
+function openLens(key){
+ stopPlay();
+ state.lens=key;state.tab="overview";render();
+}
+
+
+function agentDetail(i){
+ const p=view.agents[i];if(!p)return;
+ modal(esc(p.name),`<div class="eyebrow">${groups[p.level]} · Through round ${view.n}</div>
+ <p class="paragraph">${p.updates} personal updates · ${p.history.length} recorded decisions</p>${profileStats(i)}${[...p.history].reverse().map(r=>`<button class="event" data-event="${r.index}"><span class="num muted">R${r.round}</span><span class="grow"><span class="event-title">${r.registered?pretty(r.registered):titleFor(r.choice)}</span><span class="event-sub">${esc(outcome(r.status))}</span></span>${icon("arrow",14)}</button>`).join("")}`);
+}
+function eventDetail(i){
+ const r=summary.rows[i]||summary.samples[i-summary.rows.length];if(!r)return;
+ const c=r.choice,who=view.agents.findIndex(a=>a.name===r.name);
+ modal(esc(r.name)+" · Tick "+r.tick,`<div class="eyebrow">${r.reward==null?"Live sample · Text may be partial":"Round "+r.round}</div>
+ <p class="paragraph">${esc(outcome(r.status))}</p>
+ ${diagram(c,r.pde)}${chain(c)}${metrics(r.pde)}
+ ${r.pde?fact("Novelty test",r.pde.is_novel_u_perp?"Passed":"No credit")+Object.entries(r.pde.field_diagnostics).map(([k,v])=>fact(human(k),v)).join(""):""}
+ ${r.reward==null?"":fact("Direct reward",Number(r.reward.toFixed(4)))+fact("Personal update",summary.rounds[r.round-1].updated.includes(r.name)?"Yes":"No")}
+ ${paperRules()&&r.reward!=null?fact("Parsed action",labels[c.action]||"None")+(r.registered?fact("Registered",r.registered):"")+'<p class="small">Raw response</p>':""}
+ <pre>${esc(paperRules()||r.reward==null||r.status==="invalid_json"?r.raw:JSON.stringify(c,null,2))}</pre>
+ ${who<0?"":`<button class="interact" data-star="${who}">Agent history ${icon("arrow",14)}</button>`}`);
+}
+function explain(cmd){
+ const training=paperRules()?"Every accepted design enters shared training, including designs that miss the novelty threshold.":"Shared learning also requires a new design that passes the interaction test.";
+ const details={
+  weights:["How to read the tree","Hover to preview a leaf or select it to keep agent A and its nearest neighbor B. Pin A to choose any other agent as B. The arrows, slider and Tour follow the tree order at this checkpoint. Select either name to open its history.","Each leaf represents one active personal adapter. The highlighted paths follow the two agents from their shared branch. Branch lengths show nesting depth. The outer ring shows observed roles and the inner ring shows quartiles of the paper’s proposal proxy, which can include syntax failures. Spokes show relative separation under average linkage. Diamonds mark contributors.","The bars show the share of squared personal B-matrix norm for each measured projection. "+projectionNote(run.tree)+" Distance is the square root of one minus the cosine similarity of the displayed norm profiles. Zero means the same proportions, even if the weights or behavior differ.","Roles do not influence clustering. The caption compares all active agents with their closest neighbors, regardless of the selected pair. Its baseline is the expected agreement after shuffling roles. The difference alone cannot establish specialization or skill.","Only the labeled checkpoint supplies weights and roles for this tree. Other maps can show later rounds. Mentorship can activate an adapter without a direct optimizer step."],
+  exchange:["How to read the exchange map","Hover to preview an agent. Select one to keep it as A. B starts as the peer with the most recorded events in either direction, with ties broken by agent ID. Pin A to explore just its connected peers in that order. Tour follows the slider. Select either name for its history.","The filters count directed pairs through the selected round. The two timeline rows show each direction separately, with one column per round. Light travels from registry author to referencing agent, from mentor to apprentice or from parent author to accepted creator. Repeating pulses replay these connections.","A reference counts a distinct visible "+(paperRules()?"parent":"parent or support")+" ID per proposal, including rejected proposals. Mentorship counts reconstructed transfers. Lineage counts the parents recorded for accepted designs. One proposal can give several events.","The four areas use observed roles. Diamonds mark contributors. Circle size shows peer reach and gold rings mark new acceptances."],
+  help:["The experiment","All agents share one world, a registry and assay reports. Each keeps a private notebook and individual weights. Mentorship occurs every two rounds. "+(paperRules()?"The released parser extracts an action from the raw text. "+training:"Verified novel discoveries can train the shared adapter."),"The map and discovery counts use complete rounds. Decisions update as each wave finishes. Samples can appear before the full record is written. This viewer cannot steer the swarm."],
+  roles:["Behavioral specializations","We apply PRINCIPIA Figure S11’s rules after each complete round, using only the history up to that point. Roles are observations. Agents never receive these labels.","In priority order, an accepted composition makes an Alchemist. A crafted instrument, an unstable simulation, or an attempted repair of an existing ticket makes an Artificer. A registered seed makes a Delver. Cumulative reward of at least 2.20 makes a Philosopher. Seven counted composition attempts after subtracting Lean rejections make an Alchemist. Everyone else defaults to Delver.","The paper’s proxy can include malformed formulas. It does not count actual Lean passes. Open a star to see both values.","Our confidence score measures persistence only. Each of the last five rounds with the same evidence-backed role adds 20 points. Missing rounds and default assignments add nothing. Default Delvers have no score. A persistent role can still have zero successful proposals."],
+  network:["Reading the network","The inner stars are sources. Lines lead from authors to people citing their work, or from mentors to apprentices. Hover over a star to isolate its links. Gold lines go out, turquoise lines come in. Select a star for its peers and history.","References count each distinct registered "+(paperRules()?"parent":"parent or support")+" named in a draft that was visible before its wave. Rejected drafts count. Self-references are excluded. Lineage counts registered parents of accepted designs only."+(paperRules()?" These can include mechanisms added by the simulator for the collider.":""),"We apply the released ranking rule to this run’s replayed cumulative rewards and check the pairs against recorded transfer counts. Only meetings through the selected round appear. A transfer confirms that weights were mixed. Its effect on skill is unknown."],
+  map:["Reading the map","Color shows the highest milestone reached. Rings pulse on agents selected for a personal update this round. Orbit lines and the central light are artwork. Grid keeps the same seat for each agent.","Press Play to follow the saved rounds. Select a star or browse Agents to inspect its history."],
+  chart:["Reading the charts","Role history counts the four observed roles in each completed round, including default Delvers. Network growth counts distinct directed pairs through each round. The vertical marker follows the map’s selected round.","Search diversity counts distinct submitted real formula strings after removing whitespace and distinct parameter objects per round. Rejected proposals count. Different text can describe equivalent equations.","Learning counts distinct agents with an optimizer step and cumulative mentor transfers. Verification shows cumulative checks. Each point is one round. The paper has 256 decisions per round and this study has "+data.size+". "+(paperRules()?"Both series count novel registrations using the released simulator.":"The paper series counts novel registrations and the local series counts accepted designs. Their verification rules differ.")],
+  timing:["Pace estimate","Remaining time uses the last four completed rounds, or all available rounds if fewer. It excludes final replay. Longer notebooks and other workload can change the pace. The clock shows when the dashboard last read the study. Worker only means the controller exited but a worker still holds the study lock."],
+ };
+ if(cmd==="frontier"){
+   const i=stage(),s=stages[i];
+   modal(s[0],`<p class="paragraph">${s[1]}</p>${fact("Target "+s[2].toLowerCase(),fmt(s[4])+" "+s[3])}${fact("Maximum prediction error",s[5]+"%")}<p class="paragraph">A design has to pass Lean, survive simulation, meet the physical threshold and predict the measured value within tolerance. ${training}</p>${stages.map((x,j)=>fact(x[0],view.zones.length>j+1?"Reached":i===j?"Current challenge":"Locked")).join("")}`);
+ }else if(details[cmd]){
+  const [title,...body]=details[cmd];
+  if(["map","roles","network"].includes(cmd))body.push(
+   "In Milestones and Specializations, an agent moves inward each time its action registers a seed, builds an instrument or earns an accepted design. Gold bursts mark only the round of acceptance. A successful repair counts for the agent who completed it.",
+   "Nearby stars share a role or favor the same ordered pair of other agents’ registered parents for a challenge. A pair must lead outright with at least two drafts. Rejected drafts count. Spacing within a group is for readability.",
+   "Glow increases with the number of distinct peers who referenced the agent’s work, built on it or received its mentorship. This measures reach. It cannot establish who learned from whom.",
+   "Light travels along this round’s mentor links. In Knowledge network it follows the selected link type. Hover over a star to isolate busy links. Repeated pulses show the same round."
+  );
+  modal(title,body.map(t=>`<p>${t}</p>`).join(""));
+ }
+}
+
+
+function tipOff(){$("#tip").style.display="none"}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTour()});
+document.addEventListener("pointerover",e=>{
+ const target=e.target.closest("[data-leaf],[data-peer]");
+ if(!target||e.pointerType==="touch"||target.contains(e.relatedTarget))return;
+ if(target.dataset.peer!==undefined){
+  if(!exchange.timer&&!target.classList.contains("unavailable"))showExchange(+target.dataset.peer);
+ }else if(!explorer.timer)showPair(+target.dataset.leaf);
+});
+document.addEventListener("pointerout",e=>{
+ if(e.pointerType==="touch")return;
+ const target=e.target.closest("[data-leaf],[data-peer]");
+ if(!target)return;
+ if(target.dataset.peer!==undefined){
+  if(exchange.timer||e.relatedTarget?.closest?.("[data-peer]:not(.unavailable)"))return;
+  showExchange();
+ }else{
+  if(explorer.timer||e.relatedTarget?.closest?.("[data-leaf]"))return;
+  showPair();
+ }
+ tipOff();
+});
+function tipAt(e,html){
+ const tip=$("#tip");tip.innerHTML=html;tip.style.display="block";
+ tip.style.left=Math.max(8,Math.min(e.clientX+14,window.innerWidth-tip.offsetWidth-10))+"px";
+ tip.style.top=Math.max(8,Math.min(e.clientY+15,window.innerHeight-tip.offsetHeight-8))+"px";
+}
+document.addEventListener("pointermove",e=>{
+ if(e.pointerType==="touch"||$("#detail").open)return;
+ const el=e.target.closest("#sky [data-star], .drawing [data-star], [data-round]");
+ const figure=el?.closest(".drawing");
+ traceLinks(figure||el?.dataset.star===undefined?null:+el.dataset.star);
+ if(!el)return tipOff();
+ if(el.dataset.star!==undefined){
+  const p=view.agents[+el.dataset.star];if(!p)return;
+  const i=+el.dataset.star;
+  const extra=p.orbit?"<br>"+orbitStats(i):"";
+  if(figure){
+   if(el.dataset.neighbor!==undefined){
+    const step=summary.rounds[run.tree.round-1],other=+el.dataset.neighbor;
+    const note=explorer.pinned?i===run.tree.active[explorer.first]?"Pinned as A":"Select as B":`Nearest · ${esc(step.agents[other].name)} · ${roleTypes[basisRole[step.roles[other]]].short}`;
+    return tipAt(e,`<b>${esc(p.name)} · R${run.tree.round}</b>${roleTypes[basisRole[step.roles[i]]].name} · Draft tier ${el.dataset.tier}<br>${note}`);
+   }
+   const peers=view.exchange.peers[i].size;
+   const note=exchange.pinned?(i===exchange.a?"Pinned as A":view.exchange.peers[exchange.a].has(i)?"Select as B":"No link with A in this view"):`${peers} connected peer${peers===1?"":"s"}`;
+   return tipAt(e,`<b>${esc(p.name)}</b>${view.rolesList[i].name} · ${note}${extra}`);
+  }
+  if(state.lens==="network"&&view.graph){
+    const {given,received}=view.graph.people[i];
+    return tipAt(e,`<b>${esc(p.name)}</b>${linkTypes[state.links]} · ${fmt(given)} out · ${fmt(received)} in${extra}`);
+  }
+  if(state.lens==="roles"&&hasAnalysis()){
+    const role=view.rolesList[i];
+    return tipAt(e,`<b>${esc(p.name)} · ${role.short}</b>${basisText[role.basis]}<br>${confidenceLabel(role)}${extra}`);
+  }
+  tipAt(e,`<b>${esc(p.name)}</b>${groups[p.level]} · ${p.updates} personal updates<br>${esc(outcome(p.history.at(-1).status))} in R${view.n}${extra}`);
+ }else{
+  const r=+el.dataset.round,{labels,series}=summary.charts[el.closest("[data-chart]").dataset.chart];
+  tipAt(e,`<b>Round ${r}</b>${series.map((s,i)=>labels[i]+" &nbsp; "+(s[r-1]??"—")).join("<br>")}`);
+ }
+});
+function stopPlay(){clearInterval(state.timer);state.timer=null;const p=$(".play");if(p){p.innerHTML=icon("play",14);p.setAttribute("aria-label","Play round history")}}
+function selectRound(value){
+ tipOff();stopTour();
+ state.round=value;setView();
+ const a=$("#scrub");
+ if(!a)return;
+ a.value=value||summary.rounds.length;
+ a.style.setProperty("--pct",+a.max===1?"0%":pc((+a.value-1)/(+a.max-1)));
+ $(".playback b").textContent=view.n;
+ $("#sky").setAttribute("aria-label",views[state.lens]+" for round "+view.n);
+ $(".latest").classList.toggle("on",!value);
+ $(".latest").innerHTML=(value?icon("arrow",14):'<i class="beacon"></i>')+" Latest";
+ $(".signals").innerHTML=motionKey();
+ $(".legend").innerHTML=mapLegend();
+ $(".front").outerHTML=sidePanel();$(".feed").parentElement.outerHTML=feed();
+ $(".figures").innerHTML=figures();
+ drawStars();drawPlots();showPair();showExchange();
+}
+function play(){
+ if(state.timer)return stopPlay();
+ if(hasAnalysis()&&(!state.grid||state.lens==="network"))$("#sky")._frame={round:0};
+ selectRound(1);
+ $(".play").innerHTML=icon("pause",14);$(".play").setAttribute("aria-label","Pause round history");
+ state.timer=setInterval(()=>{if(state.round>=summary.rounds.length){stopPlay();selectRound(0)}else selectRound(state.round+1)},1150);
+}
+function handle(el){
+ const ds=el.dataset;
+ if(ds.tree||ds.leaf!==undefined)return treeAction(ds.tree,ds.leaf);
+ if(ds.exchange||ds.peer!==undefined||ds.layer)return exchangeAction(ds);
+ if(ds.lens)return openLens(ds.lens);
+ if(ds.roster!==undefined){
+  state.filter="All";state.query="";state.roleFilter=roleTypes[+ds.roster].name;
+  stopPlay();state.tab="agents";state.full=false;render();if(mode!=="embed")window.scrollTo(0,0);return;
+ }
+ if(ds.jump){
+   $("#detail").close();state.round=+ds.jump;state.grid=false;openLens("roles");return;
+ }
+ if(ds.pairs)return showLinks(+ds.index,ds.pairs);
+ if(ds.person!==undefined)return agentDetail(+ds.person);
+ if(ds.tab){
+   stopPlay();state.tab=ds.tab;state.full=false;
+   render();if(mode!=="embed")window.scrollTo(0,0);return;
+ }
+ if(ds.star!==undefined)return agentDetail(+ds.star);
+ if(ds.event!==undefined)return eventDetail(+ds.event);
+ if(ds.reference!==undefined){
+   const ex=data.paper.discoveries[+ds.reference];
+   return modal("Published design · "+esc(ex.author),`<span class="eyebrow">Reference only · Tick ${ex.tick}</span>${diagram(ex.proposal,ex.upstream.pde)}${chain(ex.proposal)}${metrics(ex.upstream.pde)}${paperRules()?fact("Released simulator replay",outcome(ex.upstream.status)):fact("Local replay",outcome(ex.local.status))}<pre>${esc(JSON.stringify(ex.proposal,null,2))}</pre><p>Source line ${ex.line} in the published Dual generation log. This design is excluded from the live swarm’s totals.</p>`);
+ }
+ const cmd=ds.command;
+ if(cmd==="reset-round"){state.round=0;render();return}
+ if(cmd==="all-links")return showLinks();
+ if(Object.hasOwn(linkTypes,cmd)){state.links=cmd;openLens("network");return}
+ if(cmd==="dismiss")return $("#detail").close();
+ if(cmd==="play")return play();
+ if(cmd==="latest"){stopPlay();return selectRound(0)}
+ if(cmd==="expand"||cmd==="grid"||cmd==="orbit"){
+   if(cmd==="expand")state.full=!state.full;else state.grid=cmd==="grid";
+   stopPlay();render();return;
+ }
+ if(cmd)explain(cmd);
+}
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button, [data-star]");
+ if(target)handle(target);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.full&&!$("#detail").open){state.full=false;render()}});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="leaf-position"){
+  const id=treeOrder()[+t.value-1];
+  stopTour();stopPlay();tipOff();chooseLeaf(id);
+ }
+ if(t.id==="peer-position"){
+  const id=view.exchange.order[+t.value-1];
+  stopTour();stopPlay();tipOff();chooseExchange(id);
+ }
+ if(t.id==="scrub"){stopPlay();selectRound(+t.value)}
+ if(t.id==="query"){state.query=t.value;$(".agent-list").innerHTML=listAgents()}
+});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.id==="role-filter"){state.roleFilter=t.value;$(".agent-list").innerHTML=listAgents()}
+ if(t.id==="group"){state.filter=t.value;$(".agent-list").innerHTML=listAgents()}
+});
+window.addEventListener("resize",()=>{drawStars();drawPlots();tipOff()});
+async function receive(payload){
+ if(busy){queued=payload;return}
+ busy=true;
+ try{
+   const buffer=Uint8Array.from(atob(payload),v=>v.charCodeAt(0));
+   const obj=await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+   if(data&&obj.updated<=data.updated)return;
+   if(data&&($("#detail").open||state.timer))return;
+   const prev=document.activeElement,focus=prev?.id;
+   const cursor=focus==="query"?[prev.selectionStart,prev.selectionEnd,prev.selectionDirection]:null;
+   data=obj;processStudy();render();
+   if(["leaf-position","peer-position","group","role-filter","scrub","query"].includes(focus)){
+     const next=document.getElementById(focus);
+     next?.focus({preventScroll:true});
+     if(next&&cursor)next.setSelectionRange(...cursor);
+   }
+ }catch(err){
+   console.error(err);if(!data)$("#app").innerHTML='<p class="message">Could not read the study. Open the page in a current browser with JavaScript enabled.</p>';
+ }finally{busy=false;if(queued){const next=queued;queued=null;receive(next)}}
+}
+window.receiveStudy=receive;
+function refresh(){
+ if(document.hidden)return;
+ const file=document.createElement("script");
+ file.src="telemetry.js?t="+Date.now();file.onload=file.onerror=()=>file.remove();
+ document.head.append(file);
+ if(data)header();
+}
+receive(snapshot);
+if(mode==="watch"){refresh();setInterval(refresh,10000);document.addEventListener("visibilitychange",refresh)}
+</script>
+</body>
+</html>

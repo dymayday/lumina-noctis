@@ -77,12 +77,14 @@ class PackedProjection(torch.nn.Module):
 
 
 def adapter_targets(layer):
-    for block, names in (
-        (layer.self_attn, ('q_proj', 'k_proj', 'v_proj', 'o_proj')),
-        (layer.mlp, ('gate_proj', 'up_proj', 'down_proj')),
-    ):
-        for name in names:
-            yield block, name
+    if getattr(layer, 'is_linear', False):
+        for name in ('in_proj_qkv', 'out_proj'):
+            yield layer.linear_attn, name
+    else:
+        for name in ('q_proj', 'k_proj', 'v_proj', 'o_proj'):
+            yield layer.self_attn, name
+    for name in ('gate_proj', 'up_proj', 'down_proj'):
+        yield layer.mlp, name
 
 
 def attach_adapters(net, cfg):
@@ -237,11 +239,14 @@ class QwenPolicy(torch.nn.Module):
                 select_adapters(self.adapters, [players[i] for i in generation.uids])
         return results
 
+    def record_prompts(self, prompts):
+        for ids in prompts:
+            self.prompt_digest.update(np.asarray([len(ids), *ids], dtype='<i4'))
+
     def generate(self, input_ids, attention_mask, max_new_tokens, temperature, top_p, pad_token_id, **kwargs):
         players = self.adapters[0].active_player_ids.tolist() if self.adapters else [None] * len(input_ids)
         prompts = [row[mask.bool()].tolist() for row, mask in zip(input_ids, attention_mask, strict=True)]
-        for ids in prompts:
-            self.prompt_digest.update(np.asarray([len(ids), *ids], dtype='<i4'))
+        self.record_prompts(prompts)
         width = self.cfg.batch_size if self.backend == 'mlx' else 1
         completions = []
         for start in range(0, len(prompts), width):

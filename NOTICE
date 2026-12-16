@@ -23,6 +23,15 @@ campaign.py adapts the release's campaign loop, including the timing of
 old-policy scoring and the recording of performance metrics.
 The optional community modes divide the experiment into local worlds,
 group training and mentoring by membership, and share verified results.
+simulator.patch adapts PRINCIPIA's archipelago, seed_phenomena and continuum_pde modules
+for version 2 of the local simulator. Lumina Noctis contributors changed
+mechanism extraction, certification, verification counts and the novelty
+test. The neutral and syntax protocols preserve the submitted parent order.
+The syntax protocol restores the released runner's two formula examples.
+The original release remains available for archived evidence.
+observations.py and docs/observatory.html adapt the Figure S11 behavioral
+strata and circular adapter analysis from the PRINCIPIA publication suite
+and the mentor ranking rule from the campaign runner.
 
 The upstream code, data, model weights and Lean toolchain are fetched
 separately by setup.sh under their respective terms.

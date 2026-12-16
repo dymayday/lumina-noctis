@@ -8,8 +8,26 @@ from types import SimpleNamespace
 
 EVIDENCE = Path(__file__).resolve().parent
 sys.path.insert(0, str(EVIDENCE.parent))
-from swarm import LocalWorld, engine
+from swarm import LocalActions, SIMULATOR_VERSION, SimulatorV2World, world_class
+from principia.world.archipelago import PrincipiaWorld
 from communities import Communities
+from coordination import PROTOCOLS, paper_action, simulator_for
+
+
+class ArchivedWorld(LocalActions, PrincipiaWorld):
+    pass
+
+
+def replay_world(cfg):
+    if 'coordination_version' in cfg:
+        if cfg.get('simulator_version') != simulator_for(cfg['coordination_version']):
+            raise ValueError('Unsupported coordination or simulator version')
+        return world_class(cfg['coordination_version'])
+    if 'simulator_version' not in cfg:
+        return ArchivedWorld
+    if cfg['simulator_version'] != SIMULATOR_VERSION:
+        raise ValueError('Unsupported simulator version')
+    return SimulatorV2World
 
 
 def replay(run):
@@ -17,11 +35,13 @@ def replay(run):
     arm = cfg['arm']
     final = json.loads((run / f'final_{arm}.json').read_text())
     live = json.loads((run / f'live_status_{arm}.json').read_text())
+    assert cfg.get('simulator_version') == live.get('simulator_version') == final.get('simulator_version')
+    assert cfg.get('coordination_version') == live.get('coordination_version') == final.get('coordination_version')
     assert live['status'] == final['status'] == 'completed'
     entries = (run / 'decisions.jsonl').read_text().splitlines()
     n, wave = cfg['n_players'], cfg['players_per_wave']
     assert len(entries) == cfg['total_ticks'] * wave
-    world = LocalWorld(n_players=n, require_lean_verification=True, seed=cfg['seed'], strict_llm_authoring=True)
+    world = replay_world(cfg)(n_players=n, require_lean_verification=True, seed=cfg['seed'], strict_llm_authoring=True)
     mode = cfg.get('mode', 'principia')
     network = Communities(world, SimpleNamespace(**{'mode': mode, 'burn_library_at_tick': None, **cfg}))
     stats = Counter()
@@ -35,7 +55,9 @@ def replay(run):
         assert player.player_id == entry['player'] and world.tick == entry['tick'], where
         if mode != 'principia':
             assert entry['community'] == network.index(player) + 1 and entry['guild'] == network.role(player), where
-        decision = engine.extract_first_json_object(entry['completion'])
+        decision = world.parse_decision(entry['completion'].strip())
+        if cfg.get('coordination_version') == PROTOCOLS['paper']:
+            assert decision == entry['choice'] and paper_action(decision) == entry['action'], where
         old = player.direct_reward_day
         if decision is None or (entry['completion'] == '{}' and entry['status'] == 'invalid_json'):
             player.direct_reward_day -= 0.08
@@ -57,6 +79,8 @@ def replay(run):
             if mode != 'principia' and world.tick % cfg['convocation_ticks'] == 0:
                 network.exchange(world.tick)
     snap = network.summary()
+    if 'simulator_version' in cfg:
+        assert snap['verification'] == final['final_summary']['verification'], run.name
     if mode != 'principia':
         assert network.exchanges == final['exchanges'], run.name
         assert snap['communities'] == final['final_summary']['communities'], run.name

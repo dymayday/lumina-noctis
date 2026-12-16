@@ -1,0 +1,192 @@
+{
+  "arm": "1_dual_lora_lean",
+  "n_players": 256,
+  "total_ticks": 16,
+  "mode": "principia",
+  "simulator_version": 2,
+  "status": "completed",
+  "model": ".local/mlx/Qwen3.5-9B-MLX-4bit",
+  "tick": 16,
+  "latest": {
+    "tick": 16,
+    "era": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "spectrometer"
+    ],
+    "registry_size": 2,
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.55,
+    "total_lean_checks": 2,
+    "total_lean_passes": 2,
+    "verification": {
+      "seed": {
+        "checks": 2,
+        "passes": 2
+      },
+      "proposal": {
+        "checks": 0,
+        "passes": 0
+      },
+      "repair": {
+        "checks": 0,
+        "passes": 0
+      }
+    },
+    "total_ood_explosions": 0,
+    "canon_buffer_size": 0,
+    "archetype_distribution": {
+      "Frontier Delver": 32,
+      "Crossover Alchemist": 224
+    },
+    "avalanche_sizes": [
+      3,
+      3
+    ],
+    "eureka_events": [
+      {
+        "tick": 1,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Turing-009"
+      },
+      {
+        "tick": 2,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Kael-018"
+      }
+    ],
+    "phase_seconds": {
+      "generation": 489.384715,
+      "verification": 1.737422,
+      "training": 16.512903,
+      "mentorship": 0.0,
+      "reference_scoring": 16.120279,
+      "old_scoring": 0.604439
+    },
+    "grpo_loss": -1.26344,
+    "personal_updates": [
+      "Kael-002",
+      "Ada-003",
+      "Faraday-004",
+      "Noether-005",
+      "Kepler-006",
+      "Orion-007",
+      "Sora-008",
+      "Turing-009",
+      "Maxwell-011",
+      "Curie-012",
+      "Euler-013",
+      "Kael-018"
+    ],
+    "json_parse_rate": 1.0,
+    "total_tokens_generated": 44864,
+    "elapsed_sec": 524.4,
+    "old_policy_scores": 12,
+    "lora_phylogeny": {
+      "n_players": 256,
+      "n_eff_weights": 11.443,
+      "mean_player_frob": 0.0084,
+      "trunk_frob": 0.0,
+      "mean_pairwise_cos": -0.00618,
+      "phi2_index": 0.0
+    }
+  },
+  "timeline": [
+    {
+      "tick": 16,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 2,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.55,
+      "total_lean_checks": 2,
+      "total_lean_passes": 2,
+      "verification": {
+        "seed": {
+          "checks": 2,
+          "passes": 2
+        },
+        "proposal": {
+          "checks": 0,
+          "passes": 0
+        },
+        "repair": {
+          "checks": 0,
+          "passes": 0
+        }
+      },
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 32,
+        "Crossover Alchemist": 224
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Kael-018"
+        }
+      ],
+      "phase_seconds": {
+        "generation": 489.384715,
+        "verification": 1.737422,
+        "training": 16.512903,
+        "mentorship": 0.0,
+        "reference_scoring": 16.120279,
+        "old_scoring": 0.604439
+      },
+      "grpo_loss": -1.26344,
+      "personal_updates": [
+        "Kael-002",
+        "Ada-003",
+        "Faraday-004",
+        "Noether-005",
+        "Kepler-006",
+        "Orion-007",
+        "Sora-008",
+        "Turing-009",
+        "Maxwell-011",
+        "Curie-012",
+        "Euler-013",
+        "Kael-018"
+      ],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 44864,
+      "elapsed_sec": 524.4,
+      "old_policy_scores": 12,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 11.443,
+        "mean_player_frob": 0.0084,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00618,
+        "phi2_index": 0.0
+      }
+    }
+  ]
+}

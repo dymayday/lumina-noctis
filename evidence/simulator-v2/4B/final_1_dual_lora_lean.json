@@ -1,0 +1,4070 @@
+{
+  "arm": "1_dual_lora_lean",
+  "n_players": 256,
+  "total_ticks": 16,
+  "mode": "principia",
+  "simulator_version": 2,
+  "status": "completed",
+  "hf_model_id": ".local/mlx/Qwen3.5-4B-MLX-4bit",
+  "device": "cpu",
+  "phase_seconds": {
+    "generation": 413.973454,
+    "verification": 27.467284,
+    "training": 11.713808,
+    "mentorship": 0.0,
+    "reference_scoring": 10.833483,
+    "old_scoring": 0.392666
+  },
+  "total_tokens_generated": 35120,
+  "old_policy_scores": 12,
+  "json_parse_rate": 1.0,
+  "elapsed_sec": 464.45,
+  "final_summary": {
+    "tick": 16,
+    "era": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "spectrometer"
+    ],
+    "registry_size": 4,
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "total_lean_checks": 169,
+    "total_lean_passes": 5,
+    "verification": {
+      "seed": {
+        "checks": 4,
+        "passes": 4
+      },
+      "proposal": {
+        "checks": 142,
+        "passes": 1
+      },
+      "repair": {
+        "checks": 23,
+        "passes": 0
+      }
+    },
+    "total_ood_explosions": 1,
+    "canon_buffer_size": 0,
+    "archetype_distribution": {
+      "Frontier Delver": 23,
+      "Crossover Alchemist": 210,
+      "Lean Philosopher": 23
+    },
+    "avalanche_sizes": [
+      3,
+      3
+    ],
+    "eureka_events": [
+      {
+        "tick": 2,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Kael-018"
+      },
+      {
+        "tick": 2,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Hooke-031"
+      }
+    ]
+  },
+  "final_lora_phylogeny": {
+    "n_players": 256,
+    "n_eff_weights": 11.61,
+    "mean_player_frob": 0.00703,
+    "trunk_frob": 0.0,
+    "mean_pairwise_cos": -0.00494,
+    "phi2_index": 0.0,
+    "player_norms": [
+      0.1514,
+      0.1564,
+      0.1389,
+      0.1466,
+      0.1459,
+      0.1473,
+      0.1367,
+      0.1428,
+      0.0,
+      0.0,
+      0.0,
+      0.1527,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1564,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1593,
+      0.0
+    ],
+    "cos_matrix_sample": [
+      [
+        1.0,
+        -0.04800000041723251,
+        -0.0860000029206276,
+        0.03200000151991844,
+        -0.0020000000949949026,
+        0.08399999886751175,
+        0.05999999865889549,
+        -0.06400000303983688,
+        0.12200000137090683,
+        -0.04800000041723251,
+        0.032999999821186066,
+        0.010999999940395355
+      ],
+      [
+        -0.04800000041723251,
+        1.0,
+        -0.01600000075995922,
+        -0.05400000140070915,
+        -0.06199999898672104,
+        0.11900000274181366,
+        -0.02500000037252903,
+        0.05000000074505806,
+        0.012000000104308128,
+        0.02199999988079071,
+        0.061000000685453415,
+        -0.017000000923871994
+      ],
+      [
+        -0.0860000029206276,
+        -0.01600000075995922,
+        1.0,
+        -0.007000000216066837,
+        0.04899999871850014,
+        0.009999999776482582,
+        0.057999998331069946,
+        -0.05400000140070915,
+        0.05000000074505806,
+        -0.039000000804662704,
+        -0.029999999329447746,
+        0.05400000140070915
+      ],
+      [
+        0.03200000151991844,
+        -0.05400000140070915,
+        -0.007000000216066837,
+        1.0,
+        -0.10100000351667404,
+        0.008999999612569809,
+        -0.04899999871850014,
+        0.04100000113248825,
+        -0.11900000274181366,
+        -0.07599999755620956,
+        0.09799999743700027,
+        -0.0989999994635582
+      ],
+      [
+        -0.0020000000949949026,
+        -0.06199999898672104,
+        0.04899999871850014,
+        -0.10100000351667404,
+        1.0,
+        0.10300000011920929,
+        -0.01600000075995922,
+        -0.03099999949336052,
+        -0.007000000216066837,
+        0.01899999938905239,
+        0.035999998450279236,
+        0.04100000113248825
+      ],
+      [
+        0.08399999886751175,
+        0.11900000274181366,
+        0.009999999776482582,
+        0.008999999612569809,
+        0.10300000011920929,
+        1.0,
+        -0.028999999165534973,
+        0.003000000026077032,
+        0.027000000700354576,
+        0.02800000086426735,
+        0.014000000432133675,
+        0.0010000000474974513
+      ],
+      [
+        0.05999999865889549,
+        -0.02500000037252903,
+        0.057999998331069946,
+        -0.04899999871850014,
+        -0.01600000075995922,
+        -0.028999999165534973,
+        1.0,
+        -0.041999999433755875,
+        -0.06800000369548798,
+        0.04600000008940697,
+        0.0,
+        0.01899999938905239
+      ],
+      [
+        -0.06400000303983688,
+        0.05000000074505806,
+        -0.05400000140070915,
+        0.04100000113248825,
+        -0.03099999949336052,
+        0.003000000026077032,
+        -0.041999999433755875,
+        1.0,
+        -0.07100000232458115,
+        -0.04800000041723251,
+        -0.07999999821186066,
+        0.010999999940395355
+      ],
+      [
+        0.12200000137090683,
+        0.012000000104308128,
+        0.05000000074505806,
+        -0.11900000274181366,
+        -0.007000000216066837,
+        0.027000000700354576,
+        -0.06800000369548798,
+        -0.07100000232458115,
+        1.0,
+        -0.03500000014901161,
+        -0.026000000536441803,
+        -0.11400000005960464
+      ],
+      [
+        -0.04800000041723251,
+        0.02199999988079071,
+        -0.039000000804662704,
+        -0.07599999755620956,
+        0.01899999938905239,
+        0.02800000086426735,
+        0.04600000008940697,
+        -0.04800000041723251,
+        -0.03500000014901161,
+        1.0,
+        -0.01600000075995922,
+        -0.027000000700354576
+      ],
+      [
+        0.032999999821186066,
+        0.061000000685453415,
+        -0.029999999329447746,
+        0.09799999743700027,
+        0.035999998450279236,
+        0.014000000432133675,
+        0.0,
+        -0.07999999821186066,
+        -0.026000000536441803,
+        -0.01600000075995922,
+        1.0,
+        -0.04399999976158142
+      ],
+      [
+        0.010999999940395355,
+        -0.017000000923871994,
+        0.05400000140070915,
+        -0.0989999994635582,
+        0.04100000113248825,
+        0.0010000000474974513,
+        0.01899999938905239,
+        0.010999999940395355,
+        -0.11400000005960464,
+        -0.027000000700354576,
+        -0.04399999976158142,
+        1.0
+      ]
+    ]
+  },
+  "timeline": [
+    {
+      "tick": 16,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 169,
+      "total_lean_passes": 5,
+      "verification": {
+        "seed": {
+          "checks": 4,
+          "passes": 4
+        },
+        "proposal": {
+          "checks": 142,
+          "passes": 1
+        },
+        "repair": {
+          "checks": 23,
+          "passes": 0
+        }
+      },
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 23,
+        "Crossover Alchemist": 210,
+        "Lean Philosopher": 23
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Kael-018"
+        },
+        {
+          "tick": 2,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Hooke-031"
+        }
+      ],
+      "phase_seconds": {
+        "generation": 413.973454,
+        "verification": 27.467284,
+        "training": 11.713808,
+        "mentorship": 0.0,
+        "reference_scoring": 10.833483,
+        "old_scoring": 0.392666
+      },
+      "grpo_loss": -1.48825,
+      "personal_updates": [
+        "Lyra-001",
+        "Kael-002",
+        "Ada-003",
+        "Faraday-004",
+        "Noether-005",
+        "Kepler-006",
+        "Orion-007",
+        "Sora-008",
+        "Curie-012",
+        "Kael-018",
+        "Hooke-031",
+        "Faraday-036"
+      ],
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 35120,
+      "elapsed_sec": 464.4,
+      "old_policy_scores": 12,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 11.61,
+        "mean_player_frob": 0.00703,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00494,
+        "phi2_index": 0.0
+      }
+    }
+  ],
+  "exchanges": [],
+  "unpadded_tokens": 24207,
+  "accepted_registry": {
+    "seed_graded_reed": {
+      "comp": {
+        "comp_id": "seed_graded_reed",
+        "name": "Seed: Radially Graded Valley Reed",
+        "signature_hash": "7eae2374f992652a",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_rig_kNm2",
+          "name": "NaturalReedRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 50,
+          "upper_int": 4000,
+          "witness_int": 700,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-001",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-001",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-001": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "bcf538665b273279a13847ac5ed56ac39a7ff10b0f35ed9ab8de81ab3053b39e",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_biolum_spore": {
+      "comp": {
+        "comp_id": "seed_biolum_spore",
+        "name": "Seed: Narrowband Bioluminescent Spore",
+        "signature_hash": "32fb095de3ccedb8",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_irrad_Wm2",
+          "name": "SporeIrradiance_Wm2",
+          "si_dim": [
+            0,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "kg\u00b7s^-3",
+          "lower_int": 10,
+          "upper_int": 600,
+          "witness_int": 140,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "biolum_spore_emit",
+            "name": "BioluminescentSpore",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "raw_irrad_Wm2",
+            "expr_real": "0.32 * x + 15.0",
+            "lean_expr_int": "x - 350",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Faraday-004",
+            "origin_biome": "valley",
+            "physics_domain": "optics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "biolum_spore_emit",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Faraday-004",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "optics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Faraday-004": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "aa780071b6012964766190e87326fbebae48e462555bf585f57df3750eb75916",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_phototropic_stalk": {
+      "comp": {
+        "comp_id": "seed_phototropic_stalk",
+        "name": "Seed: Phototropic Fiber-Sliding Stalk",
+        "signature_hash": "20292f5b61f25776",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "tilt_work_W",
+          "name": "PhototropicSwellingWork_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1270,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "phototropic_reorient",
+            "name": "PhototropicFiberSlide",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "tilt_work_W",
+            "expr_real": "0.55 * x + 120.0",
+            "lean_expr_int": "x + 120",
+            "params": {
+              "fiber_angle_deg": 38.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Curie-012",
+            "origin_biome": "valley",
+            "physics_domain": "bio_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "phototropic_reorient",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Curie-012",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "bio_mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Curie-012": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "63b3a3ce4aa7d97f515114f21ad555705c849a6c30952ad793e063068e046c2e",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_endothermic_salt": {
+      "comp": {
+        "comp_id": "seed_endothermic_salt",
+        "name": "Seed: Endothermic Salt-Hydrate Vent",
+        "signature_hash": "933771f28b9f2b6d",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicLatentSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "gold",
+            "author_id": "Faraday-036",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Faraday-036",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "phase_chemistry"
+        ],
+        "distinct_biomes": [
+          "rift"
+        ],
+        "contributor_weights": {
+          "Faraday-036": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "39db33143537b9c7322bf57ac6ca249a271b113124361ad17fe2e62876347bc0",
+      "pde_outcome": null,
+      "tick_discovered": 3,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    }
+  },
+  "player_phenotypes": [
+    {
+      "player_id": "Lyra-001",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 0.35,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-002",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-003",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-004",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 0.35,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-005",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-006",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-007",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-008",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-009",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-010",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-011",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-012",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 0.35,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-013",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-014",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-015",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-016",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-017",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-018",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.65,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-019",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-020",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-021",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-022",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-023",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-024",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-025",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.03,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-026",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.03,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-027",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-028",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.03,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-029",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-030",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-031",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.65,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-032",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-033",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-034",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-035",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-036",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 0.35,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-037",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-038",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-039",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-040",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-041",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-042",
+      "archetype": "Frontier Delver",
+      "action_counts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-043",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-044",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-045",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-046",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-047",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-048",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-049",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-050",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-051",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-052",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-053",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-054",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.17,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-055",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-056",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-057",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-058",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-059",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-060",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-061",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-062",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-063",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-064",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-065",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-066",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-067",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-068",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-069",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-070",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-071",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-072",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-073",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-074",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-075",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-076",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-077",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-078",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-079",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-080",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-081",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-082",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-083",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-084",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-085",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-086",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-087",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-088",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-089",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-090",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-091",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-092",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-093",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-094",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-095",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-096",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-097",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-098",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-099",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-100",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-101",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-102",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-103",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-104",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-105",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-106",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-107",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-108",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-109",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-110",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-111",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-112",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-113",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-114",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-115",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-116",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-117",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-118",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-119",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-120",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-121",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-122",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-123",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-124",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-125",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-126",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-127",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-128",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-129",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-130",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-131",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-132",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-133",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-134",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-135",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-136",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-137",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-138",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-139",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-140",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-141",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-142",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-143",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-144",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-145",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-146",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-147",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-148",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-149",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-150",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-151",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-152",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-153",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-154",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-155",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-156",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-157",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-158",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-159",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-160",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-161",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-162",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-163",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-164",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-165",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-166",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-167",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-168",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-169",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-170",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-171",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-172",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-173",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-174",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-175",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-176",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-177",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-178",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-179",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-180",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-181",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-182",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-183",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-184",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-185",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-186",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-187",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-188",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-189",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-190",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-191",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-192",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-193",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-194",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-195",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-196",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-197",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-198",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-199",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-200",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-201",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-202",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-203",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-204",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-205",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-206",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-207",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-208",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-209",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-210",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-211",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-212",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-213",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-214",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-215",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-216",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-217",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-218",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-219",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-220",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-221",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-222",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-223",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-224",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-225",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-226",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-227",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-228",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-229",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-230",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-231",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-232",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-233",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-234",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-235",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-236",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-237",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-238",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-239",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-240",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-241",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-242",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-243",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-244",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-245",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-246",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-247",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-248",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-249",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-250",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-251",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-252",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-253",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-254",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-255",
+      "archetype": "Lean Philosopher",
+      "action_counts": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-256",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        0.7,
+        0.0,
+        0.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    }
+  ],
+  "backend": "mlx",
+  "omlx_decisions": 0,
+  "score_cache": "reference",
+  "score_cache_hits": 12,
+  "prompt_ids_sha256": "60bf641f1e1200ef6f669848faf6fbdee980937e9e27459edeb97ae0df9c684b",
+  "personal_b_sha256": "159fa5aa69289d054ca35d43cd71d4f05564205877ebd36f9bf02c599365198b",
+  "adapter_projections": 7
+}

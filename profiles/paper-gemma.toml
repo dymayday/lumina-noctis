@@ -1,0 +1,14 @@
+model = "gemma"
+backend = "mlx"
+mode = "principia"
+arm = "dual"
+protocol = "paper"
+agents = 256
+wave = 16
+rounds = 32
+tokens = 512
+seed = 101
+temperature = 0.75
+kl_beta = 0.02
+lr_personal = 0.0003
+lr_trunk = 0.0004
