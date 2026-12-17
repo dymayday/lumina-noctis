@@ -1,8 +1,12 @@
 import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
 
 import pytest
 
-from observatory import collect
+from observatory import collect, packed
 
 
 def test_paper_replay_uses_executed_actions_and_retains_raw_generations(tmp_path):
@@ -195,3 +199,190 @@ def test_dashboard_reports_scheduled_backbone_and_projection_count(tmp_path, mod
                                                        precision='bf16' if precision == '4bit' else '4bit')))
     with pytest.raises(ValueError, match='schedule'):
         collect(tmp_path)
+
+
+def dashboard_payload(rounds_count, tree_round, updated):
+    checks = dict(seed=dict(checks=0, passes=0), proposal=dict(checks=0, passes=0), repair=dict(checks=0, passes=0))
+    rounds = [
+        dict(elapsed=i + 1, updated=['Lyra-001', 'Kael-002'], checks=checks, zones=['valley'], crossed=0,
+             shared=0, tokens=100 * (i + 1), meeting=False, roles=['seed', 'instrument'], proxy=[1, 2],
+             references=[], lineage=[], mentors=[])
+        for i in range(rounds_count)
+    ]
+    rows = []
+    for i in range(rounds_count):
+        rows.append(['Lyra-001', 'seed_formalized', '{"action":"formalize_wild","phenom_id":"wild_reed"}', None, 0.35])
+        rows.append(['Kael-002', 'instrument_crafted', '{"action":"craft_instrument","instrument":"calorimeter"}', None, 0.65])
+    tree = None if tree_round is None else dict(
+        round=tree_round, active=[0, 1], profiles=[[1.0, 0.0], [0.0, 1.0]], projections=2,
+        order=[0, 1], branches=[[0, 1]], nearest=[1, 0], sister=[1.0, 1.0], stride=1,
+    )
+    return packed(dict(
+        audit=None, study='demo', model='qwen3.5-4b', protocol='neutral', top13_from_round=0,
+        precision='bf16', projections=176, seed=101, size=2, wave=2, budget=4,
+        campaign=dict(rounds=rounds, rows=rows, samples=[], tick=rounds_count, issue=None,
+                      tree=tree, finished=False, trial='dual'),
+        paper={}, phase='running', replayed=False, updated=updated,
+    ))
+
+
+def test_observatory_scrub_latest_and_adapter_tree_jump_controls():
+    node = shutil.which('node')
+    if not node:
+        pytest.skip('Node.js is required to run observatory UI script tests')
+    html = (Path(__file__).resolve().parent / 'docs/observatory.html').read_text()
+    script = re.search(r'<script>(.*)</script>', html, re.S).group(1)
+    p2 = dashboard_payload(2, 2, 100)
+    p3 = dashboard_payload(3, 3, 200)
+    p3_r2 = dashboard_payload(3, 2, 300)
+    p2_none = dashboard_payload(2, None, 400)
+    harness = r'''
+const assert = require("assert");
+const vm = require("vm");
+const [scriptSource, p2, p3, p3r2, p2none] = JSON.parse(process.argv[1]);
+const listeners = {};
+const intervals = [];
+function makeEl(id = "") {
+  const classes = new Set();
+  const attrs = {};
+  const el = {
+    id, value: "1", max: "1", innerHTML: "", textContent: "", dataset: {}, open: false,
+    clientWidth: 0, clientHeight: 0, isConnected: false, focused: 0,
+    style: { setProperty() {} },
+    classList: {
+      toggle(k, force) { force ? classes.add(k) : classes.delete(k); },
+      contains(k) { return classes.has(k); },
+      add(k) { classes.add(k); },
+      remove(k) { classes.delete(k); },
+    },
+    setAttribute(k, v) { attrs[k] = String(v); },
+    getAttribute(k) { return attrs[k]; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    getBoundingClientRect() { return { width: 0, height: 0 }; },
+    close() { el.open = false; },
+    focus() { el.focused++; },
+    setSelectionRange() {},
+    remove() {},
+    append() {},
+    parentElement: { outerHTML: "" },
+    outerHTML: "",
+  };
+  return el;
+}
+const elements = {
+  "#header": makeEl("header"),
+  "#app": makeEl("app"),
+  "#detail": makeEl("detail"),
+  "#tip": makeEl("tip"),
+  "#scrub": makeEl("scrub"),
+  "#sky": makeEl("sky"),
+  ".playback b": makeEl(),
+  ".latest": makeEl(),
+  ".signals": makeEl(),
+  ".legend": makeEl(),
+  ".front": makeEl(),
+  ".feed": makeEl(),
+  ".figures": makeEl(),
+  ".play": makeEl(),
+  "#tree-round": makeEl("tree-round"),
+};
+const ctx = vm.createContext({
+  console, Math, Date, Number, String, Array, Object, Set, Map, JSON, RegExp, Error, Uint8Array,
+  atob, Response, Blob, DecompressionStream, performance,
+  requestAnimationFrame() {},
+  matchMedia: () => ({ matches: true }),
+  setInterval(fn) { const id = intervals.length + 1; intervals.push({ id, fn, active: true }); return id; },
+  clearInterval(id) { const item = intervals.find(x => x.id === id); if (item) item.active = false; },
+  window: {
+    innerWidth: 1200, innerHeight: 800,
+    addEventListener() {},
+    scrollTo() {},
+  },
+  document: {
+    hidden: false, activeElement: null,
+    documentElement: { dataset: {} },
+    head: { append() {} },
+    createElement() { return makeEl(); },
+    addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
+    getElementById(id) { return elements["#" + id] || null; },
+    querySelector(sel) { return elements[sel] || null; },
+    querySelectorAll() { return []; },
+  },
+});
+const code = scriptSource
+  .replace('"__MODE__"', '"watch"')
+  .replace('"__SNAPSHOT__"', JSON.stringify(p2))
+  + "\n;globalThis.__probe = { get state(){return state}, get view(){return view}, handle, play, figures, selectRound, receive };";
+vm.runInContext(code, ctx);
+(async () => {
+  const probe = ctx.__probe;
+  for (let i = 0; i < 200 && !probe.view; i++) await new Promise(r => setTimeout(r, 5));
+  assert.ok(probe.view);
+  assert.strictEqual(probe.state.round, 0);
+  assert.strictEqual(probe.view.n, 2);
+  assert.ok(probe.figures().includes("Checkpoint · R2"));
+
+  for (const fn of listeners.input || []) fn({ target: { id: "scrub", value: "1" } });
+  assert.strictEqual(probe.state.round, 1);
+  assert.strictEqual(probe.view.n, 1);
+  const emptyHtml = elements[".figures"].innerHTML;
+  assert.ok(emptyHtml.includes("The tree is available at round 2."));
+  assert.ok(emptyHtml.includes('id="tree-round"'));
+  assert.ok(emptyHtml.includes('data-command="tree-round"'));
+  assert.ok(emptyHtml.includes("Go to round 2"));
+
+  probe.handle({ dataset: { command: "tree-round" } });
+  assert.strictEqual(probe.state.round, 0);
+  assert.strictEqual(probe.view.n, 2);
+  assert.ok(elements[".latest"].classList.contains("on"));
+  assert.ok(elements[".figures"].innerHTML.includes("Checkpoint · R2"));
+
+  for (const fn of listeners.input || []) fn({ target: { id: "scrub", value: "1" } });
+  assert.strictEqual(probe.state.round, 1);
+  assert.ok(!elements[".latest"].classList.contains("on"));
+
+  for (const fn of listeners.input || []) fn({ target: { id: "scrub", value: "2" } });
+  assert.strictEqual(probe.state.round, 0);
+  assert.strictEqual(String(elements["#scrub"].value), "2");
+  assert.ok(elements[".latest"].classList.contains("on"));
+
+  await probe.receive(p3);
+  assert.strictEqual(probe.state.round, 0);
+  assert.strictEqual(probe.view.n, 3);
+  assert.ok(probe.figures().includes("Checkpoint · R3"));
+
+  for (const fn of listeners.input || []) fn({ target: { id: "scrub", value: "1" } });
+  ctx.document.activeElement = elements["#tree-round"];
+  await probe.receive(p3r2);
+  assert.strictEqual(elements["#tree-round"].focused, 1);
+  ctx.document.activeElement = null;
+  assert.ok(probe.figures().includes("Go to round 2"));
+  probe.handle({ dataset: { command: "tree-round" } });
+  assert.strictEqual(probe.state.round, 2);
+  assert.strictEqual(probe.view.n, 2);
+  assert.ok(elements[".figures"].innerHTML.includes("Checkpoint · R2"));
+
+  probe.handle({ dataset: { jump: "3" } });
+  assert.strictEqual(probe.state.round, 0);
+
+  probe.play();
+  assert.strictEqual(probe.state.round, 1);
+  const activeTimer = intervals.filter(x => x.active).at(-1);
+  assert.ok(activeTimer);
+  activeTimer.fn();
+  assert.strictEqual(probe.state.round, 2);
+  assert.strictEqual(activeTimer.active, true);
+  activeTimer.fn();
+  assert.strictEqual(probe.state.round, 0);
+  assert.strictEqual(probe.view.n, 3);
+  assert.strictEqual(activeTimer.active, false);
+
+  await probe.receive(p2none);
+  assert.ok(probe.figures().includes("A matching checkpoint with at least two active adapters is required."));
+  assert.ok(!probe.figures().includes('data-command="tree-round"'));
+})().catch(err => { console.error(err); process.exit(1); });
+'''
+    result = subprocess.run([node, '-e', harness, json.dumps([script, p2, p3, p3_r2, p2_none])],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr or result.stdout

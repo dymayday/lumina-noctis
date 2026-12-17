@@ -130,6 +130,8 @@ header{border-bottom:1px solid #20293a;background:#090e19e3}
 .figure .note{margin-top:13px;padding-top:13px;border-top:1px solid var(--edge)}
 .figure .note b{font-weight:600;color:var(--ink)}
 .figure .message{margin:auto}
+.figure .message .ghost{margin-top:14px;color:var(--gold)}
+.figure .message .ghost:hover{color:#fff}
 .figure .edges path{pointer-events:none}
 .adapter,.exchange{--a:#ffce7b;--b:#64eedb;container-type:inline-size}
 .adapter .drawing,.exchange .drawing{max-width:525px;margin:0 auto;touch-action:manipulation}
@@ -1539,7 +1541,7 @@ function exchangeFigure(){
 function figures(){
  if(!hasAnalysis())return "";
  const tree=run.tree;
- const weights=tree&&tree.round<=view.n?weightFigure(tree):`<section class="panel figure"><h2>Adapter similarity</h2><p class="message">${tree?"No weights saved for this round. The tree is available at round "+tree.round+".":"A matching checkpoint with at least two active adapters is required."}</p></section>`;
+ const weights=tree&&tree.round<=view.n?weightFigure(tree):`<section class="panel figure"><h2>Adapter similarity</h2>${tree?`<div class="message"><p>No weights saved for this round. The tree is available at round ${tree.round}.</p><button id="tree-round" class="ghost" data-command="tree-round">Go to round ${tree.round} ${icon("arrow",14)}</button></div>`:'<p class="message">A matching checkpoint with at least two active adapters is required.</p>'}</section>`;
  return weights+exchangeFigure();
 }
 function overview(){
@@ -1814,15 +1816,16 @@ document.addEventListener("pointermove",e=>{
 function stopPlay(){clearInterval(state.timer);state.timer=null;const p=$(".play");if(p){p.innerHTML=icon("play",14);p.setAttribute("aria-label","Play round history")}}
 function selectRound(value){
  tipOff();stopTour();
- state.round=value;setView();
+ const latest=!value||value>=summary.rounds.length;
+ state.round=latest?0:value;setView();
  const a=$("#scrub");
  if(!a)return;
- a.value=value||summary.rounds.length;
+ a.value=view.n||1;
  a.style.setProperty("--pct",+a.max===1?"0%":pc((+a.value-1)/(+a.max-1)));
  $(".playback b").textContent=view.n;
  $("#sky").setAttribute("aria-label",views[state.lens]+" for round "+view.n);
- $(".latest").classList.toggle("on",!value);
- $(".latest").innerHTML=(value?icon("arrow",14):'<i class="beacon"></i>')+" Latest";
+ $(".latest").classList.toggle("on",!state.round);
+ $(".latest").innerHTML=(state.round?icon("arrow",14):'<i class="beacon"></i>')+" Latest";
  $(".signals").innerHTML=motionKey();
  $(".legend").innerHTML=mapLegend();
  $(".front").outerHTML=sidePanel();$(".feed").parentElement.outerHTML=feed();
@@ -1831,10 +1834,16 @@ function selectRound(value){
 }
 function play(){
  if(state.timer)return stopPlay();
+ if(summary.rounds.length<2)return;
  if(hasAnalysis()&&(!state.grid||state.lens==="network"))$("#sky")._frame={round:0};
- selectRound(1);
+ let step=1;
+ selectRound(step);
  $(".play").innerHTML=icon("pause",14);$(".play").setAttribute("aria-label","Pause round history");
- state.timer=setInterval(()=>{if(state.round>=summary.rounds.length){stopPlay();selectRound(0)}else selectRound(state.round+1)},1150);
+ state.timer=setInterval(()=>{
+  step++;
+  if(step>=summary.rounds.length){stopPlay();selectRound(0)}
+  else selectRound(step);
+ },1150);
 }
 function handle(el){
  const ds=el.dataset;
@@ -1846,7 +1855,7 @@ function handle(el){
   stopPlay();state.tab="agents";state.full=false;render();if(mode!=="embed")window.scrollTo(0,0);return;
  }
  if(ds.jump){
-   $("#detail").close();state.round=+ds.jump;state.grid=false;openLens("roles");return;
+   $("#detail").close();const r=+ds.jump;state.round=!r||r>=summary.rounds.length?0:r;state.grid=false;openLens("roles");return;
  }
  if(ds.pairs)return showLinks(+ds.index,ds.pairs);
  if(ds.person!==undefined)return agentDetail(+ds.person);
@@ -1867,6 +1876,7 @@ function handle(el){
  if(cmd==="dismiss")return $("#detail").close();
  if(cmd==="play")return play();
  if(cmd==="latest"){stopPlay();return selectRound(0)}
+ if(cmd==="tree-round"){stopPlay();return selectRound(run.tree?.round||0)}
  if(cmd==="expand"||cmd==="grid"||cmd==="orbit"){
    if(cmd==="expand")state.full=!state.full;else state.grid=cmd==="grid";
    stopPlay();render();return;
@@ -1908,7 +1918,7 @@ async function receive(payload){
    const prev=document.activeElement,focus=prev?.id;
    const cursor=focus==="query"?[prev.selectionStart,prev.selectionEnd,prev.selectionDirection]:null;
    data=obj;processStudy();render();
-   if(["leaf-position","peer-position","group","role-filter","scrub","query"].includes(focus)){
+   if(["leaf-position","peer-position","group","role-filter","scrub","query","tree-round"].includes(focus)){
      const next=document.getElementById(focus);
      next?.focus({preventScroll:true});
      if(next&&cursor)next.setSelectionRange(...cursor);
